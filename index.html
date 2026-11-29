@@ -4,204 +4,393 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KodlamaHaftası 2026 · Geleceğin Okulu</title>
-<meta name="description" content="Eyüboğlu Eğitim Kurumları Kodlama Haftası 2026: Geleceğin Okulu. Yapay zeka, robotik, sürdürülebilirlik ve yeni nesil öğrenme deneyimleri.">
-<meta name="keywords" content="kodlama haftası, geleceğin okulu, eğitim teknolojileri, yapay zeka, robotik, Eyüboğlu">
+<meta name="description" content="Eyüboğlu Eğitim Kurumları Kodlama Haftası 2026: Geleceğin Okulu. 7–11 Aralık.">
 <meta property="og:title" content="KodlamaHaftası 2026 · Geleceğin Okulu">
 <meta property="og:description" content="7–11 Aralık · Geleceğin okulunu birlikte kodluyoruz.">
-<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="unnamed.png">
+<link rel="apple-touch-icon" href="unnamed.png">
+<meta name="theme-color" content="#0a0f2a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b1020; --bg2:#111833; --card:#151d3d; --line:#263063;
-    --text:#e8ecff; --muted:#9aa3c7;
-    --cyan:#3ee6d6; --lime:#b6f35a; --violet:#8b7bff; --amber:#ffc45c;
-    --radius:16px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
-  a{color:inherit;text-decoration:none}
-  .mono{font-family:"JetBrains Mono",monospace}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:root{
+  --bg:#0a0f2a; --bg2:#111940; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.17);
+  --text:#f2f4ff; --muted:#bcc4e0;
+  --c1:#6ea8ff; --c2:#8f9fe0; --c3:#ff5a50; --c4:#dbe7ff;
+  --navy:#232f60; --red:#e31b13;
+  --grad:linear-gradient(100deg,#6ea8ff,#dbe7ff 40%,#ff6b61 70%,#e31b13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body.loading{overflow:hidden}
+h1,h2,h3,.disp{font-family:Unbounded,sans-serif;line-height:1;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+::selection{background:var(--red);color:#fff}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:1.15rem}
-  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:var(--bg);font-size:.95rem}
-  .logo span b{color:var(--cyan)}
-  nav ul{display:flex;gap:4px;list-style:none}
-  nav a{padding:8px 11px;border-radius:8px;font-size:.88rem;color:var(--muted);transition:.2s}
-  nav a:hover,nav a.active{color:var(--text);background:var(--card)}
-  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:1.2rem;cursor:pointer}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex-shrink:0}
+.ev .i .ic,.m-meta .ic,.m-hero .rm .ic{margin-right:7px;color:var(--c1)}
+.tile .em{color:var(--c1);line-height:1}
+.m-hero .e{color:#fff}.m-hero .e .ic{stroke-width:1.1;display:block}
 
-  /* Hero */
-  .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero video,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero video{opacity:.35}
-  .hero::after{content:"";position:absolute;inset:0;background:
-     radial-gradient(ellipse at 20% 30%,rgba(62,230,214,.18),transparent 55%),
-     radial-gradient(ellipse at 85% 70%,rgba(139,123,255,.22),transparent 55%),
-     linear-gradient(180deg,transparent 60%,var(--bg));pointer-events:none}
-  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
-  .hero-inner{position:relative;z-index:2;padding:80px 0}
-  .tagline{display:inline-flex;gap:10px;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(21,29,61,.7);font-size:.82rem;color:var(--cyan)}
-  .tagline i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-  .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);margin:22px 0 18px;letter-spacing:-.02em}
-  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--lime) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .typed{color:var(--muted);font-size:1rem;margin-bottom:18px;min-height:1.6em}
-  .typed::after{content:"▍";color:var(--cyan);animation:pulse 1s infinite}
-  .hero p.lead{max-width:640px;font-size:1.12rem;color:#c9cff0}
-  .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .chip{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem}
-  .chip b{color:var(--lime);font-weight:600}
-  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-  .btn{padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s;display:inline-block}
-  .btn-primary{background:var(--cyan);color:var(--bg)}
-  .btn-primary:hover{background:var(--lime)}
-  .btn-ghost{border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--cyan)}
-  .countdown{display:flex;gap:10px;margin-top:34px}
-  .cd{min-width:74px;text-align:center;padding:10px 8px;border-radius:12px;background:rgba(21,29,61,.8);border:1px solid var(--line)}
-  .cd b{display:block;font-family:"JetBrains Mono";font-size:1.6rem;color:var(--cyan)}
-  .cd small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+/* Preloader */
+#loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;background:var(--bg);transition:clip-path 1.1s cubic-bezier(.8,0,.2,1);clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#boot{font-family:"JetBrains Mono";font-size:.85rem;color:var(--muted);white-space:pre-line;margin-bottom:24px}
+#boot b{color:var(--c4);font-weight:400}
+#pct{font-family:Unbounded;font-weight:900;font-size:clamp(5rem,18vw,15rem);line-height:.85;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:2px;background:var(--line);margin-top:20px}.bar i{display:block;height:100%;width:0;background:var(--grad)}
 
-  /* Sections */
-  section{padding:96px 0;border-bottom:1px solid var(--line)}
-  .sec-head{margin-bottom:44px;max-width:720px}
-  .eyebrow{font-family:"JetBrains Mono";font-size:.8rem;color:var(--cyan);letter-spacing:.1em}
-  .sec-head h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0 12px}
-  .sec-head p{color:var(--muted);font-size:1.05rem}
+/* Cursor */
+.cur,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:998;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:#fff;mix-blend-mode:difference}
+.cur-ring{width:42px;height:42px;border:1px solid rgba(255,255,255,.5);transition:width .3s,height .3s,background .3s,border-color .3s;mix-blend-mode:difference}
+.cur-ring.big{width:90px;height:90px;background:#fff;border-color:#fff}
+@media (hover:none){.cur,.cur-ring{display:none}}
 
-  /* Pillars */
-  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:3}
-  .pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.25s}
-  .pillar:hover{transform:translateY(-4px);border-color:var(--cyan)}
-  .pillar .ic{font-size:1.6rem;margin-bottom:10px}
-  .pillar h3{font-size:1.05rem;margin-bottom:6px}
-  .pillar p{font-size:.88rem;color:var(--muted)}
+/* Progress */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
 
-  /* Calendar */
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-  .tab{cursor:pointer;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font:inherit;text-align:left;transition:.2s}
-  .tab b{display:block;color:var(--text);font-family:"Space Grotesk";font-size:1rem}
-  .tab.on{border-color:var(--cyan);background:var(--card);box-shadow:0 0 0 1px var(--cyan) inset}
-  .tab.on b{color:var(--cyan)}
-  .day-theme{margin-bottom:18px;color:var(--muted)}
-  .day-theme b{color:var(--lime)}
-  .events{display:grid;gap:14px}
-  .event{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;transition:.2s}
-  .event:hover{border-color:var(--violet)}
-  .event .time{font-family:"JetBrains Mono";color:var(--cyan);font-size:.95rem}
-  .event h3{font-size:1.12rem;margin-bottom:6px}
-  .event .info{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem}
-  .badge{font-family:"JetBrains Mono";font-size:.7rem;padding:5px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
-  .b-konusma{color:var(--violet)} .b-atolye{color:var(--cyan)} .b-aile{color:var(--amber)} .b-gosteri{color:var(--lime)} .b-yarisma{color:#ff7a9c}
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s}
+header.scrolled{background:rgba(10,15,42,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:Unbounded;font-weight:700;font-size:1rem;display:flex;gap:10px;align-items:center}
+.logo img{height:46px;width:auto}
+.logo span{border-left:1px solid var(--line);padding-left:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav ul{display:flex;gap:2px;list-style:none}
+nav a{display:block;padding:8px 12px;font-size:.9rem;color:var(--muted);border-radius:999px;transition:.25s}
+nav a:hover{color:var(--text);background:var(--card)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 14px;font-family:"JetBrains Mono";font-size:.86rem}
 
-  /* Cards grid */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;transition:.25s}
-  .card:hover{transform:translateY(-4px);border-color:var(--cyan)}
-  .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
-  .card h3{font-size:1.15rem;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:.93rem}
-  .card .lvl{margin-top:14px;font-family:"JetBrains Mono";font-size:.75rem;color:var(--lime)}
+/* Hero */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#orb{position:absolute;inset:0;width:100%;height:100%}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;mix-blend-mode:screen}
+.hero-ui{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh;pointer-events:none}
+.hero-ui a,.hero-ui button{pointer-events:auto}
+.kicker{font-family:"JetBrains Mono";font-size:.86rem;color:var(--c1);letter-spacing:.2em;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:40px;height:1px;background:var(--c1)}
+.hero h1{font-size:clamp(3.4rem,11.5vw,11rem);font-weight:900;text-transform:uppercase}
+.hero h1 .l1{display:block}
+.hero h1 .l2{display:block;color:rgba(255,255,255,.14);position:relative}
+.hero h1 .l2 .fill{position:absolute;left:0;top:0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 100% 0 0);animation:fillIn 2.2s 2.6s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes fillIn{to{clip-path:inset(0 0 0 0)}}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;flex-wrap:wrap}
+.hero-row p{max-width:460px;color:#dde2f5;font-size:1.02rem}
+.when{display:flex;gap:28px}
+.when div small{display:block;font-family:"JetBrains Mono";font-size:.78rem;color:var(--muted);letter-spacing:.15em}
+.when div b{font-family:Unbounded;font-weight:500;font-size:1.1rem}
+.scroll-hint{position:absolute;right:28px;top:50%;writing-mode:vertical-rl;font-family:"JetBrains Mono";font-size:.78rem;letter-spacing:.3em;color:var(--muted);z-index:2}
+.scroll-hint::after{content:"";display:inline-block;width:1px;height:60px;background:linear-gradient(var(--c1),transparent);margin-top:14px;animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.shape-tag{position:absolute;left:28px;top:110px;z-index:2;font-family:"JetBrains Mono";font-size:.8rem;color:var(--muted)}
+.shape-tag b{color:var(--c4);font-weight:400}
 
-  /* Speakers */
-  .speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .spk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
-  .avatar{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.5rem;color:var(--bg)}
-  .spk h3{font-size:1.05rem}
-  .spk .role{color:var(--muted);font-size:.85rem;margin:4px 0 10px}
-  .spk .topic{font-size:.85rem;color:var(--cyan)}
+/* Marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:26px 0;background:var(--bg2);transform:rotate(-2deg) scale(1.04);margin:40px 0}
+.marq-track{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite;font-family:Unbounded;font-weight:700;font-size:clamp(1.6rem,4vw,3.2rem);text-transform:uppercase;white-space:nowrap}
+.marq-track span.o{color:rgba(242,244,255,.35)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-  /* Competitions */
-  .comp{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .comp .card{border-top:3px solid var(--lime)}
-  .comp .card:nth-child(2){border-top-color:var(--violet)}
-  .comp .card:nth-child(3){border-top-color:var(--amber)}
-  .comp ul{list-style:none;margin-top:14px;font-size:.88rem;color:var(--muted)}
-  .comp li{padding:4px 0;border-bottom:1px dashed var(--line)}
-  .comp li:last-child{border:none}
+/* Sections */
+section{position:relative;padding:130px 0}
+.label{font-family:"JetBrains Mono";font-size:.82rem;color:var(--c1);letter-spacing:.2em;margin-bottom:22px;display:block}
+.h2{font-size:clamp(2.4rem,6vw,5.2rem);font-weight:700;text-transform:uppercase}
+.h2 em{font-style:normal;padding-right:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:560px;margin-top:22px;font-size:1.05rem}
 
-  /* Split */
-  .split{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-  .steps{display:grid;gap:14px}
-  .step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-  .step .n{font-family:"JetBrains Mono";color:var(--bg);background:var(--amber);min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:600}
-  .step h3{font-size:1.02rem;margin-bottom:4px}
-  .step p{color:var(--muted);font-size:.9rem}
-  .visual{aspect-ratio:1;border-radius:24px;border:1px solid var(--line);background:
-    radial-gradient(circle at 30% 30%,rgba(255,196,92,.25),transparent 50%),
-    radial-gradient(circle at 70% 70%,rgba(62,230,214,.25),transparent 50%),var(--bg2);display:grid;place-items:center;position:relative;overflow:hidden}
-  .visual .big{font-size:7rem}
-  .orbit{position:absolute;inset:12%;border:1px dashed var(--line);border-radius:50%;animation:spin 30s linear infinite}
-  .orbit::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
-  @keyframes spin{to{transform:rotate(360deg)}}
+/* Manifesto */
+.manifesto p{font-family:Unbounded;font-weight:500;font-size:clamp(1.6rem,3.6vw,3.2rem);line-height:1.25}
+.manifesto .w{opacity:.28;transition:opacity .3s}
+.manifesto .w.on{opacity:1}
+.manifesto .w.hl.on{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  /* Mentors */
-  .mentor-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .stat b{font-family:"Space Grotesk";font-size:2.4rem;color:var(--lime)}
-  .stat p{color:var(--muted);font-size:.9rem}
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px;margin-top:60px}
+.tile{position:relative;border:1px solid var(--line);border-radius:26px;background:var(--card);padding:28px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;display:flex;flex-direction:column;justify-content:flex-end}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(110,168,255,.16),transparent 45%);opacity:0;transition:opacity .3s}
+.tile:hover::before{opacity:1}
+.tile:hover{border-color:rgba(110,168,255,.4)}
+.tile h3{font-size:1.35rem;font-weight:700;margin-bottom:8px;position:relative}
+.tile p{color:var(--muted);font-size:.92rem;position:relative;max-width:420px}
+.tile .num{position:absolute;top:24px;right:28px;font-family:"JetBrains Mono";font-size:.82rem;color:var(--muted)}
+.tile .em{position:absolute;top:22px;left:26px;font-size:2.4rem}
+.t-big{grid-column:span 2;grid-row:span 2}
+.t-wide{grid-column:span 2}
+.t-big .glyph{position:absolute;inset:0;display:grid;place-items:center;font-family:Unbounded;font-weight:900;font-size:13rem;color:transparent;line-height:1}
+.t-big .glyph span{background:var(--grad);-webkit-background-clip:text;background-clip:text;opacity:.3}
+.t-accent{background:linear-gradient(135deg,rgba(64,124,202,.35),rgba(227,27,19,.2))}
+.t-lime{background:var(--red);color:#fff}
+.t-lime p,.t-lime .num,.tile.t-lime .em{color:#fff}
 
-  /* Contact */
-  .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .contact .card a{color:var(--cyan)}
-  form{display:grid;gap:12px}
-  input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit}
-  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
-  .ok{color:var(--lime);font-size:.9rem;display:none}
+/* Horizontal program */
+.hscroll{height:500vh;position:relative;padding:0}
+.hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs-head{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
+.hs-dots{display:flex;gap:8px}
+.hs-dots i{width:34px;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.hs-dots i.on{background:var(--c1);width:60px}
+.hs-track{display:flex;gap:24px;padding-left:max(28px,calc((100vw - 1280px)/2 + 28px));will-change:transform}
+.day{flex:0 0 min(78vw,820px);border:1px solid var(--line);border-radius:30px;background:var(--bg2);padding:36px;position:relative;overflow:hidden}
+.day::after{content:attr(data-n);position:absolute;right:-10px;top:-40px;font-family:Unbounded;font-weight:900;font-size:14rem;line-height:1;color:rgba(255,255,255,.035)}
+.day-top{display:flex;gap:18px;align-items:baseline;margin-bottom:6px;position:relative;z-index:1}
+.day-top h3{font-size:2.2rem;font-weight:900;text-transform:uppercase}
+.day-top span{font-family:"JetBrains Mono";color:var(--muted);font-size:.85rem}
+.day .theme{display:inline-block;margin:6px 0 24px;padding:6px 14px;border-radius:999px;font-family:"JetBrains Mono";font-size:.82rem;color:var(--bg);position:relative;z-index:1}
+.ev{display:grid;grid-template-columns:120px 1fr auto;gap:18px;padding:16px 0;border-top:1px solid var(--line);position:relative;z-index:1;transition:padding .3s}
+.ev:hover{padding-left:12px}
+.ev .t{font-family:"JetBrains Mono";color:var(--c1);font-size:.85rem;padding-top:2px}
+.ev h4{font-family:Unbounded;font-weight:500;font-size:1rem;line-height:1.3;margin-bottom:6px}
+.ev .i{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:4px 14px}
+.tag{font-family:"JetBrains Mono";font-size:.74rem;padding:5px 10px;border-radius:999px;border:1px solid currentColor;height:fit-content;white-space:nowrap}
 
-  /* Footer */
-  footer{padding:56px 0 28px;background:var(--bg2)}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-  .foot p,.foot li{color:var(--muted);font-size:.9rem}
-  .foot ul{list-style:none;display:grid;gap:6px}
-  .foot a:hover{color:var(--cyan)}
-  .foot h4{font-family:"Space Grotesk";margin-bottom:12px}
-  .powered{display:inline-block;margin-top:14px;font-family:"JetBrains Mono";font-size:.75rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--cyan)}
-  .copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.85rem}
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.st{padding:50px 28px;border-right:1px solid var(--line)}
+.st:last-child{border:none}
+.st b{display:block;font-family:Unbounded;font-weight:900;font-size:clamp(2.6rem,5vw,4.6rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.st span{color:var(--muted);font-size:.9rem}
 
-  .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
-  .reveal.in{opacity:1;transform:none}
+/* School scene */
+.scene-wrap{margin-top:50px;border:1px solid var(--line);border-radius:30px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 0,rgba(64,124,202,.18),transparent 60%),#0c1233}
+.scene-hint{position:absolute;top:18px;left:22px;z-index:2;font-family:"JetBrains Mono";font-size:.82rem;color:var(--muted);display:flex;gap:8px;align-items:center;background:rgba(10,15,42,.6);padding:8px 14px;border-radius:999px;border:1px solid var(--line);backdrop-filter:blur(8px)}
+.scene-hint i{width:8px;height:8px;border-radius:50%;background:var(--c4);box-shadow:0 0 10px var(--c4);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+#school{display:block;width:100%;height:auto}
+#school .lyr{transition:transform .4s ease-out}
+#school .room{cursor:pointer}
+#school .room .frame{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.14);stroke-width:1.5;transition:.3s}
+#school .room:hover .frame,#school .room.act .frame{fill:rgba(110,168,255,.09);stroke:var(--c1);filter:url(#glow)}
+#school .room .rlabel{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:#bcc4e0;letter-spacing:1.5px}
+#school .room:hover .rlabel{fill:#fff}
+#school .hot circle.core{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+#school .room:hover .hot circle.core{transform:scale(1.25)}
+#school .pulse{animation:pulse 2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+#school .spin{animation:spin 3s linear infinite;transform-box:fill-box;transform-origin:center}
+#school .spin-slow{animation:spin 9s linear infinite;transform-box:fill-box;transform-origin:center}
+#school .tw{animation:blink 3s infinite}
+#school .code{stroke-dasharray:60;stroke-dashoffset:60;animation:typeln 3s infinite}
+@keyframes typeln{60%,100%{stroke-dashoffset:0}}
+#school .rover{animation:rove 7s ease-in-out infinite alternate}
+@keyframes rove{to{transform:translateX(105px)}}
+#school .bot{animation:rove2 5s ease-in-out infinite alternate}
+@keyframes rove2{to{transform:translateX(95px)}}
+#school .cloud{animation:drift 60s linear infinite}
+#school .cloud.b{animation-duration:90s;animation-delay:-40s}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1400px)}}
+#school .holo{animation:holo 4s ease-in-out infinite}
+@keyframes holo{50%{opacity:.6;transform:translateY(-4px)}}
+#school .co2{animation:co2 4s ease-in-out infinite;transform-box:fill-box;transform-origin:left}
+@keyframes co2{50%{transform:scaleX(.35)}}
+#school .shine{animation:shine 5s linear infinite}
+@keyframes shine{from{transform:translateX(-120px)}to{transform:translateX(560px)}}
+#school .dome-ring{animation:ring 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{50%{transform:scaleX(.25)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip-w{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:.88rem;cursor:pointer;transition:.25s}
+.chip-w:hover{border-color:var(--c1);transform:translateY(-2px)}
+.chip-w b{font-family:"JetBrains Mono";font-size:.78rem;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:var(--bg)}
 
-  @media (max-width:1020px){
-    nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 24px;border-bottom:1px solid var(--line)}
-    nav ul.open{display:flex}
-    .burger{display:block}
-    .pillars,.speakers{grid-template-columns:repeat(2,1fr)}
-    .cards,.comp{grid-template-columns:repeat(2,1fr)}
-    .split,.contact{grid-template-columns:1fr}
-  }
-  @media (max-width:640px){
-    .pillars,.speakers,.cards,.comp,.mentor-stats,.foot{grid-template-columns:1fr}
-    .event{grid-template-columns:1fr;gap:8px}
-    .cd{min-width:62px}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* Modal */
+.modal{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:20px;background:rgba(10,15,42,.6);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.open{opacity:1;pointer-events:auto}
+.m-card{width:min(560px,100%);border-radius:28px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transform:translateY(40px) scale(.92);transition:transform .5s cubic-bezier(.2,.9,.2,1.1);position:relative;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.modal.open .m-card{transform:none}
+.m-hero{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
+.m-hero .e{font-size:5.5rem;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+@keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
+.m-hero .rm{position:absolute;left:22px;bottom:16px;font-family:"JetBrains Mono";font-size:.8rem;letter-spacing:.15em;color:#fff;background:rgba(10,15,42,.45);padding:6px 12px;border-radius:999px}
+.m-hero .no{position:absolute;right:18px;top:6px;font-family:Unbounded;font-weight:900;font-size:5rem;color:rgba(255,255,255,.18);line-height:1}
+.m-x{position:absolute;top:14px;left:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:none;background:rgba(10,15,42,.5);color:#fff;font-size:1rem;cursor:pointer}
+.m-body{padding:28px 30px 26px}
+.m-lv{font-family:"JetBrains Mono";font-size:.8rem;color:var(--c4);letter-spacing:.12em}
+.m-body h3{font-size:1.6rem;font-weight:700;margin:10px 0 12px;line-height:1.15}
+.m-body p{color:#dde2f5}
+.m-meta{display:grid;gap:8px;margin-top:20px;padding:16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.9rem}
+.m-nav{display:flex;justify-content:space-between;margin-top:20px}
+.m-nav button{background:none;border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;transition:.25s}
+.m-nav button:hover{border-color:var(--c1);color:var(--c1)}
+
+/* Workshops list */
+.wlist{margin-top:60px;border-top:1px solid var(--line)}
+.wrow{display:grid;grid-template-columns:80px 1.3fr 1fr 160px;gap:24px;align-items:center;padding:30px 10px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:color .4s}
+.wrow::before{content:"";position:absolute;inset:0;background:var(--grad);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.wrow:hover::before{transform:none}
+.wrow:hover{color:var(--bg)}
+.wrow:hover p,.wrow:hover .lv{color:var(--bg)}
+.wrow .n{font-family:"JetBrains Mono";font-size:.86rem;color:var(--muted)}
+.wrow:hover .n{color:var(--bg)}
+.wrow h3{font-size:clamp(1.2rem,2.4vw,2rem);font-weight:700}
+.wrow p{color:var(--muted);font-size:.92rem;transition:color .4s}
+.wrow .lv{font-family:"JetBrains Mono";font-size:.8rem;color:var(--c4);text-align:right;transition:color .4s}
+.preview{position:fixed;width:200px;height:200px;border-radius:30px;pointer-events:none;z-index:40;display:grid;place-items:center;font-size:6rem;background:var(--bg2);border:1px solid var(--line);opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-8deg);transition:opacity .3s,transform .3s}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+
+/* Speakers */
+.spks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.spk{aspect-ratio:3/4;border-radius:26px;border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.spk .bgfx{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.spk:hover .bgfx{transform:scale(1.15) rotate(4deg)}
+.spk .ini{position:absolute;top:20px;left:22px;font-family:Unbounded;font-weight:900;font-size:4.5rem;line-height:1;color:rgba(255,255,255,.9);mix-blend-mode:overlay}
+.spk h3{position:relative;font-size:1.05rem;font-weight:700}
+.spk .r{position:relative;font-size:.88rem;color:#fff}
+.spk .tp{position:relative;font-family:"JetBrains Mono";font-size:.8rem;margin-top:10px;max-height:0;overflow:hidden;transition:max-height .5s;color:#fff}
+.spk:hover .tp{max-height:80px}
+.spk::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,15,42,.85));pointer-events:none}
+.spk>*{z-index:1}
+
+/* Competitions */
+.comps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.cp{border:1px solid var(--line);border-radius:26px;padding:34px;background:var(--card);position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
+.cp .big{font-family:Unbounded;font-weight:900;font-size:5rem;line-height:1;margin-bottom:auto;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp h3{font-size:1.3rem;font-weight:700;margin:24px 0 10px}
+.cp p{color:var(--muted);font-size:.92rem}
+.cp ul{list-style:none;margin-top:18px;font-family:"JetBrains Mono";font-size:.82rem;color:var(--muted);display:grid;gap:6px}
+.cp li::before{content:"→ ";color:var(--c1)}
+.cp .ring{position:absolute;width:320px;height:320px;border-radius:50%;border:1px dashed var(--line);right:-120px;top:-120px;animation:spin 40s linear infinite}
+
+/* Family / mentors split */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:60px}
+.panel{border:1px solid var(--line);border-radius:30px;padding:44px;position:relative;overflow:hidden}
+.panel.fam{background:radial-gradient(circle at 100% 0,rgba(227,27,19,.25),transparent 55%),var(--bg2)}
+.panel.men{background:radial-gradient(circle at 0 100%,rgba(110,168,255,.2),transparent 55%),var(--bg2)}
+.panel h3{font-size:2rem;font-weight:900;text-transform:uppercase;margin-bottom:14px}
+.panel>p{color:var(--muted);margin-bottom:28px}
+.steps{display:grid;gap:10px}
+.stp{display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.stp b{font-family:Unbounded;font-size:.86rem;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;flex-shrink:0}
+.panel.solo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.panel.solo .steps{grid-template-columns:1fr 1fr}
+.stp span{font-size:.92rem}
+.stp span strong{font-weight:600}
+
+/* CTA */
+.cta{text-align:center;padding:170px 0;overflow:hidden}
+.cta h2{font-size:clamp(3rem,12vw,11rem);font-weight:900;text-transform:uppercase;line-height:.9}
+.cta h2 .o{display:inline-block;padding:0 .08em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cdown{display:flex;justify-content:center;gap:clamp(10px,3vw,40px);margin:50px 0}
+.cdown div b{display:block;font-family:Unbounded;font-weight:300;font-size:clamp(2.4rem,7vw,6rem);line-height:1}
+.cdown div small{font-family:"JetBrains Mono";font-size:.78rem;color:var(--muted);letter-spacing:.2em}
+.mag{display:inline-flex;align-items:center;justify-content:center;width:190px;height:190px;border-radius:50%;background:var(--grad);color:var(--bg);font-family:Unbounded;font-weight:700;font-size:1rem;text-transform:uppercase;transition:transform .2s ease-out;box-shadow:0 0 80px rgba(64,124,202,.5)}
+.glow{position:absolute;width:70vw;height:70vw;left:15vw;top:10%;border-radius:50%;background:radial-gradient(circle,rgba(64,124,202,.25),transparent 60%);filter:blur(40px);z-index:-1;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.15)}}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.mail{font-family:Unbounded;font-weight:500;font-size:clamp(1.1rem,2.4vw,1.9rem);display:inline-block;margin-top:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:1px solid var(--line);padding-bottom:6px;word-break:break-all}
+form{display:grid;gap:4px}
+.fld{position:relative}
+.fld input,.fld textarea,.fld select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-size:1.1rem;padding:26px 0 12px;outline:none;transition:border-color .3s}
+.fld select option{background:var(--bg2)}
+.fld label{position:absolute;left:0;top:26px;color:var(--muted);transition:.25s;pointer-events:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--c1)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:4px;font-size:.8rem;color:var(--c1);font-family:"JetBrains Mono"}
+.send{margin-top:26px;justify-self:start;padding:18px 34px;border-radius:999px;border:1px solid var(--text);background:none;color:var(--text);font-family:Unbounded;font-size:.85rem;cursor:pointer;transition:.3s}
+.send:hover{background:var(--text);color:var(--bg)}
+
+/* Footer */
+footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.fgrid p,.fgrid li{color:var(--muted);font-size:.9rem}
+.fgrid ul{list-style:none;display:grid;gap:8px}
+.fgrid h4{font-family:"JetBrains Mono";font-size:.8rem;letter-spacing:.2em;color:var(--c1);margin-bottom:16px;font-weight:400}
+.fgrid a:hover{color:var(--text)}
+.giant{font-family:Unbounded;font-weight:900;font-size:min(11.2vw,158px);line-height:1;text-transform:uppercase;margin-top:70px;color:rgba(255,255,255,.07);transition:color .6s}
+.giant:hover{color:rgba(255,255,255,.14)}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.86rem;margin-top:30px;font-family:"JetBrains Mono"}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.split-up .ch{display:inline-block;transform:translateY(140%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.split-up .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.24em .08em .1em;margin:-.24em -.08em -.1em}
+.split-up.in .ch{transform:none}
+
+@media (max-width:1060px){
+  nav ul{display:none;position:fixed;inset:76px 0 auto 0;flex-direction:column;background:rgba(10,15,42,.96);backdrop-filter:blur(16px);padding:16px 28px 24px;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  nav a{font-size:1rem}
+  .burger{display:block}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .spks{grid-template-columns:repeat(2,1fr)}
+  .comps,.duo,.contact,.panel.solo{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .st:nth-child(2){border-right:none}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .wrow{grid-template-columns:50px 1fr;gap:10px 18px}.wrow p,.wrow .lv{grid-column:2;text-align:left}
+  .preview{display:none}
+}
+@media (max-width:700px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}.tile{min-height:220px}.t-big,.t-wide{grid-column:auto;grid-row:auto}.t-big{min-height:340px}
+  .hscroll{height:auto}.hs-sticky{position:static;height:auto;padding:100px 0}.hs-track{flex-direction:column;padding:0 20px;transform:none!important}.day{flex:auto;padding:26px}
+  .hs-dots{display:none}
+  .ev{grid-template-columns:1fr;gap:6px}
+  .fgrid{grid-template-columns:1fr}
+  .panel.solo .steps{grid-template-columns:1fr}
+  .panel{padding:28px}
+  .scene-hint{top:auto;margin:14px;width:max-content}
+  .scene-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  html,body{overflow-x:hidden}
+  .logo{font-size:.7rem;gap:8px}.logo img{height:36px}.logo span{padding-left:8px}
+  .kicker{font-size:.78rem;letter-spacing:.12em}
+  .spk{aspect-ratio:4/5;padding:16px}.spk .ini{font-size:2.8rem;top:14px;left:16px}.spk h3{font-size:.9rem}.spk .r{font-size:.82rem}.spk .tp{max-height:80px}
+  .spks{gap:10px}
+  .mag{width:150px;height:150px;font-size:.85rem}
+  .cdown div b{font-size:2.4rem}
+  .scene-swipe{display:block!important}
+  #school{width:820px;max-width:none}
+  .scroll-hint,.shape-tag{display:none}
+  .wrap{padding:0 20px}
+  .hero h1{font-size:11.6vw}
+  .day-top{flex-wrap:wrap;gap:4px 14px}.day-top h3{font-size:1.7rem}
+  .ev .tag{justify-self:start}
+  .scene-hint{position:sticky;left:14px}
+  section{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.split-up .ch{transform:none}}
 </style>
 </head>
-<body>
+<body class="loading">
 
-<header>
+<div id="loader">
+  <div id="boot"></div>
+  <div id="pct">000</div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="m-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="m-x" id="mX" aria-label="Kapat">✕</button>
+    <div class="m-hero" id="mHero"><span class="no" id="mNo"></span><span class="e" id="mEmoji"></span><span class="rm" id="mRoom"></span></div>
+    <div class="m-body">
+      <span class="m-lv" id="mLv"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <div class="m-meta"><span id="mDay"></span><span id="mTime"></span><span id="mPlace"></span></div>
+      <div class="m-nav"><button id="mPrev">← Önceki oda</button><button id="mNext">Sonraki oda →</button></div>
+    </div>
+  </div>
+</div>
+<div class="cur"></div><div class="cur-ring"></div>
+<div id="prog"></div>
+
+<header id="hdr">
   <div class="wrap nav">
-    <a href="#anasayfa" class="logo"><div class="logo-mark">&lt;/&gt;</div><span>Kodlama<b>Haftası</b></span></a>
+    <a href="#anasayfa" class="logo"><img src="eyuboglu.webp" alt="Eyüboğlu Eğitim Kurumları" width="227" height="80"><span>KODLAMA HAFTASI</span></a>
     <nav>
-      <button class="burger" aria-label="Menü" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+      <button class="burger" onclick="document.querySelector('nav ul').classList.toggle('open')">MENÜ</button>
       <ul>
         <li><a href="#anasayfa">Anasayfa</a></li>
         <li><a href="#takvim">Etkinlik Takvimi</a></li>
         <li><a href="#atolyeler">Atölyeler</a></li>
         <li><a href="#konusmacilar">Konuşmacılar</a></li>
-        <li><a href="#yarismalar">Yarışmalar & Maratonlar</a></li>
         <li><a href="#aile">Aile Katılımı</a></li>
-        <li><a href="#mentorler">Öğrenci Mentörleri</a></li>
         <li><a href="#iletisim">İletişim</a></li>
       </ul>
     </nav>
@@ -210,338 +399,579 @@
 
 <!-- HERO -->
 <div class="hero" id="anasayfa">
-  <video autoplay muted loop playsinline>
-    <source src="homepage.mp4" type="video/mp4">
-  </video>
-  <canvas id="net"></canvas>
-  <div class="grid-bg"></div>
-  <div class="wrap hero-inner">
-    <div class="tagline"><i></i>Yapay Zeka • Robotik • Sürdürülebilirlik • Yeni Nesil Öğrenme</div>
-    <h1>Geleceğin<br><span class="grad">Okulu</span></h1>
-    <div class="typed mono" id="typed"></div>
-    <p class="lead">2036 yılında bir okul günü nasıl geçecek? Bu hafta sınıfları, laboratuvarları ve bahçeleri kodla yeniden tasarlıyoruz. Öğrenciler, öğretmenler ve aileler birlikte geleceğin okulunu bugünden inşa ediyor.</p>
-    <div class="meta">
-      <div class="chip">📅 <b>7–11 Aralık 2026</b></div>
-      <div class="chip">📍 <b>Eyüboğlu Eğitim Kurumları</b></div>
-      <div class="chip">🏫 <b>Tüm kampüsler</b></div>
+  <video autoplay muted loop playsinline><source src="homepage.mp4" type="video/mp4"></video>
+  <canvas id="orb"></canvas>
+  <div class="shape-tag mono">// form: <b id="shapeName">küre</b> · fareyle döndür</div>
+  <div class="scroll-hint">KAYDIR</div>
+  <div class="wrap hero-ui">
+    <div class="kicker">KODLAMA HAFTASI 2026 · EYÜBOĞLU</div>
+    <h1><span class="l1 scramble" data-text="GELECEĞİN">GELECEĞİN</span><span class="l2">OKULU<span class="fill">OKULU</span></span></h1>
+    <div class="hero-row">
+      <p>Beş gün boyunca sınıfları, laboratuvarları ve kampüsleri kodla yeniden tasarlıyoruz.</p>
+      <div class="when">
+        <div><small>TARİH</small><b>7–11 Aralık</b></div>
+        <div><small>YER</small><b>Tüm Kampüsler</b></div>
+      </div>
     </div>
-    <div class="cta">
-      <a href="#takvim" class="btn btn-primary">Programı İncele →</a>
-      <a href="#yarismalar" class="btn btn-ghost">Yarışmalara Katıl</a>
-    </div>
-    <div class="countdown" id="countdown"></div>
   </div>
 </div>
 
-<div class="wrap">
-  <div class="pillars">
-    <div class="pillar reveal"><div class="ic">🤖</div><h3>Akıllı Sınıflar</h3><p>Yapay zeka destekli, her öğrencinin hızına uyum sağlayan öğrenme.</p></div>
-    <div class="pillar reveal"><div class="ic">🌱</div><h3>Yeşil Kampüs</h3><p>Sensörlerle enerjisini ve suyunu yöneten sürdürülebilir okullar.</p></div>
-    <div class="pillar reveal"><div class="ic">🥽</div><h3>Sınırsız Laboratuvar</h3><p>AR/VR ile Mars'tan hücrenin içine kadar sanal deneyler.</p></div>
-    <div class="pillar reveal"><div class="ic">🤝</div><h3>Birlikte Üretmek</h3><p>Öğrenci, öğretmen ve aile işbirliğiyle tasarlanan okul.</p></div>
-  </div>
-</div>
+<div class="marq"><div class="marq-track" id="mq1"></div></div>
 
-<!-- TAKVİM -->
-<section id="takvim">
+<!-- MANIFESTO -->
+<section class="manifesto">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">// 01 — TAKVİM</div>
-      <h2>Etkinlik Takvimi</h2>
-      <p>Beş gün, beş farklı gelecek senaryosu. Her gün geleceğin okulunun bir parçasını kodluyor, deniyor ve tartışıyoruz.</p>
-    </div>
-    <div class="tabs" id="tabs"></div>
-    <div class="day-theme" id="dayTheme"></div>
-    <div class="events" id="events"></div>
+    <span class="label">// 00 — MANİFESTO</span>
+    <p id="manifesto">Geleceğin okulunda sıralar yok, *fikirler* var. Ders zili yerine *merak* çalıyor. Sınıflar duvarlarla değil, *kodla* çiziliyor. Ve bu okulu biz değil, *siz* inşa ediyorsunuz.</p>
   </div>
 </section>
+
+<!-- BENTO -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <span class="label rv">// 01 — VİZYON</span>
+    <h2 class="h2 split-up">Okulu yeniden <em>kodluyoruz</em></h2>
+    <div class="bento">
+      <div class="tile t-big t-accent rv"><div class="glyph"><span>AI</span></div><span class="num">01</span><h3>Akıllı Sınıflar</h3><p>Her öğrencinin hızına uyum sağlayan, yapay zeka destekli kişisel öğrenme yolculukları.</p></div>
+      <div class="tile rv"><span class="em" data-i="leaf"></span><span class="num">02</span><h3>Yeşil Kampüs</h3><p>Enerjisini ve suyunu sensörlerle yöneten okullar.</p></div>
+      <div class="tile rv"><span class="em" data-i="vr"></span><span class="num">03</span><h3>Sınırsız Lab</h3><p>AR/VR ile Mars'tan hücrenin içine kadar.</p></div>
+      <div class="tile t-wide t-lime rv"><span class="em" data-i="robot"></span><span class="num">04</span><h3>Robot Arkadaşlar</h3><p>Kütüphaneden kantine, okulun her köşesinde öğrencilerin programladığı robotlar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM (horizontal) -->
+<section class="hscroll" id="takvim">
+  <div class="hs-sticky">
+    <div class="wrap hs-head">
+      <div><span class="label">// 02 — ETKİNLİK TAKVİMİ</span><h2 class="h2">5 gün, <em>5 gelecek</em></h2></div>
+      <div class="hs-dots" id="dots"></div>
+    </div>
+    <div class="hs-track" id="track"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="st rv"><b data-count="5">0</b><span>gün</span></div>
+  <div class="st rv"><b data-count="15">0</b><span>etkinlik</span></div>
+  <div class="st rv"><b data-count="6">0</b><span>atölye</span></div>
+  <div class="st rv"><b data-count="4">0</b><span>kampüs</span></div>
+</div>
 
 <!-- ATÖLYELER -->
 <section id="atolyeler">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">// 02 — ATÖLYELER</div>
-      <h2>Atölyeler</h2>
-      <p>Dinlemek yok, yapmak var. Her yaş grubu için geleceğin okulunu elleriyle inşa ettikleri uygulamalı atölyeler.</p>
+    <span class="label rv">// 03 — ATÖLYELER</span>
+    <h2 class="h2 split-up">Dinleme, <em>yap.</em></h2>
+    <p class="sub rv">Geleceğin okulunu gez. Binadaki her oda bir atölye. Merak ettiğin odaya tıkla, içinde ne olduğunu gör.</p>
+    <div class="scene-wrap rv" id="sceneWrap">
+      <div class="scene-hint"><i></i>Odalara tıkla, atölyeleri keşfet</div>
+      <svg id="school" viewBox="0 0 1200 680" role="img" aria-label="Geleceğin okulu: odalara tıklayarak atölyeleri keşfedin">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10173a"/><stop offset="1" stop-color="#0c1233"/></linearGradient>
+          <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#6ea8ff"/><stop offset=".4" stop-color="#8f9fe0"/><stop offset=".7" stop-color="#ff5a50"/><stop offset="1" stop-color="#dbe7ff"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea8ff" stop-opacity=".25"/><stop offset="1" stop-color="#8f9fe0" stop-opacity=".05"/></linearGradient>
+          <linearGradient id="shineG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="roofClip"><rect x="380" y="222" width="450" height="24"/></clipPath>
+          <clipPath id="domeClip"><path d="M870 520 A95 95 0 0 1 1060 520 Z"/></clipPath>
+        </defs>
+
+        <!-- arka plan -->
+        <g class="lyr" data-depth="6">
+          <rect width="1200" height="680" fill="url(#sky)"/>
+          <g id="stars"></g>
+          <circle cx="1090" cy="90" r="30" fill="#f2f4ff" opacity=".9"/><circle cx="1104" cy="80" r="28" fill="#10173a"/>
+          <g class="cloud" opacity=".18"><ellipse cx="100" cy="110" rx="70" ry="16" fill="#bcc4e0"/><ellipse cx="140" cy="98" rx="40" ry="14" fill="#bcc4e0"/></g>
+          <g class="cloud b" opacity=".12"><ellipse cx="0" cy="170" rx="90" ry="18" fill="#bcc4e0"/><ellipse cx="40" cy="156" rx="46" ry="16" fill="#bcc4e0"/></g>
+          <g fill="#141d48" opacity=".9">
+            <rect x="0" y="470" width="60" height="130"/><rect x="65" y="510" width="40" height="90"/><rect x="1080" y="480" width="55" height="120"/><rect x="1140" y="440" width="60" height="160"/><rect x="1040" y="530" width="36" height="70"/>
+          </g>
+        </g>
+
+        <!-- drone -->
+        <g>
+          <g>
+            <rect x="-18" y="-3" width="36" height="6" rx="3" fill="#dbe7ff"/>
+            <line x1="-22" y1="-7" x2="-10" y2="-7" stroke="#fff" stroke-width="2" class="tw"/><line x1="10" y1="-7" x2="22" y2="-7" stroke="#fff" stroke-width="2" class="tw"/>
+            <circle cx="0" cy="6" r="3" fill="#ff5a50" class="tw"/>
+            <animateMotion dur="18s" repeatCount="indefinite" path="M-60 150 C 200 60, 400 200, 600 110 S 1000 60, 1260 160"/>
+          </g>
+        </g>
+
+        <g class="lyr" data-depth="12">
+          <!-- zemin -->
+          <rect x="0" y="600" width="1200" height="80" fill="#111940"/>
+          <line x1="0" y1="600" x2="1200" y2="600" stroke="rgba(255,255,255,.15)"/>
+          <path d="M560 600 L520 680 L690 680 L650 600 Z" fill="rgba(110,168,255,.05)"/>
+          <g stroke="#6ea8ff" stroke-opacity=".35" stroke-dasharray="6 10"><line x1="605" y1="610" x2="605" y2="680"/></g>
+
+          <!-- rüzgar türbini -->
+          <line x1="110" y1="600" x2="110" y2="390" stroke="#dde2f5" stroke-width="4"/>
+          <g class="spin"><circle cx="110" cy="390" r="6" fill="#dde2f5"/><path d="M110 390 L104 320 L116 320 Z M110 390 L176 418 L170 428 Z M110 390 L50 428 L44 418 Z" fill="#e8ecff"/></g>
+
+          <!-- sera -->
+          <g>
+            <path d="M175 490 L262 432 L350 490 Z" fill="url(#glass)" stroke="#dbe7ff" stroke-opacity=".5"/>
+            <rect x="175" y="490" width="175" height="110" fill="url(#glass)" stroke="#dbe7ff" stroke-opacity=".5"/>
+            <line x1="233" y1="490" x2="233" y2="600" stroke="#dbe7ff" stroke-opacity=".3"/><line x1="291" y1="490" x2="291" y2="600" stroke="#dbe7ff" stroke-opacity=".3"/>
+            <g fill="#4fb286"><circle cx="200" cy="575" r="14"/><circle cx="228" cy="582" r="10"/><circle cx="262" cy="570" r="16"/><circle cx="300" cy="580" r="12"/><circle cx="328" cy="572" r="14"/></g>
+            <text x="186" y="510" font-family="JetBrains Mono" font-size="10" fill="#dbe7ff" letter-spacing="1.5">SERA</text>
+          </g>
+
+          <!-- ana bina -->
+          <rect x="370" y="250" width="470" height="350" fill="#18214f" stroke="rgba(255,255,255,.15)"/>
+          <!-- güneş paneli -->
+          <g>
+            <polygon points="380,246 830,246 815,222 395,222" fill="#232f60" stroke="#6ea8ff" stroke-opacity=".4"/>
+            <g stroke="#6ea8ff" stroke-opacity=".25"><line x1="470" y1="222" x2="465" y2="246"/><line x1="560" y1="222" x2="557" y2="246"/><line x1="650" y1="222" x2="652" y2="246"/><line x1="740" y1="222" x2="745" y2="246"/><line x1="390" y1="234" x2="822" y2="234"/></g>
+            <g clip-path="url(#roofClip)"><rect class="shine" x="380" y="222" width="80" height="24" fill="url(#shineG)"/></g>
+          </g>
+          <!-- anten -->
+          <line x1="800" y1="222" x2="800" y2="209" stroke="#dde2f5" stroke-width="2"/><circle cx="800" cy="207" r="4" fill="#ff5a50" class="tw" filter="url(#glow)"/>
+          <!-- hologram tabela -->
+          <g class="holo">
+            <text x="605" y="198" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="21" fill="url(#hg)" filter="url(#glow)" letter-spacing="1">EYÜBOĞLU EĞİTİM KURUMLARI</text>
+            <path d="M520 208 L605 222 L690 208" fill="none" stroke="#6ea8ff" stroke-opacity=".3"/>
+          </g>
+
+          <!-- ODALAR -->
+          <!-- 0 Bilgisayar Lab -->
+          <g class="room" data-w="0" tabindex="0" role="button" aria-label="Bilgisayar Lab atölyesi">
+            <rect class="frame" x="385" y="265" width="215" height="100" rx="6"/>
+            <g><rect x="402" y="285" width="52" height="34" rx="3" fill="#232f60" stroke="#8f9fe0"/><rect x="466" y="285" width="52" height="34" rx="3" fill="#232f60" stroke="#8f9fe0"/><rect x="530" y="285" width="52" height="34" rx="3" fill="#232f60" stroke="#8f9fe0"/>
+              <g stroke-width="2" stroke-linecap="round"><line class="code" x1="408" y1="294" x2="440" y2="294" stroke="#6ea8ff"/><line class="code" x1="408" y1="302" x2="430" y2="302" stroke="#ff5a50" style="animation-delay:.5s"/><line class="code" x1="472" y1="294" x2="505" y2="294" stroke="#dbe7ff" style="animation-delay:1s"/><line class="code" x1="472" y1="302" x2="495" y2="302" stroke="#6ea8ff" style="animation-delay:1.5s"/><line class="code" x1="536" y1="294" x2="570" y2="294" stroke="#ff5a50" style="animation-delay:.8s"/><line class="code" x1="536" y1="302" x2="556" y2="302" stroke="#dbe7ff" style="animation-delay:2s"/></g>
+              <rect x="402" y="325" width="180" height="5" fill="#3a4a87"/></g>
+            <text class="rlabel" x="395" y="356">BİLGİSAYAR LAB</text>
+            <g class="hot"><circle class="pulse" cx="580" cy="352" r="9" fill="#8f9fe0"/><circle class="core" cx="580" cy="352" r="11" fill="#8f9fe0"/><text x="580" y="356" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#0a0f2a" font-weight="600">1</text></g>
+          </g>
+          <!-- 5 Kütüphane -->
+          <g class="room" data-w="5" tabindex="0" role="button" aria-label="Kütüphane atölyesi">
+            <rect class="frame" x="610" y="265" width="215" height="100" rx="6"/>
+            <g><line x1="625" y1="310" x2="810" y2="310" stroke="#3a4a87" stroke-width="3"/><line x1="625" y1="340" x2="810" y2="340" stroke="#3a4a87" stroke-width="3"/>
+              <g id="books1"></g></g>
+            <text class="rlabel" x="620" y="356">KÜTÜPHANE</text>
+            <g class="hot"><circle class="pulse" cx="805" cy="285" r="9" fill="#ffffff"/><circle class="core" cx="805" cy="285" r="11" fill="#e8ecff"/><text x="805" y="289" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#0a0f2a" font-weight="600">6</text></g>
+          </g>
+          <!-- 1 Akıllı Sınıf -->
+          <g class="room" data-w="1" tabindex="0" role="button" aria-label="Akıllı Sınıf atölyesi">
+            <rect class="frame" x="385" y="375" width="215" height="100" rx="6"/>
+            <rect x="400" y="388" width="70" height="38" rx="3" fill="#0a2a33" stroke="#6ea8ff"/>
+            <text x="408" y="404" font-family="JetBrains Mono" font-size="11" fill="#6ea8ff">22.4°C</text>
+            <rect x="408" y="412" width="54" height="5" rx="2" fill="#123"/><rect class="co2" x="408" y="412" width="54" height="5" rx="2" fill="#dbe7ff"/>
+            <g class="spin" ><circle cx="565" cy="400" r="3" fill="#dde2f5"/><path d="M565 400 L565 384 L570 392 Z M565 400 L579 408 L570 410 Z M565 400 L551 408 L556 400 Z" fill="#dde2f5"/></g>
+            <g fill="#3a4a87"><rect x="485" y="440" width="34" height="6"/><rect x="530" y="440" width="34" height="6"/><rect x="440" y="440" width="34" height="6"/></g>
+            <text class="rlabel" x="395" y="466">AKILLI SINIF</text>
+            <g class="hot"><circle class="pulse" cx="580" cy="462" r="9" fill="#6ea8ff"/><circle class="core" cx="580" cy="462" r="11" fill="#6ea8ff"/><text x="580" y="466" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#0a0f2a" font-weight="600">2</text></g>
+          </g>
+          <!-- 4 Dijital Stüdyo -->
+          <g class="room" data-w="4" tabindex="0" role="button" aria-label="Dijital Stüdyo atölyesi">
+            <rect class="frame" x="610" y="375" width="215" height="100" rx="6"/>
+            <g><rect x="630" y="388" width="30" height="52" rx="6" fill="#232f60" stroke="#dbe7ff"/><rect x="672" y="388" width="30" height="52" rx="6" fill="#232f60" stroke="#dbe7ff"/><rect x="714" y="388" width="30" height="52" rx="6" fill="#232f60" stroke="#dbe7ff"/>
+              <g class="tw"><rect x="636" y="396" width="8" height="8" rx="2" fill="#ff5a50"/><rect x="646" y="396" width="8" height="8" rx="2" fill="#6ea8ff"/><rect x="678" y="396" width="18" height="4" rx="2" fill="#dbe7ff"/><rect x="678" y="404" width="12" height="4" rx="2" fill="#8f9fe0"/></g>
+              <g class="tw" style="animation-delay:1.5s"><rect x="720" y="396" width="18" height="18" rx="4" fill="#ffb3ad"/><rect x="636" y="410" width="18" height="4" rx="2" fill="#8f9fe0"/></g></g>
+            <text class="rlabel" x="620" y="466">DİJİTAL STÜDYO</text>
+            <g class="hot"><circle class="pulse" cx="805" cy="395" r="9" fill="#dbe7ff"/><circle class="core" cx="805" cy="395" r="11" fill="#dbe7ff"/><text x="805" y="399" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#0a0f2a" font-weight="600">5</text></g>
+          </g>
+          <!-- 3 Kantin -->
+          <g class="room" data-w="3" tabindex="0" role="button" aria-label="Kantin atölyesi">
+            <rect class="frame" x="385" y="485" width="160" height="113" rx="6"/>
+            <rect x="398" y="500" width="134" height="14" rx="3" fill="#3a4a87"/>
+            <g class="tw"><circle cx="415" cy="497" r="5" fill="#ffb3ad"/><circle cx="440" cy="497" r="5" fill="#ff5a50"/></g>
+            <g class="bot"><rect x="398" y="560" width="22" height="20" rx="5" fill="#ffb3ad"/><circle cx="405" cy="568" r="2.5" fill="#0a0f2a"/><circle cx="413" cy="568" r="2.5" fill="#0a0f2a"/><line x1="409" y1="560" x2="409" y2="552" stroke="#ffb3ad" stroke-width="2"/><circle cx="409" cy="551" r="2.5" fill="#ff5a50" class="tw"/><circle cx="402" cy="583" r="3" fill="#dde2f5"/><circle cx="416" cy="583" r="3" fill="#dde2f5"/><rect x="396" y="555" width="26" height="4" fill="#dbe7ff"/></g>
+            <text class="rlabel" x="395" y="532">KANTİN</text>
+            <g class="hot"><circle class="pulse" cx="525" cy="530" r="9" fill="#ffb3ad"/><circle class="core" cx="525" cy="530" r="11" fill="#ffb3ad"/><text x="525" y="534" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#0a0f2a" font-weight="600">4</text></g>
+          </g>
+          <!-- giriş -->
+          <rect x="555" y="495" width="100" height="105" fill="#0a2a33" stroke="#6ea8ff" stroke-opacity=".5"/>
+          <line x1="605" y1="495" x2="605" y2="600" stroke="#6ea8ff" stroke-opacity=".5"/>
+          <rect x="565" y="485" width="80" height="6" rx="3" fill="#6ea8ff" filter="url(#glow)" class="tw"/>
+          <!-- lobi ekran -->
+          <rect x="665" y="485" width="160" height="113" rx="6" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.1)"/>
+          <rect x="680" y="500" width="130" height="56" rx="4" fill="#0a0f2a" stroke="#ff5a50" stroke-opacity=".6"/>
+          <text x="745" y="524" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="url(#hg)">7–11 ARALIK</text>
+          <text x="745" y="544" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#bcc4e0" class="tw">KODLAMA HAFTASI</text>
+
+          <!-- 2 VR kubbesi -->
+          <g class="room" data-w="2" tabindex="0" role="button" aria-label="VR Kubbesi atölyesi">
+            <path class="frame" d="M870 520 A95 95 0 0 1 1060 520 L1060 598 L870 598 Z"/>
+            <g clip-path="url(#domeClip)" stroke="#ff5a50" stroke-opacity=".5" fill="none">
+              <ellipse class="dome-ring" cx="965" cy="520" rx="95" ry="95"/>
+              <ellipse class="dome-ring" cx="965" cy="520" rx="60" ry="95" style="animation-delay:-1.3s"/>
+              <ellipse class="dome-ring" cx="965" cy="520" rx="25" ry="95" style="animation-delay:-2.6s"/>
+              <line x1="870" y1="490" x2="1060" y2="490"/><line x1="870" y1="460" x2="1060" y2="460"/>
+            </g>
+            <g transform="translate(940 545)"><rect width="50" height="22" rx="10" fill="#ff5a50"/><circle cx="14" cy="11" r="6" fill="#0a0f2a"/><circle cx="36" cy="11" r="6" fill="#0a0f2a"/><circle cx="14" cy="11" r="2" fill="#6ea8ff" class="tw"/><circle cx="36" cy="11" r="2" fill="#6ea8ff" class="tw"/></g>
+            <text class="rlabel" x="882" y="590">VR KUBBESİ</text>
+            <g class="hot"><circle class="pulse" cx="1040" cy="455" r="9" fill="#ff5a50"/><circle class="core" cx="1040" cy="455" r="11" fill="#ff5a50"/><text x="1040" y="459" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#fff" font-weight="600">3</text></g>
+          </g>
+
+          <!-- ağaçlar -->
+          <g><rect x="1093" y="560" width="6" height="40" fill="#5a4a3a"/><circle cx="1096" cy="548" r="22" fill="#1f8a5a"/><circle cx="1110" cy="560" r="14" fill="#2aa36b"/></g>
+          <!-- gezgin robot -->
+          <g class="rover"><rect x="180" y="610" width="30" height="14" rx="4" fill="#6ea8ff"/><rect x="188" y="600" width="14" height="10" rx="3" fill="#6ea8ff"/><circle cx="198" cy="605" r="2" fill="#0a0f2a"/><circle cx="186" cy="627" r="4" fill="#dde2f5"/><circle cx="204" cy="627" r="4" fill="#dde2f5"/></g>
+        </g>
+      </svg>
     </div>
-    <div class="cards">
-      <div class="card reveal"><div class="ic">🧠</div><h3>Öğretmen Asistanı Bot</h3><p>Ödevleri açıklayan, soru üreten ve geri bildirim veren kendi yapay zeka asistanını tasarla.</p><div class="lvl">ORTAOKUL · LİSE</div></div>
-      <div class="card reveal"><div class="ic">🌡️</div><h3>Akıllı Sınıf Sensörleri</h3><p>Micro:bit ile sıcaklık, ışık ve CO₂ ölçen, sınıfı kendi kendine havalandıran sistem kur.</p><div class="lvl">İLKOKUL 4 · ORTAOKUL</div></div>
-      <div class="card reveal"><div class="ic">🥽</div><h3>VR Sınıf Tasarımı</h3><p>Hayalindeki sınıfı 3B modelle ve sanal gerçeklik gözlüğüyle içinde dolaş.</p><div class="lvl">ORTAOKUL · LİSE</div></div>
-      <div class="card reveal"><div class="ic">🐝</div><h3>Robot Kantin Görevlisi</h3><p>Blok tabanlı kodlamayla sipariş taşıyan mini robotları programla.</p><div class="lvl">İLKOKUL</div></div>
-      <div class="card reveal"><div class="ic">📱</div><h3>Okul Uygulaması Hackathonu</h3><p>Ders programı, yemek menüsü ve kulüpleri tek uygulamada toplayan prototipi tasarla.</p><div class="lvl">LİSE</div></div>
-      <div class="card reveal"><div class="ic">⚖️</div><h3>Etik Masa</h3><p>Yapay zeka not verebilir mi? Kamera sınıfta olmalı mı? Geleceğin okul kurallarını tartış.</p><div class="lvl">TÜM YAŞLAR</div></div>
-    </div>
+    <p class="scene-swipe mono" style="display:none;font-size:.72rem;color:var(--muted);margin-top:10px">← Çizimi parmağınla kaydır →</p>
+    <div class="chips" id="chips"></div>
   </div>
 </section>
 
 <!-- KONUŞMACILAR -->
 <section id="konusmacilar">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">// 03 — KONUŞMACILAR</div>
-      <h2>Konuşmacılar</h2>
-      <p>Eğitim teknolojileri, yapay zeka ve tasarım dünyasından konuklarımız geleceğin okuluna dair vizyonlarını paylaşıyor.</p>
-    </div>
-    <div class="speakers" id="speakers"></div>
-  </div>
-</section>
-
-<!-- YARIŞMALAR -->
-<section id="yarismalar">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">// 04 — YARIŞMALAR & MARATONLAR</div>
-      <h2>Yarışmalar & Maratonlar</h2>
-      <p>Fikrini koda, kodunu prototipe dönüştür. Kazanan projeler okulumuzda gerçekten hayata geçirilecek.</p>
-    </div>
-    <div class="comp">
-      <div class="card reveal"><div class="ic">⏱️</div><h3>24 Saat: Geleceğin Okulu Hackathonu</h3><p>Lise takımları, okul hayatındaki gerçek bir sorunu çözen dijital ürün geliştiriyor.</p>
-        <ul><li>👥 3–5 kişilik takımlar</li><li>📍 Çamlıca Kampüsü</li><li>🏆 Ödül: Projenin okulda uygulanması</li></ul></div>
-      <div class="card reveal"><div class="ic">🏗️</div><h3>Hayalimdeki Okul Tasarım Yarışması</h3><p>İlkokul ve ortaokul öğrencileri geleceğin okulunu Minecraft Education veya Tinkercad ile tasarlıyor.</p>
-        <ul><li>👤 Bireysel veya ikili</li><li>💻 Çevrim içi teslim</li><li>🏆 Ödül: 3B yazıcı ile maket</li></ul></div>
-      <div class="card reveal"><div class="ic">🦾</div><h3>Robot Görev Ligi</h3><p>Okul koridorunu temsil eden parkurda, robotlar kütüphaneye kitap taşıma görevini tamamlıyor.</p>
-        <ul><li>👥 2–4 kişilik takımlar</li><li>📍 Kemerburgaz Kampüsü</li><li>🏆 Ödül: Robotik seti</li></ul></div>
-    </div>
+    <span class="label rv">// 04 — KONUŞMACILAR</span>
+    <h2 class="h2 split-up">Geleceği <em>anlatanlar</em></h2>
+    <div class="spks" id="spks"></div>
   </div>
 </section>
 
 <!-- AİLE -->
-<section id="aile">
-  <div class="wrap split">
-    <div>
-      <div class="sec-head reveal" style="margin-bottom:26px">
-        <div class="eyebrow">// 05 — AİLE KATILIMI</div>
-        <h2>Aile Katılımı</h2>
-        <p>Geleceğin okulu aileleri de içine alır. 4. sınıf öğrencilerimiz ve velileri birlikte kodlayarak çocuklarının yarın okuyacağı okulu tasarlıyor.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal"><div class="n">01</div><div><h3>Tanış</h3><p>"Benim okulum, senin okulun": ebeveyn ve çocuk okul anılarını karşılaştırıyor.</p></div></div>
-        <div class="step reveal"><div class="n">02</div><div><h3>Tasarla</h3><p>Birlikte geleceğin sınıfında olacak tek bir akıllı nesne seçip çiziyorlar.</p></div></div>
-        <div class="step reveal"><div class="n">03</div><div><h3>Kodla</h3><p>Scratch ile o nesnenin nasıl çalıştığını gösteren mini animasyonu hazırlıyorlar.</p></div></div>
-        <div class="step reveal"><div class="n">04</div><div><h3>Paylaş</h3><p>Projeler "Gelecek Duvarı"nda sergileniyor.</p></div></div>
+<section id="aile" style="padding-top:40px">
+  <div class="wrap">
+    <span class="label rv">// 05 — BİRLİKTE</span>
+    <h2 class="h2 split-up">Okul <em>hepimizin</em></h2>
+    <div class="duo">
+      <div class="panel fam solo rv">
+        <div><h3>Aile Katılımı</h3>
+        <p style="color:var(--muted)">4. sınıf öğrencilerimiz ve velileri yan yana oturup birlikte kod yazıyor, çocuklarının yarın okuyacağı okulu tasarlıyor. Aile oturumları hafta boyunca kampüslerimizde yapılacak.</p></div>
+        <div class="steps">
+          <div class="stp"><b>01</b><span><strong>Tanış:</strong> ebeveyn ve çocuk okul anılarını karşılaştırıyor</span></div>
+          <div class="stp"><b>02</b><span><strong>Tasarla:</strong> geleceğin sınıfı için bir akıllı nesne çiziyor</span></div>
+          <div class="stp"><b>03</b><span><strong>Kodla:</strong> Scratch ile nesneyi canlandırıyor</span></div>
+          <div class="stp"><b>04</b><span><strong>Paylaş:</strong> projeler "Gelecek Duvarı"nda sergileniyor</span></div>
+        </div>
       </div>
     </div>
-    <div class="visual reveal"><div class="orbit"></div><div class="big">👨‍👩‍👧</div></div>
   </div>
 </section>
 
-<!-- MENTÖRLER -->
-<section id="mentorler">
+<!-- CTA -->
+<section class="cta">
+  <div class="glow"></div>
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">// 06 — ÖĞRENCİ MENTÖRLERİ</div>
-      <h2>Öğrenci Mentörleri</h2>
-      <p>Geleceğin okulunda öğrenciler de öğretir. Lise öğrencilerimiz atölyelerde küçük arkadaşlarına rehberlik ediyor.</p>
-    </div>
-    <div class="mentor-stats">
-      <div class="stat reveal"><b data-count="60">0</b><p>gönüllü lise mentörü</p></div>
-      <div class="stat reveal"><b data-count="40">0</b><p>mentör destekli atölye oturumu</p></div>
-      <div class="stat reveal"><b data-count="1200">0</b><p>ulaşılacak öğrenci</p></div>
-    </div>
-    <div class="cards">
-      <div class="card reveal"><div class="ic">🎓</div><h3>Mentör Ol</h3><p>9–12. sınıf öğrencisiysen bilişim teknolojileri öğretmenine başvur, kısa bir eğitimden sonra atölyelerde görev al.</p></div>
-      <div class="card reveal"><div class="ic">🧩</div><h3>Ne Yapacaksın?</h3><p>Atölyelerde küçük gruplara eşlik edecek, takıldıkları yerde ipucu verecek ve projelerini sunmalarına yardım edeceksin.</p></div>
-      <div class="card reveal"><div class="ic">📜</div><h3>Ne Kazanacaksın?</h3><p>Mentörlük sertifikası, liderlik deneyimi ve sosyal sorumluluk saati.</p></div>
-    </div>
+    <span class="label">// GERİ SAYIM</span>
+    <h2 class="split-up">Geleceği<br><span class="o">kodla</span></h2>
+    <div class="cdown" id="cdown"></div>
+    <a href="#takvim" class="mag" id="mag">Programa<br>Git</a>
   </div>
 </section>
 
 <!-- İLETİŞİM -->
-<section id="iletisim">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">// 07 — İLETİŞİM</div>
-      <h2>İletişim</h2>
-      <p>Sorularınız, önerileriniz ya da konuşmacı olmak için bize yazın.</p>
+<section id="iletisim" style="border-top:1px solid var(--line)">
+  <div class="wrap contact">
+    <div>
+      <span class="label">// 06 — İLETİŞİM</span>
+      <h2 class="h2 split-up">Bize <em>yaz</em></h2>
+      <p class="sub">Sorularınız, önerileriniz ya da konuşmacı olmak için.</p>
+      <a class="mail" href="mailto:bilgisayar@eyuboglu.k12.tr">bilgisayar@eyuboglu.k12.tr</a>
+      <p class="sub" style="font-size:.9rem">Eyüboğlu Eğitim Kurumları · Bilişim Teknolojileri Bölümü</p>
     </div>
-    <div class="contact">
-      <div class="card reveal">
-        <h3>Bilişim Teknolojileri Bölümü</h3>
-        <p style="margin:10px 0 18px">Eyüboğlu Eğitim Kurumları</p>
-        <p>✉️ <a href="mailto:bilgisayar@eyuboglu.k12.tr">bilgisayar@eyuboglu.k12.tr</a></p>
-        <p style="margin-top:8px">🌐 <a href="https://www.eyuboglu.k12.tr" target="_blank" rel="noopener">eyuboglu.k12.tr</a></p>
-      </div>
-      <div class="card reveal">
-        <form id="form">
-          <input name="ad" placeholder="Ad Soyad" required>
-          <input name="eposta" type="email" placeholder="E-posta" required>
-          <select name="konu"><option>Genel soru</option><option>Yarışma başvurusu</option><option>Mentörlük</option><option>Konuşmacı olmak istiyorum</option></select>
-          <textarea name="mesaj" rows="4" placeholder="Mesajınız" required></textarea>
-          <button class="btn btn-primary" style="border:none;cursor:pointer">Gönder →</button>
-          <div class="ok" id="ok">E-posta uygulamanız açılıyor…</div>
-        </form>
-      </div>
-    </div>
+    <form id="form">
+      <div class="fld"><input name="ad" placeholder=" " required><label>Ad Soyad</label></div>
+      <div class="fld"><input name="eposta" type="email" placeholder=" " required><label>E-posta</label></div>
+      <div class="fld"><select name="konu"><option>Genel soru</option><option>Atölye kaydı</option><option>Aile oturumu</option><option>Konuşmacı olmak istiyorum</option></select></div>
+      <div class="fld"><textarea name="mesaj" rows="3" placeholder=" " required></textarea><label>Mesajınız</label></div>
+      <button class="send">Gönder →</button>
+    </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a href="#anasayfa" class="logo"><div class="logo-mark">&lt;/&gt;</div><span>Kodlama<b>Haftası</b></span></a>
-        <p style="margin-top:14px">Geleceğin Okulu temasıyla, öğrencilerimizin yarının öğrenme ortamlarını kodla tasarladığı bir hafta.</p>
-        <span class="powered">FUTURE SCHOOL POWERED</span>
-        <p style="margin-top:8px">Gelecek bugün okulda başlar.</p>
-      </div>
-      <div>
-        <h4>Hızlı Bağlantılar</h4>
-        <ul>
-          <li><a href="#takvim">Etkinlik Takvimi</a></li>
-          <li><a href="#atolyeler">Atölyeler</a></li>
-          <li><a href="#konusmacilar">Konuşmacılar</a></li>
-          <li><a href="#yarismalar">Yarışmalar & Maratonlar</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>&nbsp;</h4>
-        <ul>
-          <li><a href="#aile">Aile Katılımı</a></li>
-          <li><a href="#mentorler">Öğrenci Mentörleri</a></li>
-          <li><a href="#iletisim">İletişim</a></li>
-          <li><a href="mailto:bilgisayar@eyuboglu.k12.tr">bilgisayar@eyuboglu.k12.tr</a></li>
-        </ul>
-      </div>
+    <div class="fgrid">
+      <div><a href="#anasayfa" class="logo"><img src="eyuboglu.webp" alt="Eyüboğlu Eğitim Kurumları" width="227" height="80"><span>KODLAMA HAFTASI</span></a><p style="margin-top:16px;max-width:380px">Geleceğin Okulu temasıyla öğrencilerimizin yarının öğrenme ortamlarını kodla tasarladığı bir hafta. Gelecek bugün okulda başlar.</p></div>
+      <div><h4>KEŞFET</h4><ul><li><a href="#takvim">Etkinlik Takvimi</a></li><li><a href="#atolyeler">Atölyeler</a></li><li><a href="#konusmacilar">Konuşmacılar</a></li></ul></div>
+      <div><h4>KATIL</h4><ul><li><a href="#aile">Aile Katılımı</a></li><li><a href="#iletisim">İletişim</a></li><li><a href="https://www.eyuboglu.k12.tr" target="_blank" rel="noopener">eyuboglu.k12.tr</a></li></ul></div>
     </div>
-    <div class="copy">
-      <span>© 2026 Eğitim:Eyüboğlu</span>
-      <a href="https://www.eyuboglu.k12.tr" target="_blank" rel="noopener">Tüm hakları saklıdır</a>
-    </div>
+    <div class="giant">Geleceğin Okulu</div>
+    <div class="copy"><span>© 2026 Eyüboğlu Eğitim Kurumları</span><span>Tüm hakları saklıdır</span><span>GELECEĞİN OKULU · 7–11 ARALIK</span></div>
   </div>
 </footer>
 
 <script>
-/* ===== PROGRAM VERİSİ — etkinlikleri buradan düzenleyin ===== */
+/* ===== PROGRAM VERİSİ — buradan düzenleyin ===== */
 const PROGRAM = [
-  { gun:"Pazartesi", tarih:"7 Aralık", tema:"Akıllı Sınıflar", etkinlikler:[
-    { saat:"09:30–11:00", baslik:"Açılış: Okulumuz 2036'da Nasıl Görünecek?", yer:"Kemerburgaz Kampüsü · Konferans Salonu", katilimci:"Ortaokul & Lise", konusmaci:"Bilişim Teknolojileri Bölümü", tur:"konusma" },
-    { saat:"11:30–13:00", baslik:"Akıllı Sınıf Sensörleri Atölyesi", yer:"Kemerburgaz Kampüsü · Maker Lab", katilimci:"İlkokul 4 & Ortaokul", konusmaci:"Öğrenci Mentörleri", tur:"atolye" },
-    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Burçak Eyüboğlu", katilimci:"4. sınıf öğrencileri ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" },
-  ]},
-  { gun:"Salı", tarih:"8 Aralık", tema:"Yapay Zeka Destekli Öğrenme", etkinlikler:[
-    { saat:"10:00–11:00", baslik:"Çevrim İçi Söyleşi: Yapay Zeka Öğretmenin Yerini Alır mı?", yer:"Çevrim içi", katilimci:"Lise & Öğretmenler", konusmaci:"Konuşmacı (eklenecek)", tur:"konusma" },
-    { saat:"11:30–13:00", baslik:"Öğretmen Asistanı Bot Atölyesi", yer:"Çamlıca Kampüsü · BT Sınıfı", katilimci:"Lise", konusmaci:"Öğrenci Mentörleri", tur:"atolye" },
-    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Doğu Ataşehir Eyüboğlu", katilimci:"4. sınıf öğrencileri ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" },
-  ]},
-  { gun:"Çarşamba", tarih:"9 Aralık", tema:"Yeşil ve Sürdürülebilir Kampüs", etkinlikler:[
-    { saat:"10:00–11:00", baslik:"Söyleşi: Enerjisini Kendi Üreten Okullar", yer:"Çamlıca Kampüsü · Konferans Salonu", katilimci:"Ortaokul & Lise", konusmaci:"Konuşmacı (eklenecek)", tur:"konusma" },
-    { saat:"11:30–13:30", baslik:"Öğrenci Proje Sergisi: Geleceğin Okulu", yer:"Çamlıca Kampüsü · Fuaye", katilimci:"Tüm kademeler", konusmaci:"Öğrenci takımları", tur:"gosteri" },
-    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Çamlıca Eyüboğlu", katilimci:"4. sınıf öğrencileri ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" },
-  ]},
-  { gun:"Perşembe", tarih:"10 Aralık", tema:"Sanal ve Artırılmış Gerçeklik", etkinlikler:[
-    { saat:"10:00–11:00", baslik:"Söyleşi: Metaverse'te Bir Ders Günü", yer:"Çevrim içi", katilimci:"Ortaokul & Lise", konusmaci:"Konuşmacı (eklenecek)", tur:"konusma" },
-    { saat:"11:30–13:00", baslik:"VR Sınıf Tasarımı Atölyesi", yer:"Kemerburgaz Kampüsü · VR Lab", katilimci:"Ortaokul", konusmaci:"Öğrenci Mentörleri", tur:"atolye" },
-    { saat:"Gün boyu", baslik:"24 Saat Hackathon Başlıyor", yer:"Çamlıca Kampüsü", katilimci:"Lise takımları", konusmaci:"Jüri: BT Bölümü & konuklar", tur:"yarisma" },
-  ]},
-  { gun:"Cuma", tarih:"11 Aralık", tema:"Robotik ve Ödül Töreni", etkinlikler:[
-    { saat:"09:30–12:00", baslik:"Robot Görev Ligi Finali", yer:"Kemerburgaz Kampüsü · Spor Salonu", katilimci:"İlkokul, Ortaokul & Lise", konusmaci:"Robotik takımları", tur:"yarisma" },
-    { saat:"13:00–14:00", baslik:"Otonom Robot Gösterileri", yer:"Burçak Eyüboğlu", katilimci:"İlkokul & Ortaokul", konusmaci:"Üniversite robotik takımı (eklenecek)", tur:"gosteri" },
-    { saat:"15:00–16:00", baslik:"Hackathon Sunumları ve Ödül Töreni", yer:"Çamlıca Kampüsü · Konferans Salonu", katilimci:"Tüm kademeler", konusmaci:"Okul yönetimi & jüri", tur:"konusma" },
-  ]},
+  { gun:"Pazartesi", tarih:"7 Aralık", tema:"Akıllı Sınıflar", renk:"#6ea8ff", etkinlikler:[
+    { saat:"09:30–11:00", baslik:"Açılış: Okulumuz Nasıl Görünecek?", yer:"Kemerburgaz Kampüsü", katilimci:"Ortaokul & Lise", konusmaci:"Bilişim Teknolojileri Bölümü", tur:"konusma" },
+    { saat:"11:30–13:00", baslik:"Akıllı Sınıf Sensörleri Atölyesi", yer:"Kemerburgaz · Maker Lab", katilimci:"İlkokul 4 & Ortaokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
+    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Burçak Eyüboğlu", katilimci:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
+  { gun:"Salı", tarih:"8 Aralık", tema:"Yapay Zeka ile Öğrenme", renk:"#8f9fe0", etkinlikler:[
+    { saat:"10:00–11:00", baslik:"Söyleşi: Yapay Zeka Öğretmenin Yerini Alır mı?", yer:"Çevrim içi", katilimci:"Lise & Öğretmenler", konusmaci:"Konuşmacı yakında açıklanacak", tur:"konusma" },
+    { saat:"11:30–13:00", baslik:"Öğretmen Asistanı Bot Atölyesi", yer:"Çamlıca · BT Sınıfı", katilimci:"Lise", konusmaci:"BT öğretmenleri", tur:"atolye" },
+    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Doğu Ataşehir Eyüboğlu", katilimci:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
+  { gun:"Çarşamba", tarih:"9 Aralık", tema:"Yeşil Kampüs", renk:"#dbe7ff", etkinlikler:[
+    { saat:"10:00–11:00", baslik:"Söyleşi: Enerjisini Kendi Üreten Okullar", yer:"Çamlıca Kampüsü", katilimci:"Ortaokul & Lise", konusmaci:"Konuşmacı yakında açıklanacak", tur:"konusma" },
+    { saat:"11:30–13:30", baslik:"Öğrenci Proje Sergisi: Geleceğin Okulu", yer:"Çamlıca · Fuaye", katilimci:"Tüm kademeler", konusmaci:"Öğrenci takımları", tur:"gosteri" },
+    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Çamlıca Eyüboğlu", katilimci:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
+  { gun:"Perşembe", tarih:"10 Aralık", tema:"Sanal Gerçeklik", renk:"#ff5a50", etkinlikler:[
+    { saat:"10:00–11:00", baslik:"Söyleşi: Metaverse'te Bir Ders Günü", yer:"Çevrim içi", katilimci:"Ortaokul & Lise", konusmaci:"Konuşmacı yakında açıklanacak", tur:"konusma" },
+    { saat:"11:30–13:00", baslik:"VR Sınıf Tasarımı Atölyesi", yer:"Kemerburgaz · VR Lab", katilimci:"Ortaokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
+    { saat:"14:00–15:30", baslik:"Okul Uygulaması Sprint Atölyesi", yer:"Çamlıca · BT Sınıfı", katilimci:"Lise", konusmaci:"BT öğretmenleri", tur:"atolye" } ]},
+  { gun:"Cuma", tarih:"11 Aralık", tema:"Robotik & Kapanış", renk:"#ffb3ad", etkinlikler:[
+    { saat:"09:30–11:00", baslik:"Robot Kantin Görevlisi Atölyesi", yer:"Kemerburgaz · Maker Lab", katilimci:"İlkokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
+    { saat:"13:00–14:00", baslik:"Otonom Robot Gösterileri", yer:"Burçak Eyüboğlu", katilimci:"İlkokul & Ortaokul", konusmaci:"Üniversite robotik takımı", tur:"gosteri" },
+    { saat:"15:00–16:00", baslik:"Kapanış: Etik Masa ve Geleceğin Okulu Sergisi", yer:"Çamlıca · Konferans Salonu", katilimci:"Tüm kademeler", konusmaci:"Okul yönetimi", tur:"konusma" } ]},
 ];
-
+const WORKSHOPS = [ // oda: okul çizimindeki oda adı
+  { ad:"Öğretmen Asistanı Bot", oda:"Bilgisayar Lab", acik:"Öğrencilerin sık sorduğu soruları yanıtlayan basit bir sohbet botu tasarlıyoruz. Botun ne zaman öğretmene yönlendirmesi gerektiğini de birlikte tartışıyoruz.", seviye:"LİSE", emoji:"chat", renk:"#8f9fe0", gun:"Salı, 8 Aralık", saat:"11:30–13:00", yer:"Çamlıca · BT Sınıfı" },
+  { ad:"Akıllı Sınıf Sensörleri", oda:"Akıllı Sınıf", acik:"Sıcaklık, ışık ve hava kalitesi sensörleriyle sınıfın durumunu ölçüyor, ölçüme göre uyarı veren küçük bir sistem kodluyoruz.", seviye:"İLKOKUL 4 & ORTAOKUL", emoji:"thermo", renk:"#6ea8ff", gun:"Pazartesi, 7 Aralık", saat:"11:30–13:00", yer:"Kemerburgaz · Maker Lab" },
+  { ad:"VR Sınıf Tasarımı", oda:"VR Kubbesi", acik:"Hayalindeki sınıfı üç boyutlu olarak tasarlıyor, ardından sanal gerçeklik gözlüğüyle içinde dolaşıyorsun.", seviye:"ORTAOKUL", emoji:"vr", renk:"#ff5a50", gun:"Perşembe, 10 Aralık", saat:"11:30–13:00", yer:"Kemerburgaz · VR Lab" },
+  { ad:"Robot Kantin Görevlisi", oda:"Kantin", acik:"Siparişi alıp doğru masaya götüren bir robot programlıyoruz. Yol bulma, engelden kaçma ve sıralama mantığını oyunla öğreniyoruz.", seviye:"İLKOKUL", emoji:"robot", renk:"#ffb3ad", gun:"Cuma, 11 Aralık", saat:"09:30–11:00", yer:"Kemerburgaz · Maker Lab" },
+  { ad:"Okul Uygulaması Sprint", oda:"Dijital Stüdyo", acik:"Takımlar okul hayatını kolaylaştıracak bir uygulama fikri seçiyor, ekranlarını tasarlıyor ve çalışan ilk örneğini sunuyor.", seviye:"LİSE", emoji:"phone", renk:"#dbe7ff", gun:"Perşembe, 10 Aralık", saat:"14:00–15:30", yer:"Çamlıca · BT Sınıfı" },
+  { ad:"Etik Masa", oda:"Kütüphane", acik:"Yapay zeka, veri gizliliği ve ekran süresi üzerine gerçek senaryoları tartışıyor, geleceğin okulu için ortak ilkeler yazıyoruz.", seviye:"TÜM KADEMELER", emoji:"scale", renk:"#e8ecff", gun:"Cuma, 11 Aralık", saat:"15:00–16:00", yer:"Çamlıca · Konferans Salonu" },
+];
 const SPEAKERS = [
-  { ad:"Konuşmacı Adı", rol:"Eğitim Teknoloğu", konu:"Yapay zeka ve kişisel öğrenme", renk:"#3ee6d6" },
-  { ad:"Konuşmacı Adı", rol:"Sürdürülebilirlik Uzmanı", konu:"Enerjisini üreten okullar", renk:"#b6f35a" },
-  { ad:"Konuşmacı Adı", rol:"XR Tasarımcısı", konu:"Metaverse'te bir ders günü", renk:"#8b7bff" },
-  { ad:"Konuşmacı Adı", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", renk:"#ffc45c" },
+  { ad:"Yakında açıklanacak", rol:"Eğitim Teknoloğu", konu:"Yapay zeka ve kişisel öğrenme", a:"#6ea8ff", b:"#8f9fe0" },
+  { ad:"Yakında açıklanacak", rol:"Sürdürülebilirlik Uzmanı", konu:"Enerjisini üreten okullar", a:"#dbe7ff", b:"#232f60" },
+  { ad:"Yakında açıklanacak", rol:"XR Tasarımcısı", konu:"Metaverse'te bir ders günü", a:"#ff5a50", b:"#8f9fe0" },
+  { ad:"Yakında açıklanacak", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", a:"#ffb3ad", b:"#ff5a50" },
 ];
+const TAG = { konusma:["Söyleşi","#8f9fe0"], atolye:["Atölye","#6ea8ff"], aile:["Aile","#ff5a50"], gosteri:["Gösteri","#dbe7ff"], yarisma:["Yarışma","#ffb3ad"] };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const ETIKET = { konusma:"Söyleşi", atolye:"Atölye", aile:"Aile", gosteri:"Gösteri", yarisma:"Yarışma" };
+/* ---------- Çizgi ikonlar ---------- */
+const ICONS={
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  building:'<path d="M4 21V6l8-3 8 3v15M2.5 21h19M10 21v-4h4v4M8 9h1M15 9h1M8 13h1M15 13h1"/>',
+  leaf:'<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>',
+  vr:'<path d="M3 8.5A2.5 2.5 0 0 1 5.500 6h13A2.5 2.5 0 0 1 21 8.500v7a2.500 2.500 0 0 1-2.500 2.500H16l-2-3h-4l-2 3H5.500A2.500 2.500 0 0 1 3 15.500z"/><circle cx="8" cy="11" r="1.5"/><circle cx="16" cy="11" r="1.5"/>',
+  robot:'<rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.5M2 12.500v3M22 12.500v3M9.500 16h5"/><circle cx="12" cy="3.500" r="1"/><circle cx="9" cy="12.500" r="1"/><circle cx="15" cy="12.500" r="1"/>',
+  chat:'<path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 10.500h.01M12 10.500h.01M15.500 10.500h.01"/>',
+  thermo:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0zM12 9v8"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.500h2"/>',
+  scale:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>'
+};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
 
-/* Takvim */
-const tabs = document.getElementById('tabs'), evs = document.getElementById('events'), dt = document.getElementById('dayTheme');
-function showDay(i){
-  [...tabs.children].forEach((t,j)=>t.classList.toggle('on',i===j));
-  const d = PROGRAM[i];
-  dt.innerHTML = `Günün teması: <b>${d.tema}</b>`;
-  evs.innerHTML = d.etkinlikler.map(e=>`
-    <div class="event">
-      <div class="time">${e.saat}</div>
-      <div><h3>${e.baslik}</h3>
-        <div class="info"><span>📍 ${e.yer}</span><span>👥 ${e.katilimci}</span><span>🎤 ${e.konusmaci}</span></div></div>
-      <span class="badge b-${e.tur}">${ETIKET[e.tur]}</span>
-    </div>`).join('');
-}
-PROGRAM.forEach((d,i)=>{
-  const b=document.createElement('button'); b.className='tab';
-  b.innerHTML=`<b>${d.gun}</b>${d.tarih}`; b.onclick=()=>showDay(i); tabs.appendChild(b);
-});
-const today = new Date(), start = new Date(2026,11,7);
-const diff = Math.floor((today-start)/864e5);
-showDay(diff>=0 && diff<5 ? diff : 0);
+/* ---------- Render ---------- */
+const track=document.getElementById('track'), dots=document.getElementById('dots');
+track.innerHTML = PROGRAM.map((d,i)=>`
+  <div class="day" data-n="0${i+1}">
+    <div class="day-top"><h3>${d.gun}</h3><span>${d.tarih}</span></div>
+    <span class="theme" style="background:${d.renk}">${d.tema}</span>
+    ${d.etkinlikler.map(e=>`<div class="ev"><div class="t">${e.saat}</div><div><h4>${e.baslik}</h4><div class="i"><span>${icon('pin')}${e.yer}</span><span>${icon('users')}${e.katilimci}</span><span>${icon('mic')}${e.konusmaci}</span></div></div><span class="tag" style="color:${TAG[e.tur][1]}">${TAG[e.tur][0]}</span></div>`).join('')}
+  </div>`).join('');
+dots.innerHTML = PROGRAM.map(()=>'<i></i>').join('');
 
-/* Konuşmacılar */
-document.getElementById('speakers').innerHTML = SPEAKERS.map(s=>{
-  const ini = s.ad.split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
-  return `<div class="spk reveal"><div class="avatar" style="background:${s.renk}">${ini}</div><h3>${s.ad}</h3><div class="role">${s.rol}</div><div class="topic">“${s.konu}”</div></div>`;
+/* Okul sahnesi */
+const books=document.getElementById('books1'), bc=['#6ea8ff','#8f9fe0','#ff5a50','#dbe7ff','#ffb3ad'];
+let bx=628; for(let r=0;r<2;r++){bx=628; while(bx<800){const w=5+Math.random()*6,h=14+Math.random()*10,y=(r?338:308)-h; books.insertAdjacentHTML('beforeend',`<rect x="${bx}" y="${y}" width="${w}" height="${h}" fill="${bc[Math.floor(Math.random()*5)]}" opacity=".75"/>`); bx+=w+1.5;}}
+const stars=document.getElementById('stars');
+for(let i=0;i<70;i++) stars.insertAdjacentHTML('beforeend',`<circle cx="${Math.random()*1200}" cy="${Math.random()*380}" r="${Math.random()*1.3+.3}" fill="#fff" class="tw" style="animation-delay:${-Math.random()*3}s;opacity:.7"/>`);
+document.getElementById('chips').innerHTML=WORKSHOPS.map((w,i)=>`<button class="chip-w" data-w="${i}"><b style="background:${w.renk}">${i+1}</b>${w.ad}</button>`).join('');
+
+document.getElementById('spks').innerHTML = SPEAKERS.map((s,i)=>{
+  const ini=s.ad.startsWith('Yakında')?'?':s.ad.split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
+  return `<div class="spk rv" style="transition-delay:${i*.08}s"><div class="bgfx" style="background:radial-gradient(circle at 30% 20%,${s.a},transparent 60%),radial-gradient(circle at 80% 80%,${s.b},transparent 60%),#111940"></div><div class="ini">${ini}</div><h3>${s.ad}</h3><div class="r">${s.rol}</div><div class="tp">“${s.konu}”</div></div>`;
 }).join('');
 
-/* Yazan metin */
-const lines = ["> okul.baslat('2036')","> sinif.yapayZeka = true","> kampus.enerji = 'yenilenebilir'","> ogrenci.merak = Infinity"];
-let li=0, ci=0, del=false; const ty=document.getElementById('typed');
-(function type(){
-  const l=lines[li]; ty.textContent=l.slice(0,ci);
-  if(!del && ci<l.length){ci++; setTimeout(type,60);}
-  else if(!del){del=true; setTimeout(type,1600);}
-  else if(ci>0){ci--; setTimeout(type,25);}
-  else {del=false; li=(li+1)%lines.length; setTimeout(type,300);}
-})();
+const mqWords=["Yapay Zeka","Robotik","Sürdürülebilirlik","AR / VR","Etik","Kodlama","İnovasyon","Tasarım"];
+const mqHTML=w=>[...w,...w].map((x,i)=>`<span class="${i%2?'o':''}">${x}</span><span>✦</span>`).join('');
+document.getElementById('mq1').innerHTML=mqHTML(mqWords);
 
-/* Geri sayım */
-const target = new Date('2026-12-07T09:30:00+03:00');
-const cdEl = document.getElementById('countdown');
-function tick(){
-  const ms = target - new Date();
-  if(ms<=0){ cdEl.innerHTML='<div class="chip">🚀 <b>Kodlama Haftası başladı!</b></div>'; return; }
-  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
-  cdEl.innerHTML=['Gün','Saat','Dakika','Saniye'].map((k,i)=>`<div class="cd"><b>${String(v[i]).padStart(2,'0')}</b><small>${k}</small></div>`).join('');
+/* Manifesto words */
+const man=document.getElementById('manifesto');
+man.innerHTML=man.textContent.split(' ').map(w=>{const hl=w.includes('*');return `<span class="w${hl?' hl':''}">${w.replace(/\*/g,'')}</span>`}).join(' ');
+
+/* Split text */
+document.querySelectorAll('.split-up').forEach(el=>{
+  const walk=n=>{
+    [...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){
+        const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w=>{
+          if(!w) return; if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return;}
+          const wd=document.createElement('span');wd.className='wd';
+          [...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;wd.appendChild(s)});
+          f.appendChild(wd);
+        });
+        c.replaceWith(f);
+      } else if(c.nodeType===1 && c.tagName!=='BR') walk(c);
+    });
+  };
+  walk(el);
+  el.querySelectorAll('.ch').forEach((c,i)=>c.style.transitionDelay=(i*.025)+'s');
+});
+
+/* ---------- Preloader ---------- */
+const bootLines=["> sistem.baslat('geleceğin_okulu')","> sınıflar yükleniyor ... <b>OK</b>","> yapay_zeka.bağlan() ... <b>OK</b>","> kampüs.enerji = 'yenilenebilir' ... <b>OK</b>","> öğrenci.merak = ∞ ... <b>OK</b>"];
+const boot=document.getElementById('boot'), pct=document.getElementById('pct'), bar=document.getElementById('bar');
+let p=0;
+const loadT=setInterval(()=>{
+  p=Math.min(100,p+Math.random()*7+2);
+  pct.textContent=String(Math.floor(p)).padStart(3,'0'); bar.style.width=p+'%';
+  boot.innerHTML=bootLines.slice(0,Math.ceil(p/100*bootLines.length)).join('\n');
+  if(p>=100){clearInterval(loadT);setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.remove('loading');scramble();},350);}
+}, reduce?5:45);
+
+/* Scramble hero */
+function scramble(){
+  const el=document.querySelector('.scramble'), txt=el.dataset.text, chars="01<>/{}#$%ABCDEFGHIJKLMNOPRSTUVYZ";
+  let f=0;
+  const t=setInterval(()=>{
+    el.textContent=[...txt].map((c,i)=> i < f/3 ? c : chars[Math.floor(Math.random()*chars.length)]).join('');
+    if(++f>txt.length*3+2){clearInterval(t);el.textContent=txt;}
+  },40);
 }
-tick(); setInterval(tick,1000);
 
-/* Arka plan ağı */
-const cv=document.getElementById('net'), cx=cv.getContext('2d'); let P=[];
-function size(){ cv.width=cv.offsetWidth; cv.height=cv.offsetHeight;
-  P=Array.from({length:Math.min(70,cv.width/18)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})); }
-function draw(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
-    cx.fillStyle='rgba(62,230,214,.7)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();});
-  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
-    const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);
-    if(d<130){cx.strokeStyle=`rgba(139,123,255,${.25*(1-d/130)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke();}
+/* ---------- 3D morphing particle orb ---------- */
+const cv=document.getElementById('orb'), ctx=cv.getContext('2d');
+const N=1400; let W,H,DPR=Math.min(devicePixelRatio,2);
+function resize(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+resize(); addEventListener('resize',resize);
+const shapes={
+  küre:i=>{const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=i*2.39996;return [Math.cos(t)*r,y,Math.sin(t)*r]},
+  küp:i=>{const s=Math.ceil(Math.cbrt(N)),x=i%s,y=Math.floor(i/s)%s,z=Math.floor(i/s/s);return [x/(s-1)*1.5-.75,y/(s-1)*1.5-.75,z/(s-1)*1.5-.75]},
+  halka:i=>{const u=i/N*Math.PI*2*30,v=i/N*Math.PI*2;return [(1+.38*Math.cos(u))*Math.cos(v)*.8,.38*Math.sin(u)*.8,(1+.38*Math.cos(u))*Math.sin(v)*.8]},
+  sarmal:i=>{const t=i/N,a=t*Math.PI*16,s=i%2?Math.PI:0;return [Math.cos(a+s)*.55,t*2.2-1.1,Math.sin(a+s)*.55]},
+};
+const names=Object.keys(shapes); let si=0;
+const pts=Array.from({length:N},(_,i)=>{const [x,y,z]=shapes.küre(i);return {x,y,z,tx:x,ty:y,tz:z}});
+function setShape(k){names.forEach(()=>{});pts.forEach((p,i)=>{const [x,y,z]=shapes[k](i);p.tx=x;p.ty=y;p.tz=z});document.getElementById('shapeName').textContent=k}
+setInterval(()=>{si=(si+1)%names.length;setShape(names[si])},4200);
+cv.addEventListener('click',()=>{si=(si+1)%names.length;setShape(names[si])});
+let rx=0,ry=0,trx=.3,try_=0,mx=0,my=0,auto=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const cols=['#6ea8ff','#8f9fe0','#ff5a50','#dbe7ff'];
+function frame(){
+  auto+=.0035; trx=my*1.2+.25; try_=mx*2+auto;
+  rx+=(trx-rx)*.05; ry+=(try_-ry)*.05;
+  ctx.clearRect(0,0,W,H);
+  const R=Math.min(W,H)*.36, cx=W*(W>900?.68:.5), cy=H*(W>900?.45:.38);
+  const cX=Math.cos(rx),sX=Math.sin(rx),cY=Math.cos(ry),sY=Math.sin(ry);
+  const t=performance.now()/1000;
+  for(let i=0;i<N;i++){
+    const p=pts[i];
+    p.x+=(p.tx-p.x)*.06;p.y+=(p.ty-p.y)*.06;p.z+=(p.tz-p.z)*.06;
+    const wob=1+Math.sin(t*1.5+i*.05)*.025;
+    let x=p.x*wob,y=p.y*wob,z=p.z*wob;
+    let x1=x*cY-z*sY, z1=x*sY+z*cY;
+    let y1=y*cX-z1*sX, z2=y*sX+z1*cX;
+    const s=2.6/(2.6+z2), px=cx+x1*R*s, py=cy+y1*R*s;
+    const a=Math.max(.08,(1-z2)/2);
+    ctx.globalAlpha=a; ctx.fillStyle=cols[i%4];
+    const sz=1.7*s;
+    ctx.fillRect(px-sz/2,py-sz/2,sz,sz);
   }
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+  ctx.globalAlpha=1;
+  if(!reduce) requestAnimationFrame(frame);
 }
-size(); draw(); addEventListener('resize',size);
+frame();
 
-/* Görünüm animasyonu + sayaçlar */
+/* ---------- Cursor ---------- */
+const cur=document.querySelector('.cur'), ring=document.querySelector('.cur-ring');
+let cxp=0,cyp=0,rxp=0,ryp=0;
+addEventListener('mousemove',e=>{cxp=e.clientX;cyp=e.clientY;cur.style.transform=`translate(${cxp}px,${cyp}px) translate(-50%,-50%)`});
+(function loop(){rxp+=(cxp-rxp)*.15;ryp+=(cyp-ryp)*.15;ring.style.transform=`translate(${rxp}px,${ryp}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.tile,.spk,.room').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('big'));el.addEventListener('mouseleave',()=>ring.classList.remove('big'))});
+
+/* Tilt + spotlight tiles */
+document.querySelectorAll('.tile').forEach(t=>{
+  t.addEventListener('mousemove',e=>{
+    const r=t.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    t.style.setProperty('--mx',x+'px');t.style.setProperty('--my',y+'px');
+    t.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-8}deg) rotateY(${(x/r.width-.5)*8}deg)`;
+  });
+  t.addEventListener('mouseleave',()=>t.style.transform='');
+});
+
+/* Magnetic button */
+const mag=document.getElementById('mag');
+mag.addEventListener('mousemove',e=>{const r=mag.getBoundingClientRect();mag.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.35}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+mag.addEventListener('mouseleave',()=>mag.style.transform='');
+
+/* ---------- Scroll ---------- */
+const hdr=document.getElementById('hdr'), prog=document.getElementById('prog');
+const hs=document.querySelector('.hscroll'), words=[...document.querySelectorAll('.manifesto .w')];
+function onScroll(){
+  const y=scrollY;
+  hdr.classList.toggle('scrolled',y>40);
+  prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+  // horizontal program
+  if(innerWidth>700){
+    const r=hs.getBoundingClientRect(), total=hs.offsetHeight-innerHeight;
+    const k=Math.min(1,Math.max(0,-r.top/total));
+    const max=track.scrollWidth-innerWidth+60;
+    track.style.transform=`translateX(${-k*max}px)`;
+    const idx=Math.min(PROGRAM.length-1,Math.floor(k*PROGRAM.length*.999));
+    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
+  }
+  // manifesto
+  const mr=man.getBoundingClientRect();
+  const mk=Math.min(1,Math.max(0,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35)));
+  words.forEach((w,i)=>w.classList.toggle('on',i<mk*words.length));
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* Reveal + counters */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting) return; e.target.classList.add('in');
   e.target.querySelectorAll('[data-count]').forEach(n=>{
-    const end=+n.dataset.count; let c=0; const st=Math.ceil(end/50);
-    const t=setInterval(()=>{c=Math.min(end,c+st); n.textContent=c.toLocaleString('tr-TR')+(c===end?'+':''); if(c===end)clearInterval(t);},25);
+    const end=+n.dataset.count,st=performance.now();
+    (function up(now){const k=Math.min(1,(now-st)/1600),v=Math.round(end*(1-Math.pow(1-k,4)));n.textContent=v.toLocaleString('tr-TR');if(k<1)requestAnimationFrame(up)})(st);
   });
   io.unobserve(e.target);
 }),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,.split-up').forEach(el=>io.observe(el));
 
-/* Aktif menü */
-const links=[...document.querySelectorAll('nav a')];
-addEventListener('scroll',()=>{
-  let cur='anasayfa';
-  document.querySelectorAll('section[id],.hero').forEach(s=>{ if(scrollY>=s.offsetTop-120) cur=s.id; });
-  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+/* Atölye pop-up */
+const modal=document.getElementById('modal'); let curW=0;
+function openW(i){
+  curW=(i+WORKSHOPS.length)%WORKSHOPS.length; const w=WORKSHOPS[curW];
+  document.getElementById('mHero').style.background=`radial-gradient(circle at 30% 30%,${w.renk},transparent 70%),linear-gradient(135deg,${w.renk}55,#111940)`;
+  document.getElementById('mNo').textContent='0'+(curW+1);
+  document.getElementById('mEmoji').innerHTML=icon(w.emoji);
+  document.getElementById('mRoom').innerHTML=icon('pin')+w.oda.toLocaleUpperCase('tr');
+  document.getElementById('mLv').textContent=w.seviye;
+  document.getElementById('mTitle').textContent=w.ad;
+  document.getElementById('mDesc').textContent=w.acik;
+  document.getElementById('mDay').innerHTML=icon('calendar')+w.gun;
+  document.getElementById('mTime').innerHTML=icon('clock')+w.saat;
+  document.getElementById('mPlace').innerHTML=icon('building')+w.yer;
+  document.querySelectorAll('#school .room').forEach(r=>r.classList.toggle('act',+r.dataset.w===curW));
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+}
+function closeW(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';document.querySelectorAll('#school .room').forEach(r=>r.classList.remove('act'))}
+document.querySelectorAll('#school .room,.chip-w').forEach(r=>{
+  r.addEventListener('click',()=>openW(+r.dataset.w));
+  r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openW(+r.dataset.w)}});
 });
-links.forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
+document.getElementById('mX').onclick=closeW;
+document.getElementById('mPrev').onclick=()=>openW(curW-1);
+document.getElementById('mNext').onclick=()=>openW(curW+1);
+modal.addEventListener('click',e=>{if(e.target===modal)closeW()});
+addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeW();if(e.key==='ArrowRight')openW(curW+1);if(e.key==='ArrowLeft')openW(curW-1)});
+/* Sahne paralaks */
+const sw=document.getElementById('sceneWrap'), lyrs=[...document.querySelectorAll('#school .lyr')];
+sw.addEventListener('mousemove',e=>{const r=sw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lyrs.forEach(l=>{const d=+l.dataset.depth;l.style.transform=`translate(${-x*d}px,${-y*d}px)`})});
+sw.addEventListener('mouseleave',()=>lyrs.forEach(l=>l.style.transform=''));
+if(innerWidth<=700){sw.scrollLeft=(sw.scrollWidth-sw.clientWidth)/2}
 
-/* İletişim formu → e-posta */
+/* Countdown */
+const target=new Date('2026-12-07T09:30:00+03:00'), cd=document.getElementById('cdown');
+function tick(){
+  const ms=target-new Date();
+  if(ms<=0){cd.innerHTML='<div><b>BAŞLADI</b><small>KODLAMA HAFTASI</small></div>';return}
+  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+  cd.innerHTML=['GÜN','SAAT','DAKİKA','SANİYE'].map((k,i)=>`<div><b>${String(v[i]).padStart(2,'0')}</b><small>${k}</small></div>`).join('');
+}
+tick(); setInterval(tick,1000);
+
+/* Menu close */
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
+
+/* Form → mailto */
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault(); const f=new FormData(e.target);
-  const body=`Ad Soyad: ${f.get('ad')}\nE-posta: ${f.get('eposta')}\n\n${f.get('mesaj')}`;
-  document.getElementById('ok').style.display='block';
-  location.href=`mailto:bilgisayar@eyuboglu.k12.tr?subject=${encodeURIComponent('[Kodlama Haftası] '+f.get('konu'))}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:bilgisayar@eyuboglu.k12.tr?subject=${encodeURIComponent('[Kodlama Haftası] '+f.get('konu'))}&body=${encodeURIComponent(`Ad Soyad: ${f.get('ad')}\nE-posta: ${f.get('eposta')}\n\n${f.get('mesaj')}`)}`;
 });
 </script>
 </body>
