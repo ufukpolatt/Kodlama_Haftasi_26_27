@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KodlamaHaftası 2026 · Geleceğin Okulu</title>
+<meta name="description" content="Eyüboğlu Eğitim Kurumları Kodlama Haftası 2026: Geleceğin Okulu. Yapay zeka, robotik, sürdürülebilirlik ve yeni nesil öğrenme deneyimleri.">
+<meta name="keywords" content="kodlama haftası, geleceğin okulu, eğitim teknolojileri, yapay zeka, robotik, Eyüboğlu">
+<meta property="og:title" content="KodlamaHaftası 2026 · Geleceğin Okulu">
+<meta property="og:description" content="7–11 Aralık · Geleceğin okulunu birlikte kodluyoruz.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111833; --card:#151d3d; --line:#263063;
+    --text:#e8ecff; --muted:#9aa3c7;
+    --cyan:#3ee6d6; --lime:#b6f35a; --violet:#8b7bff; --amber:#ffc45c;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:1.15rem}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:var(--bg);font-size:.95rem}
+  .logo span b{color:var(--cyan)}
+  nav ul{display:flex;gap:4px;list-style:none}
+  nav a{padding:8px 11px;border-radius:8px;font-size:.88rem;color:var(--muted);transition:.2s}
+  nav a:hover,nav a.active{color:var(--text);background:var(--card)}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:1.2rem;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero video,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero video{opacity:.35}
+  .hero::after{content:"";position:absolute;inset:0;background:
+     radial-gradient(ellipse at 20% 30%,rgba(62,230,214,.18),transparent 55%),
+     radial-gradient(ellipse at 85% 70%,rgba(139,123,255,.22),transparent 55%),
+     linear-gradient(180deg,transparent 60%,var(--bg));pointer-events:none}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+  .hero-inner{position:relative;z-index:2;padding:80px 0}
+  .tagline{display:inline-flex;gap:10px;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(21,29,61,.7);font-size:.82rem;color:var(--cyan)}
+  .tagline i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);margin:22px 0 18px;letter-spacing:-.02em}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--lime) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .typed{color:var(--muted);font-size:1rem;margin-bottom:18px;min-height:1.6em}
+  .typed::after{content:"▍";color:var(--cyan);animation:pulse 1s infinite}
+  .hero p.lead{max-width:640px;font-size:1.12rem;color:#c9cff0}
+  .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .chip{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem}
+  .chip b{color:var(--lime);font-weight:600}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s;display:inline-block}
+  .btn-primary{background:var(--cyan);color:var(--bg)}
+  .btn-primary:hover{background:var(--lime)}
+  .btn-ghost{border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--cyan)}
+  .countdown{display:flex;gap:10px;margin-top:34px}
+  .cd{min-width:74px;text-align:center;padding:10px 8px;border-radius:12px;background:rgba(21,29,61,.8);border:1px solid var(--line)}
+  .cd b{display:block;font-family:"JetBrains Mono";font-size:1.6rem;color:var(--cyan)}
+  .cd small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:44px;max-width:720px}
+  .eyebrow{font-family:"JetBrains Mono";font-size:.8rem;color:var(--cyan);letter-spacing:.1em}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.8rem);margin:10px 0 12px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+
+  /* Pillars */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:3}
+  .pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.25s}
+  .pillar:hover{transform:translateY(-4px);border-color:var(--cyan)}
+  .pillar .ic{font-size:1.6rem;margin-bottom:10px}
+  .pillar h3{font-size:1.05rem;margin-bottom:6px}
+  .pillar p{font-size:.88rem;color:var(--muted)}
+
+  /* Calendar */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .tab{cursor:pointer;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font:inherit;text-align:left;transition:.2s}
+  .tab b{display:block;color:var(--text);font-family:"Space Grotesk";font-size:1rem}
+  .tab.on{border-color:var(--cyan);background:var(--card);box-shadow:0 0 0 1px var(--cyan) inset}
+  .tab.on b{color:var(--cyan)}
+  .day-theme{margin-bottom:18px;color:var(--muted)}
+  .day-theme b{color:var(--lime)}
+  .events{display:grid;gap:14px}
+  .event{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;transition:.2s}
+  .event:hover{border-color:var(--violet)}
+  .event .time{font-family:"JetBrains Mono";color:var(--cyan);font-size:.95rem}
+  .event h3{font-size:1.12rem;margin-bottom:6px}
+  .event .info{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:.88rem}
+  .badge{font-family:"JetBrains Mono";font-size:.7rem;padding:5px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .b-konusma{color:var(--violet)} .b-atolye{color:var(--cyan)} .b-aile{color:var(--amber)} .b-gosteri{color:var(--lime)} .b-yarisma{color:#ff7a9c}
+
+  /* Cards grid */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden;transition:.25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+  .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.93rem}
+  .card .lvl{margin-top:14px;font-family:"JetBrains Mono";font-size:.75rem;color:var(--lime)}
+
+  /* Speakers */
+  .speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .spk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+  .avatar{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.5rem;color:var(--bg)}
+  .spk h3{font-size:1.05rem}
+  .spk .role{color:var(--muted);font-size:.85rem;margin:4px 0 10px}
+  .spk .topic{font-size:.85rem;color:var(--cyan)}
+
+  /* Competitions */
+  .comp{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .comp .card{border-top:3px solid var(--lime)}
+  .comp .card:nth-child(2){border-top-color:var(--violet)}
+  .comp .card:nth-child(3){border-top-color:var(--amber)}
+  .comp ul{list-style:none;margin-top:14px;font-size:.88rem;color:var(--muted)}
+  .comp li{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .comp li:last-child{border:none}
+
+  /* Split */
+  .split{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .steps{display:grid;gap:14px}
+  .step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .step .n{font-family:"JetBrains Mono";color:var(--bg);background:var(--amber);min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:600}
+  .step h3{font-size:1.02rem;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:.9rem}
+  .visual{aspect-ratio:1;border-radius:24px;border:1px solid var(--line);background:
+    radial-gradient(circle at 30% 30%,rgba(255,196,92,.25),transparent 50%),
+    radial-gradient(circle at 70% 70%,rgba(62,230,214,.25),transparent 50%),var(--bg2);display:grid;place-items:center;position:relative;overflow:hidden}
+  .visual .big{font-size:7rem}
+  .orbit{position:absolute;inset:12%;border:1px dashed var(--line);border-radius:50%;animation:spin 30s linear infinite}
+  .orbit::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Mentors */
+  .mentor-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .stat b{font-family:"Space Grotesk";font-size:2.4rem;color:var(--lime)}
+  .stat p{color:var(--muted);font-size:.9rem}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .contact .card a{color:var(--cyan)}
+  form{display:grid;gap:12px}
+  input,textarea,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
+  .ok{color:var(--lime);font-size:.9rem;display:none}
+
+  /* Footer */
+  footer{padding:56px 0 28px;background:var(--bg2)}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  .foot p,.foot li{color:var(--muted);font-size:.9rem}
+  .foot ul{list-style:none;display:grid;gap:6px}
+  .foot a:hover{color:var(--cyan)}
+  .foot h4{font-family:"Space Grotesk";margin-bottom:12px}
+  .powered{display:inline-block;margin-top:14px;font-family:"JetBrains Mono";font-size:.75rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--cyan)}
+  .copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.85rem}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1020px){
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 24px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .burger{display:block}
+    .pillars,.speakers{grid-template-columns:repeat(2,1fr)}
+    .cards,.comp{grid-template-columns:repeat(2,1fr)}
+    .split,.contact{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .pillars,.speakers,.cards,.comp,.mentor-stats,.foot{grid-template-columns:1fr}
+    .event{grid-template-columns:1fr;gap:8px}
+    .cd{min-width:62px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#anasayfa" class="logo"><div class="logo-mark">&lt;/&gt;</div><span>Kodlama<b>Haftası</b></span></a>
+    <nav>
+      <button class="burger" aria-label="Menü" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+      <ul>
+        <li><a href="#anasayfa">Anasayfa</a></li>
+        <li><a href="#takvim">Etkinlik Takvimi</a></li>
+        <li><a href="#atolyeler">Atölyeler</a></li>
+        <li><a href="#konusmacilar">Konuşmacılar</a></li>
+        <li><a href="#yarismalar">Yarışmalar & Maratonlar</a></li>
+        <li><a href="#aile">Aile Katılımı</a></li>
+        <li><a href="#mentorler">Öğrenci Mentörleri</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="anasayfa">
+  <video autoplay muted loop playsinline>
+    <source src="homepage.mp4" type="video/mp4">
+  </video>
+  <canvas id="net"></canvas>
+  <div class="grid-bg"></div>
+  <div class="wrap hero-inner">
+    <div class="tagline"><i></i>Yapay Zeka • Robotik • Sürdürülebilirlik • Yeni Nesil Öğrenme</div>
+    <h1>Geleceğin<br><span class="grad">Okulu</span></h1>
+    <div class="typed mono" id="typed"></div>
+    <p class="lead">2036 yılında bir okul günü nasıl geçecek? Bu hafta sınıfları, laboratuvarları ve bahçeleri kodla yeniden tasarlıyoruz. Öğrenciler, öğretmenler ve aileler birlikte geleceğin okulunu bugünden inşa ediyor.</p>
+    <div class="meta">
+      <div class="chip">📅 <b>7–11 Aralık 2026</b></div>
+      <div class="chip">📍 <b>Eyüboğlu Eğitim Kurumları</b></div>
+      <div class="chip">🏫 <b>Tüm kampüsler</b></div>
+    </div>
+    <div class="cta">
+      <a href="#takvim" class="btn btn-primary">Programı İncele →</a>
+      <a href="#yarismalar" class="btn btn-ghost">Yarışmalara Katıl</a>
+    </div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="pillars">
+    <div class="pillar reveal"><div class="ic">🤖</div><h3>Akıllı Sınıflar</h3><p>Yapay zeka destekli, her öğrencinin hızına uyum sağlayan öğrenme.</p></div>
+    <div class="pillar reveal"><div class="ic">🌱</div><h3>Yeşil Kampüs</h3><p>Sensörlerle enerjisini ve suyunu yöneten sürdürülebilir okullar.</p></div>
+    <div class="pillar reveal"><div class="ic">🥽</div><h3>Sınırsız Laboratuvar</h3><p>AR/VR ile Mars'tan hücrenin içine kadar sanal deneyler.</p></div>
+    <div class="pillar reveal"><div class="ic">🤝</div><h3>Birlikte Üretmek</h3><p>Öğrenci, öğretmen ve aile işbirliğiyle tasarlanan okul.</p></div>
+  </div>
+</div>
+
+<!-- TAKVİM -->
+<section id="takvim">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">// 01 — TAKVİM</div>
+      <h2>Etkinlik Takvimi</h2>
+      <p>Beş gün, beş farklı gelecek senaryosu. Her gün geleceğin okulunun bir parçasını kodluyor, deniyor ve tartışıyoruz.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="day-theme" id="dayTheme"></div>
+    <div class="events" id="events"></div>
+  </div>
+</section>
+
+<!-- ATÖLYELER -->
+<section id="atolyeler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">// 02 — ATÖLYELER</div>
+      <h2>Atölyeler</h2>
+      <p>Dinlemek yok, yapmak var. Her yaş grubu için geleceğin okulunu elleriyle inşa ettikleri uygulamalı atölyeler.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic">🧠</div><h3>Öğretmen Asistanı Bot</h3><p>Ödevleri açıklayan, soru üreten ve geri bildirim veren kendi yapay zeka asistanını tasarla.</p><div class="lvl">ORTAOKUL · LİSE</div></div>
+      <div class="card reveal"><div class="ic">🌡️</div><h3>Akıllı Sınıf Sensörleri</h3><p>Micro:bit ile sıcaklık, ışık ve CO₂ ölçen, sınıfı kendi kendine havalandıran sistem kur.</p><div class="lvl">İLKOKUL 4 · ORTAOKUL</div></div>
+      <div class="card reveal"><div class="ic">🥽</div><h3>VR Sınıf Tasarımı</h3><p>Hayalindeki sınıfı 3B modelle ve sanal gerçeklik gözlüğüyle içinde dolaş.</p><div class="lvl">ORTAOKUL · LİSE</div></div>
+      <div class="card reveal"><div class="ic">🐝</div><h3>Robot Kantin Görevlisi</h3><p>Blok tabanlı kodlamayla sipariş taşıyan mini robotları programla.</p><div class="lvl">İLKOKUL</div></div>
+      <div class="card reveal"><div class="ic">📱</div><h3>Okul Uygulaması Hackathonu</h3><p>Ders programı, yemek menüsü ve kulüpleri tek uygulamada toplayan prototipi tasarla.</p><div class="lvl">LİSE</div></div>
+      <div class="card reveal"><div class="ic">⚖️</div><h3>Etik Masa</h3><p>Yapay zeka not verebilir mi? Kamera sınıfta olmalı mı? Geleceğin okul kurallarını tartış.</p><div class="lvl">TÜM YAŞLAR</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONUŞMACILAR -->
+<section id="konusmacilar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">// 03 — KONUŞMACILAR</div>
+      <h2>Konuşmacılar</h2>
+      <p>Eğitim teknolojileri, yapay zeka ve tasarım dünyasından konuklarımız geleceğin okuluna dair vizyonlarını paylaşıyor.</p>
+    </div>
+    <div class="speakers" id="speakers"></div>
+  </div>
+</section>
+
+<!-- YARIŞMALAR -->
+<section id="yarismalar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">// 04 — YARIŞMALAR & MARATONLAR</div>
+      <h2>Yarışmalar & Maratonlar</h2>
+      <p>Fikrini koda, kodunu prototipe dönüştür. Kazanan projeler okulumuzda gerçekten hayata geçirilecek.</p>
+    </div>
+    <div class="comp">
+      <div class="card reveal"><div class="ic">⏱️</div><h3>24 Saat: Geleceğin Okulu Hackathonu</h3><p>Lise takımları, okul hayatındaki gerçek bir sorunu çözen dijital ürün geliştiriyor.</p>
+        <ul><li>👥 3–5 kişilik takımlar</li><li>📍 Çamlıca Kampüsü</li><li>🏆 Ödül: Projenin okulda uygulanması</li></ul></div>
+      <div class="card reveal"><div class="ic">🏗️</div><h3>Hayalimdeki Okul Tasarım Yarışması</h3><p>İlkokul ve ortaokul öğrencileri geleceğin okulunu Minecraft Education veya Tinkercad ile tasarlıyor.</p>
+        <ul><li>👤 Bireysel veya ikili</li><li>💻 Çevrim içi teslim</li><li>🏆 Ödül: 3B yazıcı ile maket</li></ul></div>
+      <div class="card reveal"><div class="ic">🦾</div><h3>Robot Görev Ligi</h3><p>Okul koridorunu temsil eden parkurda, robotlar kütüphaneye kitap taşıma görevini tamamlıyor.</p>
+        <ul><li>👥 2–4 kişilik takımlar</li><li>📍 Kemerburgaz Kampüsü</li><li>🏆 Ödül: Robotik seti</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- AİLE -->
+<section id="aile">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:26px">
+        <div class="eyebrow">// 05 — AİLE KATILIMI</div>
+        <h2>Aile Katılımı</h2>
+        <p>Geleceğin okulu aileleri de içine alır. 4. sınıf öğrencilerimiz ve velileri birlikte kodlayarak çocuklarının yarın okuyacağı okulu tasarlıyor.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><div><h3>Tanış</h3><p>"Benim okulum, senin okulun": ebeveyn ve çocuk okul anılarını karşılaştırıyor.</p></div></div>
+        <div class="step reveal"><div class="n">02</div><div><h3>Tasarla</h3><p>Birlikte geleceğin sınıfında olacak tek bir akıllı nesne seçip çiziyorlar.</p></div></div>
+        <div class="step reveal"><div class="n">03</div><div><h3>Kodla</h3><p>Scratch ile o nesnenin nasıl çalıştığını gösteren mini animasyonu hazırlıyorlar.</p></div></div>
+        <div class="step reveal"><div class="n">04</div><div><h3>Paylaş</h3><p>Projeler "Gelecek Duvarı"nda sergileniyor.</p></div></div>
+      </div>
+    </div>
+    <div class="visual reveal"><div class="orbit"></div><div class="big">👨‍👩‍👧</div></div>
+  </div>
+</section>
+
+<!-- MENTÖRLER -->
+<section id="mentorler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">// 06 — ÖĞRENCİ MENTÖRLERİ</div>
+      <h2>Öğrenci Mentörleri</h2>
+      <p>Geleceğin okulunda öğrenciler de öğretir. Lise öğrencilerimiz atölyelerde küçük arkadaşlarına rehberlik ediyor.</p>
+    </div>
+    <div class="mentor-stats">
+      <div class="stat reveal"><b data-count="60">0</b><p>gönüllü lise mentörü</p></div>
+      <div class="stat reveal"><b data-count="40">0</b><p>mentör destekli atölye oturumu</p></div>
+      <div class="stat reveal"><b data-count="1200">0</b><p>ulaşılacak öğrenci</p></div>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic">🎓</div><h3>Mentör Ol</h3><p>9–12. sınıf öğrencisiysen bilişim teknolojileri öğretmenine başvur, kısa bir eğitimden sonra atölyelerde görev al.</p></div>
+      <div class="card reveal"><div class="ic">🧩</div><h3>Ne Yapacaksın?</h3><p>Atölyelerde küçük gruplara eşlik edecek, takıldıkları yerde ipucu verecek ve projelerini sunmalarına yardım edeceksin.</p></div>
+      <div class="card reveal"><div class="ic">📜</div><h3>Ne Kazanacaksın?</h3><p>Mentörlük sertifikası, liderlik deneyimi ve sosyal sorumluluk saati.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">// 07 — İLETİŞİM</div>
+      <h2>İletişim</h2>
+      <p>Sorularınız, önerileriniz ya da konuşmacı olmak için bize yazın.</p>
+    </div>
+    <div class="contact">
+      <div class="card reveal">
+        <h3>Bilişim Teknolojileri Bölümü</h3>
+        <p style="margin:10px 0 18px">Eyüboğlu Eğitim Kurumları</p>
+        <p>✉️ <a href="mailto:bilgisayar@eyuboglu.k12.tr">bilgisayar@eyuboglu.k12.tr</a></p>
+        <p style="margin-top:8px">🌐 <a href="https://www.eyuboglu.k12.tr" target="_blank" rel="noopener">eyuboglu.k12.tr</a></p>
+      </div>
+      <div class="card reveal">
+        <form id="form">
+          <input name="ad" placeholder="Ad Soyad" required>
+          <input name="eposta" type="email" placeholder="E-posta" required>
+          <select name="konu"><option>Genel soru</option><option>Yarışma başvurusu</option><option>Mentörlük</option><option>Konuşmacı olmak istiyorum</option></select>
+          <textarea name="mesaj" rows="4" placeholder="Mesajınız" required></textarea>
+          <button class="btn btn-primary" style="border:none;cursor:pointer">Gönder →</button>
+          <div class="ok" id="ok">E-posta uygulamanız açılıyor…</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#anasayfa" class="logo"><div class="logo-mark">&lt;/&gt;</div><span>Kodlama<b>Haftası</b></span></a>
+        <p style="margin-top:14px">Geleceğin Okulu temasıyla, öğrencilerimizin yarının öğrenme ortamlarını kodla tasarladığı bir hafta.</p>
+        <span class="powered">FUTURE SCHOOL POWERED</span>
+        <p style="margin-top:8px">Gelecek bugün okulda başlar.</p>
+      </div>
+      <div>
+        <h4>Hızlı Bağlantılar</h4>
+        <ul>
+          <li><a href="#takvim">Etkinlik Takvimi</a></li>
+          <li><a href="#atolyeler">Atölyeler</a></li>
+          <li><a href="#konusmacilar">Konuşmacılar</a></li>
+          <li><a href="#yarismalar">Yarışmalar & Maratonlar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>&nbsp;</h4>
+        <ul>
+          <li><a href="#aile">Aile Katılımı</a></li>
+          <li><a href="#mentorler">Öğrenci Mentörleri</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+          <li><a href="mailto:bilgisayar@eyuboglu.k12.tr">bilgisayar@eyuboglu.k12.tr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Eğitim:Eyüboğlu</span>
+      <a href="https://www.eyuboglu.k12.tr" target="_blank" rel="noopener">Tüm hakları saklıdır</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== PROGRAM VERİSİ — etkinlikleri buradan düzenleyin ===== */
+const PROGRAM = [
+  { gun:"Pazartesi", tarih:"7 Aralık", tema:"Akıllı Sınıflar", etkinlikler:[
+    { saat:"09:30–11:00", baslik:"Açılış: Okulumuz 2036'da Nasıl Görünecek?", yer:"Kemerburgaz Kampüsü · Konferans Salonu", katilimci:"Ortaokul & Lise", konusmaci:"Bilişim Teknolojileri Bölümü", tur:"konusma" },
+    { saat:"11:30–13:00", baslik:"Akıllı Sınıf Sensörleri Atölyesi", yer:"Kemerburgaz Kampüsü · Maker Lab", katilimci:"İlkokul 4 & Ortaokul", konusmaci:"Öğrenci Mentörleri", tur:"atolye" },
+    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Burçak Eyüboğlu", katilimci:"4. sınıf öğrencileri ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" },
+  ]},
+  { gun:"Salı", tarih:"8 Aralık", tema:"Yapay Zeka Destekli Öğrenme", etkinlikler:[
+    { saat:"10:00–11:00", baslik:"Çevrim İçi Söyleşi: Yapay Zeka Öğretmenin Yerini Alır mı?", yer:"Çevrim içi", katilimci:"Lise & Öğretmenler", konusmaci:"Konuşmacı (eklenecek)", tur:"konusma" },
+    { saat:"11:30–13:00", baslik:"Öğretmen Asistanı Bot Atölyesi", yer:"Çamlıca Kampüsü · BT Sınıfı", katilimci:"Lise", konusmaci:"Öğrenci Mentörleri", tur:"atolye" },
+    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Doğu Ataşehir Eyüboğlu", katilimci:"4. sınıf öğrencileri ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" },
+  ]},
+  { gun:"Çarşamba", tarih:"9 Aralık", tema:"Yeşil ve Sürdürülebilir Kampüs", etkinlikler:[
+    { saat:"10:00–11:00", baslik:"Söyleşi: Enerjisini Kendi Üreten Okullar", yer:"Çamlıca Kampüsü · Konferans Salonu", katilimci:"Ortaokul & Lise", konusmaci:"Konuşmacı (eklenecek)", tur:"konusma" },
+    { saat:"11:30–13:30", baslik:"Öğrenci Proje Sergisi: Geleceğin Okulu", yer:"Çamlıca Kampüsü · Fuaye", katilimci:"Tüm kademeler", konusmaci:"Öğrenci takımları", tur:"gosteri" },
+    { saat:"14:00–15:30", baslik:"Aile Kodlama Atölyesi", yer:"Çamlıca Eyüboğlu", katilimci:"4. sınıf öğrencileri ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" },
+  ]},
+  { gun:"Perşembe", tarih:"10 Aralık", tema:"Sanal ve Artırılmış Gerçeklik", etkinlikler:[
+    { saat:"10:00–11:00", baslik:"Söyleşi: Metaverse'te Bir Ders Günü", yer:"Çevrim içi", katilimci:"Ortaokul & Lise", konusmaci:"Konuşmacı (eklenecek)", tur:"konusma" },
+    { saat:"11:30–13:00", baslik:"VR Sınıf Tasarımı Atölyesi", yer:"Kemerburgaz Kampüsü · VR Lab", katilimci:"Ortaokul", konusmaci:"Öğrenci Mentörleri", tur:"atolye" },
+    { saat:"Gün boyu", baslik:"24 Saat Hackathon Başlıyor", yer:"Çamlıca Kampüsü", katilimci:"Lise takımları", konusmaci:"Jüri: BT Bölümü & konuklar", tur:"yarisma" },
+  ]},
+  { gun:"Cuma", tarih:"11 Aralık", tema:"Robotik ve Ödül Töreni", etkinlikler:[
+    { saat:"09:30–12:00", baslik:"Robot Görev Ligi Finali", yer:"Kemerburgaz Kampüsü · Spor Salonu", katilimci:"İlkokul, Ortaokul & Lise", konusmaci:"Robotik takımları", tur:"yarisma" },
+    { saat:"13:00–14:00", baslik:"Otonom Robot Gösterileri", yer:"Burçak Eyüboğlu", katilimci:"İlkokul & Ortaokul", konusmaci:"Üniversite robotik takımı (eklenecek)", tur:"gosteri" },
+    { saat:"15:00–16:00", baslik:"Hackathon Sunumları ve Ödül Töreni", yer:"Çamlıca Kampüsü · Konferans Salonu", katilimci:"Tüm kademeler", konusmaci:"Okul yönetimi & jüri", tur:"konusma" },
+  ]},
+];
+
+const SPEAKERS = [
+  { ad:"Konuşmacı Adı", rol:"Eğitim Teknoloğu", konu:"Yapay zeka ve kişisel öğrenme", renk:"#3ee6d6" },
+  { ad:"Konuşmacı Adı", rol:"Sürdürülebilirlik Uzmanı", konu:"Enerjisini üreten okullar", renk:"#b6f35a" },
+  { ad:"Konuşmacı Adı", rol:"XR Tasarımcısı", konu:"Metaverse'te bir ders günü", renk:"#8b7bff" },
+  { ad:"Konuşmacı Adı", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", renk:"#ffc45c" },
+];
+
+const ETIKET = { konusma:"Söyleşi", atolye:"Atölye", aile:"Aile", gosteri:"Gösteri", yarisma:"Yarışma" };
+
+/* Takvim */
+const tabs = document.getElementById('tabs'), evs = document.getElementById('events'), dt = document.getElementById('dayTheme');
+function showDay(i){
+  [...tabs.children].forEach((t,j)=>t.classList.toggle('on',i===j));
+  const d = PROGRAM[i];
+  dt.innerHTML = `Günün teması: <b>${d.tema}</b>`;
+  evs.innerHTML = d.etkinlikler.map(e=>`
+    <div class="event">
+      <div class="time">${e.saat}</div>
+      <div><h3>${e.baslik}</h3>
+        <div class="info"><span>📍 ${e.yer}</span><span>👥 ${e.katilimci}</span><span>🎤 ${e.konusmaci}</span></div></div>
+      <span class="badge b-${e.tur}">${ETIKET[e.tur]}</span>
+    </div>`).join('');
+}
+PROGRAM.forEach((d,i)=>{
+  const b=document.createElement('button'); b.className='tab';
+  b.innerHTML=`<b>${d.gun}</b>${d.tarih}`; b.onclick=()=>showDay(i); tabs.appendChild(b);
+});
+const today = new Date(), start = new Date(2026,11,7);
+const diff = Math.floor((today-start)/864e5);
+showDay(diff>=0 && diff<5 ? diff : 0);
+
+/* Konuşmacılar */
+document.getElementById('speakers').innerHTML = SPEAKERS.map(s=>{
+  const ini = s.ad.split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
+  return `<div class="spk reveal"><div class="avatar" style="background:${s.renk}">${ini}</div><h3>${s.ad}</h3><div class="role">${s.rol}</div><div class="topic">“${s.konu}”</div></div>`;
+}).join('');
+
+/* Yazan metin */
+const lines = ["> okul.baslat('2036')","> sinif.yapayZeka = true","> kampus.enerji = 'yenilenebilir'","> ogrenci.merak = Infinity"];
+let li=0, ci=0, del=false; const ty=document.getElementById('typed');
+(function type(){
+  const l=lines[li]; ty.textContent=l.slice(0,ci);
+  if(!del && ci<l.length){ci++; setTimeout(type,60);}
+  else if(!del){del=true; setTimeout(type,1600);}
+  else if(ci>0){ci--; setTimeout(type,25);}
+  else {del=false; li=(li+1)%lines.length; setTimeout(type,300);}
+})();
+
+/* Geri sayım */
+const target = new Date('2026-12-07T09:30:00+03:00');
+const cdEl = document.getElementById('countdown');
+function tick(){
+  const ms = target - new Date();
+  if(ms<=0){ cdEl.innerHTML='<div class="chip">🚀 <b>Kodlama Haftası başladı!</b></div>'; return; }
+  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+  cdEl.innerHTML=['Gün','Saat','Dakika','Saniye'].map((k,i)=>`<div class="cd"><b>${String(v[i]).padStart(2,'0')}</b><small>${k}</small></div>`).join('');
+}
+tick(); setInterval(tick,1000);
+
+/* Arka plan ağı */
+const cv=document.getElementById('net'), cx=cv.getContext('2d'); let P=[];
+function size(){ cv.width=cv.offsetWidth; cv.height=cv.offsetHeight;
+  P=Array.from({length:Math.min(70,cv.width/18)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4})); }
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+    cx.fillStyle='rgba(62,230,214,.7)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,7);cx.fill();});
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+    const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);
+    if(d<130){cx.strokeStyle=`rgba(139,123,255,${.25*(1-d/130)})`;cx.beginPath();cx.moveTo(P[i].x,P[i].y);cx.lineTo(P[j].x,P[j].y);cx.stroke();}
+  }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+}
+size(); draw(); addEventListener('resize',size);
+
+/* Görünüm animasyonu + sayaçlar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>{
+    const end=+n.dataset.count; let c=0; const st=Math.ceil(end/50);
+    const t=setInterval(()=>{c=Math.min(end,c+st); n.textContent=c.toLocaleString('tr-TR')+(c===end?'+':''); if(c===end)clearInterval(t);},25);
+  });
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Aktif menü */
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{
+  let cur='anasayfa';
+  document.querySelectorAll('section[id],.hero').forEach(s=>{ if(scrollY>=s.offsetTop-120) cur=s.id; });
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+links.forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
+
+/* İletişim formu → e-posta */
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault(); const f=new FormData(e.target);
+  const body=`Ad Soyad: ${f.get('ad')}\nE-posta: ${f.get('eposta')}\n\n${f.get('mesaj')}`;
+  document.getElementById('ok').style.display='block';
+  location.href=`mailto:bilgisayar@eyuboglu.k12.tr?subject=${encodeURIComponent('[Kodlama Haftası] '+f.get('konu'))}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
