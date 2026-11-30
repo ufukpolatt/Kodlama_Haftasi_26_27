@@ -90,27 +90,18 @@ nav a:hover{color:var(--text);background:var(--card)}
 .btn.solid:hover{background:#ff4a40;border-color:#ff4a40;color:#fff;transform:translateY(-2px)}
 .hero-visual{min-width:0}
 .hero-art{position:relative;aspect-ratio:640/560;width:min(100%,max(380px,calc((100vh - 250px)*1.143)));margin:0 auto}
-.a-spot{cursor:pointer;transition:opacity .7s}
-.a-ring{fill:transparent;stroke-width:3;stroke-opacity:0;transition:stroke-opacity .7s}
-.hero-art.cycling .a-spot{opacity:.28}
-.hero-art.cycling .a-spot.on{opacity:1}
-.hero-art.cycling .a-spot.on .a-ring{stroke-opacity:1;animation:ringp 1.8s ease-in-out infinite}
-@keyframes ringp{50%{stroke-width:6}}
+.hero-art{cursor:pointer}
+.sc{opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
 .art-cap{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px;text-align:center}
-.art-name{background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--text);font:inherit;padding:12px 22px;cursor:pointer;min-height:50px;transition:border-color .3s}
-.art-name:hover{border-color:var(--c1)}
-.art-name b{font-family:Unbounded;font-weight:500;font-size:.92rem}
-.art-name span{color:var(--c1);font-size:.85rem;margin-left:12px;white-space:nowrap}
-.art-name.swap{animation:swap .5s}
-@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+.art-name{font-family:Unbounded;font-weight:500;font-size:.95rem;min-height:26px;opacity:0;transform:translateY(8px);transition:.5s}
+.art-name.on{opacity:1;transform:none}
 .art-dots{display:flex;gap:4px}
 .art-dots button{width:44px;height:24px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
 .art-dots button::before{content:"";width:34px;height:4px;border-radius:4px;background:var(--line);transition:.3s}
 .art-dots button.on::before{background:var(--c1);width:44px}
 .hero-art svg,#orb{position:absolute;inset:0;width:100%;height:100%}
-#orb{pointer-events:none;transition:opacity .8s}
-#artSvg{opacity:0;transition:opacity .9s}
-.hero-art.show #artSvg{opacity:1}
+#orb{pointer-events:none;opacity:0;transition:opacity .5s}
 .a-rain{animation:rain 1.1s linear infinite}
 @keyframes rain{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(22px);opacity:0}}
 .a-flow{animation:flow 1.2s linear infinite}
@@ -400,7 +391,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
   .hero h1{font-size:11.6vw}
   .hero .lead{font-size:1rem;margin-top:18px}
   .when{margin-top:18px;gap:12px 22px}.when div b{font-size:.9rem}.hero-btns{margin-top:22px}.btn{padding:14px 22px;font-size:.8rem}
-  .art-name b{font-size:.8rem}.art-name span{display:block;margin:2px 0 0}.art-name{padding:10px 20px;border-radius:20px}
+  .art-name{font-size:.82rem}
   .ev .i{grid-template-columns:1fr}
   .fam-days,.fam-photos{grid-template-columns:1fr}.fday{min-height:0}
   .fam-table thead{display:none}
@@ -476,6 +467,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
     <div class="hero-visual" id="heroVisual">
     <div class="hero-art" id="heroArt">
       <svg id="artSvg" viewBox="0 0 640 560" role="img" aria-label="Geleceğin okulu çizimi: yağmur suyuyla sulanan bahçe, deneyim odası ve ışığını kendi ayarlayan sınıf">
+        <g class="sc" data-s="okul">
         <ellipse cx="320" cy="492" rx="305" ry="26" fill="#111940"/>
         <!-- bina -->
         <rect x="110" y="220" width="370" height="262" rx="8" fill="#1a2456" stroke="#8f9fe0" stroke-opacity=".5"/>
@@ -484,7 +476,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
         <!-- giriş -->
         <rect x="136" y="390" width="72" height="92" rx="6" fill="#0a2a33" stroke="#6ea8ff"/><line x1="172" y1="390" x2="172" y2="482" stroke="#6ea8ff"/>
         <g fill="#232f60" stroke="#8f9fe0"><rect x="136" y="248" width="32" height="40" rx="4"/><rect x="178" y="248" width="32" height="40" rx="4"/><rect x="136" y="312" width="32" height="40" rx="4"/><rect x="178" y="312" width="32" height="40" rx="4"/></g>
-        <g class="a-spot" data-s="bahce">
+        <g>
         <!-- yağmur bulutu -->
         <g class="a-cloud" fill="#bcc4e0"><ellipse cx="150" cy="72" rx="62" ry="20"/><circle cx="130" cy="60" r="24"/><circle cx="170" cy="56" r="30"/></g>
         <g class="a-rain" stroke="#6ea8ff" stroke-width="3" stroke-linecap="round"><line x1="122" y1="102" x2="118" y2="116"/><line x1="146" y1="108" x2="142" y2="122"/><line x1="170" y1="102" x2="166" y2="116"/><line x1="192" y1="106" x2="188" y2="120"/></g>
@@ -499,10 +491,8 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
           <path d="M66 478 v-26"/><circle cx="66" cy="448" r="9"/><path d="M100 478 v-16"/><circle cx="100" cy="458" r="8"/><path d="M134 478 v-32"/><circle cx="134" cy="442" r="10"/><path d="M170 478 v-18"/><circle cx="170" cy="456" r="8"/><path d="M204 478 v-24"/><circle cx="204" cy="450" r="9"/>
         </g>
         <g><circle cx="66" cy="448" r="3.5" fill="#ffb3ad"/><circle cx="134" cy="442" r="4" fill="#ff5a50"/><circle cx="204" cy="450" r="3.5" fill="#ffe9a8"/></g></g>
-          <rect class="a-ring" x="30" y="22" width="200" height="206" rx="14" stroke="#6ea8ff"/>
-          <rect class="a-ring" x="28" y="444" width="224" height="86" rx="14" stroke="#4fb286"/>
         </g>
-        <g class="a-spot" data-s="sinif">
+        <g>
         <!-- akıllı sınıf -->
         <rect class="a-room-light" x="238" y="240" width="224" height="106" rx="8" fill="#ffe9a8"/>
         <rect x="238" y="240" width="224" height="106" rx="8" fill="none" stroke="#6ea8ff"/>
@@ -511,9 +501,8 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
         <rect x="256" y="284" width="64" height="30" rx="4" fill="#0a0f2a" stroke="#8f9fe0"/><path d="M264 295 h30 M264 304 h42" stroke="#6ea8ff" stroke-width="2.5" stroke-linecap="round"/>
         <g fill="#8f9fe0"><circle cx="352" cy="310" r="9"/><rect x="340" y="320" width="24" height="16" rx="6"/><circle cx="408" cy="310" r="9"/><rect x="396" y="320" width="24" height="16" rx="6"/></g>
         <path d="M250 336 H450" stroke="#dde2f5" stroke-width="3" stroke-linecap="round"/>
-          <rect class="a-ring" x="230" y="232" width="240" height="122" rx="14" stroke="#ffe9a8"/>
         </g>
-        <g class="a-spot" data-s="deney">
+        <g>
         <!-- deneyim odası -->
         <rect x="238" y="360" width="224" height="110" rx="8" fill="#101846" stroke="#ff5a50"/>
         <g fill="none" stroke="#ff5a50" stroke-opacity=".45"><ellipse cx="350" cy="452" rx="92" ry="13"/><ellipse cx="350" cy="452" rx="56" ry="8"/></g>
@@ -521,16 +510,48 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
         <rect x="305" y="389" width="28" height="12" rx="5" fill="#ff5a50"/>
         <g class="a-float"><path d="M390 384 l18 9 v20 l-18 9 l-18 -9 v-20z M372 393 l18 9 l18 -9 M390 402 v20" fill="none" stroke="#6ea8ff" stroke-width="2"/></g>
         <g class="a-float b"><circle cx="434" cy="420" r="13" fill="none" stroke="#ffb3ad" stroke-width="2"/><ellipse cx="434" cy="420" rx="23" ry="6" fill="none" stroke="#ffb3ad" stroke-width="1.5"/></g>
-          <rect class="a-ring" x="230" y="352" width="240" height="126" rx="14" stroke="#ff5a50"/>
         </g>
         <!-- ağaç ve oyun alanı -->
         <rect x="548" y="414" width="9" height="70" fill="#5a4a3a"/><circle cx="552" cy="392" r="38" fill="#1f8a5a"/><circle cx="580" cy="416" r="24" fill="#2aa36b"/>
         <g class="a-tiles"><rect x="492" y="484" width="26" height="12" rx="4" fill="#6ea8ff"/><rect x="524" y="492" width="26" height="12" rx="4" fill="#ff5a50"/><rect x="556" y="484" width="26" height="12" rx="4" fill="#dbe7ff"/></g>
+        </g>
+        <g class="sc" data-s="bahce">
+        <ellipse cx="320" cy="488" rx="300" ry="26" fill="#111940"/>
+        <g fill="#bcc4e0"><ellipse cx="136" cy="86" rx="82" ry="26"/><circle cx="110" cy="70" r="30"/><circle cx="162" cy="62" r="40"/></g>
+        <g class="a-rain" stroke="#6ea8ff" stroke-width="4" stroke-linecap="round"><line x1="88" y1="122" x2="82" y2="142"/><line x1="120" y1="134" x2="114" y2="154"/><line x1="152" y1="122" x2="146" y2="142"/><line x1="184" y1="132" x2="178" y2="152"/></g>
+        <rect x="74" y="176" width="124" height="126" rx="16" fill="#232f60" stroke="#6ea8ff" stroke-width="2"/>
+        <rect class="a-water" x="84" y="222" width="104" height="70" rx="10" fill="#6ea8ff" opacity=".75"/>
+        <path d="M136 302 V338 H520" fill="none" stroke="#3a4a87" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="a-flow" d="M136 302 V338 H520" fill="none" stroke="#6ea8ff" stroke-width="6" stroke-linejoin="round" stroke-dasharray="8 12"/>
+        <g class="a-rain" stroke="#6ea8ff" stroke-width="4" stroke-linecap="round"><line x1="214" y1="350" x2="214" y2="364"/><line x1="260" y1="350" x2="260" y2="364"/><line x1="306" y1="350" x2="306" y2="364"/><line x1="354" y1="350" x2="354" y2="364"/><line x1="400" y1="350" x2="400" y2="364"/><line x1="448" y1="350" x2="448" y2="364"/><line x1="494" y1="350" x2="494" y2="364"/></g>
+        <g class="a-grow" stroke="#2aa36b" stroke-width="5" fill="#4fb286" stroke-linecap="round"><path d="M190 452 v-44"/><circle cx="190" cy="408" r="14"/><path d="M236 452 v-26"/><circle cx="236" cy="426" r="12"/><path d="M282 452 v-58"/><circle cx="282" cy="394" r="16"/><path d="M330 452 v-32"/><circle cx="330" cy="420" r="13"/><path d="M378 452 v-50"/><circle cx="378" cy="402" r="15"/><path d="M424 452 v-24"/><circle cx="424" cy="428" r="11"/><path d="M470 452 v-62"/><circle cx="470" cy="390" r="17"/><path d="M516 452 v-36"/><circle cx="516" cy="416" r="13"/></g>
+        <g><circle cx="190" cy="408" r="6" fill="#ffb3ad"/><circle cx="282" cy="394" r="6" fill="#ff5a50"/><circle cx="378" cy="402" r="6" fill="#ffe9a8"/><circle cx="470" cy="390" r="6" fill="#ffb3ad"/></g>
+        <rect x="150" y="448" width="406" height="40" rx="20" fill="#4a3b34"/>
+        </g>
+        <g class="sc" data-s="deney"><g transform="translate(-555 -757.5) scale(2.5)">
+        <!-- deneyim odası -->
+        <rect x="238" y="360" width="224" height="110" rx="8" fill="#101846" stroke="#ff5a50"/>
+        <g fill="none" stroke="#ff5a50" stroke-opacity=".45"><ellipse cx="350" cy="452" rx="92" ry="13"/><ellipse cx="350" cy="452" rx="56" ry="8"/></g>
+        <g fill="#dde2f5"><circle cx="318" cy="396" r="13"/><path d="M300 450 v-22 a18 16 0 0 1 36 0 v22z"/></g>
+        <rect x="305" y="389" width="28" height="12" rx="5" fill="#ff5a50"/>
+        <g class="a-float"><path d="M390 384 l18 9 v20 l-18 9 l-18 -9 v-20z M372 393 l18 9 l18 -9 M390 402 v20" fill="none" stroke="#6ea8ff" stroke-width="2"/></g>
+        <g class="a-float b"><circle cx="434" cy="420" r="13" fill="none" stroke="#ffb3ad" stroke-width="2"/><ellipse cx="434" cy="420" rx="23" ry="6" fill="none" stroke="#ffb3ad" stroke-width="1.5"/></g>
+                </g></g>
+        <g class="sc" data-s="sinif"><g transform="translate(-555 -452.5) scale(2.5)">
+        <!-- akıllı sınıf -->
+        <rect class="a-room-light" x="238" y="240" width="224" height="106" rx="8" fill="#ffe9a8"/>
+        <rect x="238" y="240" width="224" height="106" rx="8" fill="none" stroke="#6ea8ff"/>
+        <g class="a-lamp"><path d="M290 240 v12 M410 240 v12" stroke="#dde2f5" stroke-width="2"/><path d="M276 264 a14 12 0 0 1 28 0z M396 264 a14 12 0 0 1 28 0z" fill="#ffe9a8"/></g>
+        <circle cx="350" cy="266" r="9" fill="none" stroke="#dbe7ff" stroke-width="2"/><circle class="a-blink" cx="350" cy="266" r="3.5" fill="#ff5a50"/>
+        <rect x="256" y="284" width="64" height="30" rx="4" fill="#0a0f2a" stroke="#8f9fe0"/><path d="M264 295 h30 M264 304 h42" stroke="#6ea8ff" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#8f9fe0"><circle cx="352" cy="310" r="9"/><rect x="340" y="320" width="24" height="16" rx="6"/><circle cx="408" cy="310" r="9"/><rect x="396" y="320" width="24" height="16" rx="6"/></g>
+        <path d="M250 336 H450" stroke="#dde2f5" stroke-width="3" stroke-linecap="round"/>
+                </g></g>
       </svg>
       <canvas id="orb" aria-hidden="true"></canvas>
     </div>
     <div class="art-cap">
-      <button type="button" class="art-name" id="artName"></button>
+      <p class="art-name" id="artName"></p>
       <div class="art-dots" id="artDots"></div>
     </div>
     </div>
@@ -1001,69 +1022,81 @@ function silhouette(){
   for(let y=4;y<560;y+=9)for(let x=4;x<640;x+=9)if(d[(y*640+x)*4+3]>128)out.push([x,y]);
   return out;
 }
-const targets=silhouette();
-let artRun=0;
-function playArt(){
-  const run=++artRun;
-  if(reduce){art.classList.add('show');showSpot(0);return}
-  art.classList.remove('show');
+/* her sahnenin nokta silueti (640 x 560) */
+function sample(draw){
+  const o=document.createElement('canvas');o.width=640;o.height=560;const g=o.getContext('2d');
+  g.fillStyle=g.strokeStyle='#fff';draw(g);
+  const d=g.getImageData(0,0,640,560).data, out=[];
+  for(let y=4;y<560;y+=9)for(let x=4;x<640;x+=9)if(d[(y*640+x)*4+3]>128)out.push([x,y]);
+  return out;
+}
+const circ=(g,x,y,r,line)=>{g.beginPath();g.arc(x,y,r,0,7);line?g.stroke():g.fill()};
+function gardenShape(g){
+  circ(g,110,70,30);circ(g,162,62,40);g.fillRect(56,70,160,40);
+  g.fillRect(74,176,124,126);g.fillRect(128,302,16,44);g.fillRect(128,330,396,16);
+  [[190,44,14],[236,26,12],[282,58,16],[330,32,13],[378,50,15],[424,24,11],[470,62,17],[516,36,13]].forEach(([x,h,r])=>{g.fillRect(x-4,452-h,9,h);circ(g,x,452-h,r+3)});
+  g.fillRect(150,448,406,40);
+}
+function zoomed(g,cy){g.translate(320-350*2.5,280-cy*2.5);g.scale(2.5,2.5);g.lineWidth=4.5;g.strokeRect(240,cy===415?362:242,220,102)}
+function roomShape(g){
+  zoomed(g,415);circ(g,318,396,13);g.fillRect(300,416,36,36);
+  g.lineWidth=4;g.stroke(new Path2D('M390 384l18 9v20l-18 9l-18-9v-20zM372 393l18 9l18-9M390 402v20'));circ(g,434,420,14,true);g.fillRect(410,418,48,4);g.fillRect(268,455,164,5);
+}
+function classShape(g){
+  zoomed(g,293);circ(g,290,262,13);circ(g,410,262,13);circ(g,350,266,9);g.fillRect(256,284,64,30);
+  [352,408].forEach(x=>{circ(g,x,310,10);g.fillRect(x-12,320,24,16)});g.fillRect(250,334,200,6);
+}
+const SCENES=[
+  { s:"okul",  ad:"Geleceğin Okulu", pts:silhouette() },
+  { s:"bahce", ad:"Yağmur suyuyla sulanan bahçe", pts:sample(gardenShape) },
+  { s:"deney", ad:"Deneyim odası", pts:sample(roomShape) },
+  { s:"sinif", ad:"Işığını kendi ayarlayan sınıf", pts:sample(classShape) },
+];
+const HOLD=3200; /* bir sahnenin ekranda kalma süresi (ms) */
+const artName=document.getElementById('artName'), artDots=document.getElementById('artDots');
+const parts=Array.from({length:Math.max(...SCENES.map(c=>c.pts.length))},()=>({x:Math.random()*640,y:Math.random()*560}));
+let artRun=0, sceneI=0, holdT=null, doneT=null;
+artDots.innerHTML=SCENES.map(c=>`<button type="button" aria-label="${c.ad}"></button>`).join('');
+/* noktalar sahnenin şeklini oluşturur, sonra çizim belirir; ardından sıradaki sahneye geçilir */
+function playScene(i){
+  const run=++artRun; clearTimeout(holdT); clearTimeout(doneT);
+  sceneI=(i+SCENES.length)%SCENES.length; const c=SCENES[sceneI];
+  document.querySelectorAll('.sc').forEach(g=>g.classList.remove('on'));
+  artName.classList.remove('on');
+  [...artDots.children].forEach((d,n)=>d.classList.toggle('on',n===sceneI));
+  const reveal=()=>{
+    if(run!==artRun)return; clearTimeout(doneT);
+    document.querySelector(`.sc[data-s="${c.s}"]`).classList.add('on');
+    artName.textContent=c.ad; artName.classList.add('on'); cv.style.opacity=0;
+    if(!reduce) holdT=setTimeout(()=>playScene(sceneI+1),HOLD);
+  };
+  if(reduce){reveal();return}
   const dpr=Math.min(devicePixelRatio,2), W=cv.offsetWidth, H=cv.offsetHeight, k=W/640;
   cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr*k,0,0,dpr*k,0,0);cv.style.opacity=1;
-  const pts=targets.map(([x,y])=>({x,y,sx:Math.random()*640,sy:Math.random()*560,d:Math.random()*.35}));
+  parts.forEach((p,n)=>{const t=c.pts[n%c.pts.length];p.sx=p.x;p.sy=p.y;p.tx=t[0];p.ty=t[1];p.d=Math.random()*.3;p.ox=(Math.random()-.5)*150;p.oy=(Math.random()-.5)*150});
   let t0=null;
   requestAnimationFrame(function step(now){
     if(run!==artRun)return;
     if(t0===null)t0=now;
     const t=(now-t0)/1000;
     ctx.clearRect(0,0,640,H/k);
-    pts.forEach((p,i)=>{const q=Math.min(1,Math.max(0,(t-p.d)/1.2)),e=1-Math.pow(1-q,3);
-      ctx.fillStyle=cols[i%4];ctx.globalAlpha=.35+.65*e;ctx.fillRect(p.sx+(p.x-p.sx)*e-2,p.sy+(p.y-p.sy)*e-2,4,4)});
-    if(t<2.2)requestAnimationFrame(step); else reveal();
+    parts.forEach((p,n)=>{const q=Math.min(1,Math.max(0,(t-p.d)/1.1)),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2,burst=Math.sin(q*Math.PI);
+      p.x=p.sx+(p.tx-p.sx)*e+p.ox*burst;p.y=p.sy+(p.ty-p.sy)*e+p.oy*burst;
+      ctx.fillStyle=cols[n%4];ctx.fillRect(p.x-2,p.y-2,4,4)});
+    if(t<1.75)requestAnimationFrame(step); else reveal();
   });
-  function reveal(){if(run!==artRun||art.classList.contains('show'))return;art.classList.add('show');cv.style.opacity=0;startSpots()}
-  setTimeout(reveal,3000); // sekme arka plandaysa çizim yine de görünür
+  doneT=setTimeout(reveal,2600); /* animasyon duraklarsa çizim yine de görünür */
 }
-/* ---------- Açılış döngüsü: üç alan sırayla öne çıkar ---------- */
-const HERO_SPOTS=[
-  { s:"bahce", ad:"Yağmur suyuyla sulanan bahçe", proje:"Yağmur Suyuyla Sulama" },
-  { s:"deney", ad:"Deneyim odası", proje:"Deneyim Odaları" },
-  { s:"sinif", ad:"Işığını kendi ayarlayan sınıf", proje:"Işığını Ayarlayan Sınıf" },
-];
-const SPOT_MS=3500;
-const visual=document.getElementById('heroVisual'), artName=document.getElementById('artName'), artDots=document.getElementById('artDots');
-let spotI=0, spotT=null, spotPause=false;
-artDots.innerHTML=HERO_SPOTS.map(h=>`<button type="button" aria-label="${h.ad}"></button>`).join('');
-function showSpot(i){
-  spotI=(i+HERO_SPOTS.length)%HERO_SPOTS.length; const h=HERO_SPOTS[spotI];
-  if(!reduce) art.classList.add('cycling');
-  document.querySelectorAll('.a-spot').forEach(g=>g.classList.toggle('on',g.dataset.s===h.s));
-  [...artDots.children].forEach((d,n)=>d.classList.toggle('on',n===spotI));
-  artName.innerHTML=`<b>${h.ad}</b><span>Projeyi gör →</span>`;
-  artName.classList.remove('swap'); void artName.offsetWidth; artName.classList.add('swap');
-}
-function startSpots(){
-  clearInterval(spotT); showSpot(spotI);
-  spotT=setInterval(()=>{if(!spotPause&&!document.querySelector('.modal.open'))showSpot(spotI+1)},SPOT_MS);
-}
-function openSpot(i){const n=PROJECTS.findIndex(p=>p.ad===HERO_SPOTS[i].proje); if(n>=0)openW(n); else location.hash='projeler'}
-/* fare üstündeyken döngü durur (dokunmatik cihazda durmaz) */
-visual.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')spotPause=true});
-visual.addEventListener('pointerleave',()=>spotPause=false);
-document.querySelectorAll('.a-spot').forEach(g=>{
-  const i=HERO_SPOTS.findIndex(h=>h.s===g.dataset.s);
-  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showSpot(i)});
-  g.addEventListener('click',()=>{showSpot(i);openSpot(i)});
-});
-[...artDots.children].forEach((d,i)=>d.addEventListener('click',()=>{showSpot(i);if(!reduce)startSpots()}));
-artName.addEventListener('click',()=>openSpot(spotI));
-showSpot(0); art.classList.remove('cycling');
+function playArt(){playScene(0)}
+art.addEventListener('click',()=>playScene(sceneI+1));
+[...artDots.children].forEach((d,n)=>d.addEventListener('click',()=>playScene(n)));
 
 /* ---------- Cursor ---------- */
 const cur=document.querySelector('.cur'), ring=document.querySelector('.cur-ring');
 let cxp=0,cyp=0,rxp=0,ryp=0;
 addEventListener('mousemove',e=>{cxp=e.clientX;cyp=e.clientY;cur.style.transform=`translate(${cxp}px,${cyp}px) translate(-50%,-50%)`});
 (function loop(){rxp+=(cxp-rxp)*.15;ryp+=(cyp-ryp)*.15;ring.style.transform=`translate(${rxp}px,${ryp}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
-document.querySelectorAll('a,button,.spk,.hot,.room,.a-spot').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('big'));el.addEventListener('mouseleave',()=>ring.classList.remove('big'))});
+document.querySelectorAll('a,button,.spk,.hot,.room,.hero-art').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('big'));el.addEventListener('mouseleave',()=>ring.classList.remove('big'))});
 
 /* Magnetic button */
 const mag=document.getElementById('mag');
