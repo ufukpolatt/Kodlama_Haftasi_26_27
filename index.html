@@ -265,7 +265,7 @@ section{position:relative;padding:130px 0}
 .spk::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,15,42,.85));pointer-events:none}
 .spk>*{z-index:1}
 .spks .spk{aspect-ratio:auto;min-height:360px}
-.spk.has-foto{aspect-ratio:auto;justify-content:center;align-items:center;text-align:center;padding:28px 0 0;background:radial-gradient(circle at 50% 22%,rgba(110,168,255,.22),transparent 55%),#111940}
+.spk.has-foto{aspect-ratio:auto;justify-content:flex-start;align-items:center;text-align:center;padding:28px 0 0;background:radial-gradient(circle at 50% 22%,rgba(110,168,255,.22),transparent 55%),#111940}
 .spk.has-foto::after{display:none}
 .spk.has-foto img{display:block;flex:none;width:min(210px,76%);aspect-ratio:1/1;border-radius:50%;object-fit:cover;object-position:50% 20%;padding:5px;background:linear-gradient(135deg,#6ea8ff,#8f9fe0 45%,#ff5a50);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .spk.has-foto:hover img{transform:scale(1.05)}
@@ -900,6 +900,7 @@ const PROGRAM = [
     { saat:"14:00–15:30", baslik:"Okul Uygulaması Sprint Atölyesi", kampus:"Çamlıca", yer:"BT Sınıfı", sinif:"Lise", konusmaci:"BT öğretmenleri", tur:"atolye" } ]},
   { gun:"Cuma", tarih:"11 Aralık", tema:"Robotik & Kapanış", renk:"#ffb3ad", etkinlikler:[
     { saat:"09:30–11:00", baslik:"Robot Kantin Görevlisi Atölyesi", kampus:"Kemerburgaz", yer:"Maker Lab", sinif:"İlkokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
+    { saat:"09:55–10:35", baslik:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları", kampus:"", yer:"", sinif:"", konusmaci:"Devrim Ergel", tur:"konusma" },
     { saat:"13:00–14:00", baslik:"Otonom Robot Gösterileri", kampus:"Burçak Eyüboğlu", yer:"", sinif:"İlkokul & Ortaokul", konusmaci:"Üniversite robotik takımı", tur:"gosteri" },
     { saat:"15:00–16:00", baslik:"Kapanış: Etik Masa ve Geleceğin Okulu Sergisi", kampus:"Çamlıca", yer:"Konferans Salonu", sinif:"Tüm kademeler", konusmaci:"Okul yönetimi", tur:"konusma" } ]},
 ];
@@ -910,7 +911,9 @@ const SPEAKERS = [
   { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
     zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"konusmacilar/furkan-bozkurt-web.jpg",
     ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
-  { ad:"Yakında açıklanacak", rol:"Sürdürülebilirlik Uzmanı", konu:"Enerjisini üreten okullar", a:"#dbe7ff", b:"#232f60" },
+  { ad:"Devrim Ergel", rol:"Ürün Yöneticisi (Product Growth Manager), Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
+    zaman:"11 Aralık Cuma, 09.55–10.35", foto:"konusmacilar/devrim-ergel-web.jpg",
+    ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
   { ad:"Yakında açıklanacak", rol:"XR Tasarımcısı", konu:"Metaverse'te bir ders günü", a:"#ff5a50", b:"#8f9fe0" },
   { ad:"Yakında açıklanacak", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", a:"#ffb3ad", b:"#ff5a50" },
 ];
