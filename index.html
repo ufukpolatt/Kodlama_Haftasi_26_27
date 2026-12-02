@@ -381,15 +381,9 @@
     <span class="label rv">// 04 — BİRLİKTE</span>
     <h2 class="h2 split-up">Okul <em>hepimizin</em></h2>
     <div class="duo">
-      <div class="panel fam solo rv">
+      <div class="panel fam solo rv" style="grid-template-columns:1fr">
         <div><h3>Aile Katılımı</h3>
-        <p style="color:var(--muted)">4. sınıf öğrencilerimiz, aileleriyle birlikte bir çalışma yapacak: yan yana oturup düşünecek, tasarlayacak ve kodlayacak.</p></div>
-        <div class="steps">
-          <div class="stp"><b>01</b><span><strong>Tanış:</strong> ebeveyn ve çocuk okul anılarını karşılaştırıyor</span></div>
-          <div class="stp"><b>02</b><span><strong>Tasarla:</strong> geleceğin sınıfı için bir akıllı nesne çiziyor</span></div>
-          <div class="stp"><b>03</b><span><strong>Kodla:</strong> Scratch ile nesneyi canlandırıyor</span></div>
-          <div class="stp"><b>04</b><span><strong>Paylaş:</strong> projeler "Gelecek Duvarı"nda sergileniyor</span></div>
-        </div>
+        <p style="color:var(--muted);max-width:760px;margin-bottom:0;font-size:1.05rem">4. sınıf öğrencilerimiz, aileleriyle birlikte bir çalışma yapacak: yan yana oturup düşünecek, tasarlayacak ve kodlayacak.</p></div>
       </div>
     </div>
 
@@ -547,9 +541,15 @@ const AILE_GUNLUK = [
   { gun:"Cuma", tarih:"11 Aralık", etkinlikler:[] },
 ];
 
-/* AİLE — geçen yılın fotoğrafları (aile etkinliği; sonra eklenecek). Örnek: { src:"Fotograflar/Gecen_yildan_kareler/aile/kare-1.jpg", alt:"Aile atölyesinden bir kare" }
-   Yalnızca yüzleri bulanıklaştırılmış fotoğraflar kullanılır. */
-const AILE_FOTO = [];
+/* AİLE — geçen yılın fotoğrafları (aile etkinliği; sonra eklenecek). Örnek: { src:"Fotograflar/Gecen_yildan_kareler/aile/aile-1.jpg", alt:"Aile atölyesinden bir kare" }
+   Yalnızca yüzleri görünmeyen kadrajlar kullanılır. */
+const AILE_FOTO = [
+  { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-1.jpg", alt:"Veli ve öğrenci aynı bilgisayar ekranında birlikte çalışırken" },
+  { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-2.jpg", alt:"Bilgisayar laboratuvarında Kodlama Saati sunumunu izleyen öğrenciler ve veliler" },
+  { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-3.jpg", alt:"Öğrenci bilgisayarda Hanoi Kuleleri oyununu oynarken, yanında velisi" },
+  { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-4.jpg", alt:"Öğrenciler ve bir öğretmen dizüstü bilgisayarda birlikte çalışırken" },
+  { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-5.jpg", alt:"Veliler ve öğrenciler WizeFloor zemin oyununu oynarken" },
+];
 
 /* ANAOKULU — atölyelerde görev alan öğrenciler (liste Tuğçe Hoca'dan gelecek).
    Örnek satır: { ad:"Ad Soyad", grup:"IB DP" }   grup: "IB DP" ya da "FRC" */
@@ -561,14 +561,11 @@ const OGRENCILER = [
 ];
 
 /* ANAOKULU — geçen yıldan kareler. Yalnızca öğrencilerin yüzünün görünmediği fotoğraflar kullanılır.
-   Fotoğraflardaki yüzler bulanıklaştırılmıştır (KVKK). Yeni fotoğraf: Fotograflar/Gecen_yildan_kareler/blur/ klasörüne koyup buraya satır ekle. */
+   KVKK: fotoğraflar yüz görünmeyecek şekilde kadrajlanır. Yeni fotoğraf: Fotograflar/Gecen_yildan_kareler/web/ klasörüne koyup buraya satır ekle. */
 const ANAOKULU_FOTO = [
-  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-1.jpg", alt:"Lise ve anaokulu öğrencileri bilgisayar başında birlikte çalışırken" },
-  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-2.jpg", alt:"Lise öğrencisi, anaokulu öğrencilerine tablet ve Dash robotuyla görev yaptırırken" },
-  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-3.jpg", alt:"Anaokulu öğrencileri Dash robotuyla oynarken" },
-  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-4.jpg", alt:"Dash robotu ve kodlama oyunu" },
-  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-5.jpg", alt:"Anaokulu öğrencileri WizeFloor’da etkileşimli oyun oynarken" },
-  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-6.jpg", alt:"Öğrenciler WizeFloor zemin oyununu izlerken" },
+  { src:"Fotograflar/Gecen_yildan_kareler/web/anaokulu-1.jpg", alt:"Lise ve anaokulu öğrencileri bilgisayar ve devre kartıyla birlikte çalışırken" },
+  { src:"Fotograflar/Gecen_yildan_kareler/web/anaokulu-2.jpg", alt:"Anaokulu öğrencileri WizeFloor zemin oyununda" },
+  { src:"Fotograflar/Gecen_yildan_kareler/web/anaokulu-3.jpg", alt:"Öğrenciler WizeFloor’da etkileşimli oyunu izlerken" },
 ];
 
 /* ===================== İçerik alanı sonu ===================== */
@@ -639,9 +636,11 @@ bio.addEventListener('click',e=>{if(e.target===bio) bio.close()});
 
 const og=document.getElementById('ogrenciler');
 if(OGRENCILER.length){
-  const gruplar=[...new Set(OGRENCILER.map(o=>o.grup||'Öğrenciler'))];
+  const ini=a=>a.split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
+  const sirali=[...OGRENCILER].sort((x,y)=>x.ad.localeCompare(y.ad,'tr'));
+  const gruplar=[...new Set(sirali.map(o=>o.grup||'Öğrenciler'))];
   og.className='people';
-  og.innerHTML=gruplar.map(g=>(gruplar.length>1?`<small>${g}</small>`:'')+OGRENCILER.filter(o=>(o.grup||'Öğrenciler')===g).map(o=>`<span>${o.ad}</span>`).join('')).join('');
+  og.innerHTML=gruplar.map(g=>(gruplar.length>1?`<small>${g}</small>`:'')+sirali.filter(o=>(o.grup||'Öğrenciler')===g).map(o=>`<div class="pp"><b>${ini(o.ad)}</b><span>${o.ad}</span></div>`).join('')).join('');
 } else { og.className='empty rv'; og.textContent='Öğrenci listesi yakında eklenecek.'; }
 document.getElementById('fotolar').innerHTML=ANAOKULU_FOTO.length?ANAOKULU_FOTO.map(f=>`<img class="rv" src="${f.src}" alt="${f.alt}" loading="lazy">`).join(''):[1,2,3].map(()=>'<div class="ph rv">Fotoğraf eklenecek</div>').join('');
 
