@@ -9,3 +9,7 @@ Fotograflar/konusmacilar/Devrim_Ergel_cropped.jpg
 # Aile etkinliği fotoğrafları: orijinaller GitHub'a gitmez; yalnızca web/ klasörü gider
 Fotograflar/gecen_yildan_kareler_aile/*
 !Fotograflar/gecen_yildan_kareler_aile/web/
+
+# Orijinal videolar GitHub'a gitmez; yalnızca küçültülmüş web/ kopyaları gider
+videolar/*
+!videolar/web/
