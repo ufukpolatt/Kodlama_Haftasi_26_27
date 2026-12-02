@@ -431,3 +431,7 @@ nav a[aria-current]{color:var(--text);background:var(--card)}
 
 /* Başlıklardaki renkli kelimeler harf harf boyanır (bazı tarayıcılarda iç içe gradyan yazı görünmüyordu) */
 .h2.split-up em,.cta .split-up .o{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+
+.m-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.m-tags span{font:.74rem "JetBrains Mono";padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#dbe7ff;background:rgba(255,255,255,.04)}
+.chips{max-height:none}.chip-w{font-size:.82rem}
+.chip-w{text-align:left}.chip-w span{display:flex;flex-direction:column;line-height:1.25}.chip-w small{font:.66rem "JetBrains Mono";color:var(--c1);letter-spacing:.04em;text-transform:uppercase}.chip-w b{flex:none}

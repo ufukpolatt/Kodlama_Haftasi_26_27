@@ -32,6 +32,7 @@
       <span class="m-lv" id="mLv"></span>
       <h3 id="mTitle"></h3>
       <p id="mDesc"></p>
+      <div class="m-tags" id="mTags"></div>
       <div class="m-meta"><span id="mPlace"></span></div>
       <div class="m-nav"><button id="mPrev">← Önceki proje</button><button id="mNext">Sonraki proje →</button></div>
     </div>
@@ -193,7 +194,7 @@
 <div class="stats">
   <div class="st rv"><b data-count="5">0</b><span>gün</span></div>
   <div class="st rv"><b data-count="15">0</b><span>etkinlik</span></div>
-  <div class="st rv"><b data-count="4" id="stProj">0</b><span>proje alanı</span></div>
+  <div class="st rv"><b data-count="15" id="stProj">0</b><span>öğrenci projesi</span></div>
   <div class="st rv"><b data-count="4">0</b><span>kampüs</span></div>
 </div>
 
@@ -202,7 +203,7 @@
   <div class="wrap">
     <span class="label rv">// 02 — PROJELER</span>
     <h2 class="h2 split-up">Öğrenci <em>projeleri</em></h2>
-    <p class="sub rv">Geleceğin okulunu gez. Her nokta bir öğrenci projesine açılıyor.</p>
+    <p class="sub rv">Geleceğin okulunu gez. Anaokulundan fen lisesine her seviyeden bir proje, okulda kendi alanında duruyor.</p>
     <p class="scene-hint rv"><i></i>Bir alana dokunun veya tıklayın, ilgili öğrenci projesini keşfedin.</p>
     <div class="scene-wrap rv" id="sceneWrap">
       <svg id="school" viewBox="0 0 1200 680" role="img" aria-label="Geleceğin okulu: noktalara tıklayarak öğrenci projelerini keşfedin">
@@ -479,10 +480,21 @@
    nokta: çizimdeki konum [x, y] (çizim 1200 x 680). Aynı alana birden fazla proje eklenebilir.
    video: "videolar/dosya.mp4" ya da YouTube bağlantısı. Boşsa "Video yakında" görünür. */
 const PROJECTS = [
-  { ad:"Etkileşimli Oyun Alanları", seviye:"", alan:"Bahçe", nokta:[262,545], renk:"#4fb286", aciklama:"", video:"videolar/ornek.mp4" },
-  { ad:"Deneyim Odaları", seviye:"", alan:"Laboratuvar", nokta:[578,345], renk:"#ff5a50", aciklama:"", video:"" },
-  { ad:"Yağmur Suyuyla Sulama", seviye:"", alan:"Su deposu", nokta:[925,322], renk:"#6ea8ff", aciklama:"", video:"" },
-  { ad:"Işığını Ayarlayan Sınıf", seviye:"", alan:"Akıllı sınıf", nokta:[578,455], renk:"#ffe9a8", aciklama:"", video:"" },
+  { ad:"Hayalimizdeki Akıllı Okul", seviye:"Anaokulu hazırlık · 5 yaş", alan:"Bahçe", nokta:[315,565], renk:"#4fb286", aciklama:"Çocuklar karton ve geri dönüşüm malzemelerinden okul maketi yapıyor; güneş enerjili çatı, yağmur bahçesi ve hayvan dostu bahçe gibi fikirleri Scratch ve Makey Makey ile konuşan, dokunulan bir modele çeviriyor.", araclar:["Karton maket", "Makey Makey", "Scratch"], video:"" },
+  { ad:"Enerji Tasarruflu Kitap Standı", seviye:"1. sınıf", alan:"Kütüphane", nokta:[670,305], renk:"#ffb3ad", aciklama:"Pil, LED ve fotoblokla basit bir devre kuruluyor: kitap standa konunca ışık yanıyor, alınınca sönüyor. Öğrenciler açık ve kapalı devreyi deneyerek öğreniyor.", araclar:["CR2032 pil", "LED", "Fotoblok"], video:"" },
+  { ad:"Okulumuzda Rüzgârın Gücü", seviye:"2. sınıf", alan:"Rüzgâr türbini", nokta:[88,375], renk:"#8fd8ff", aciklama:"Öğrenciler LEGO SPIKE Essential ile rüzgâr türbini kuruyor, motor hızını değiştirip türbinin davranışını gözlemliyor ve okulda türbin için uygun yerleri tartışıyor.", araclar:["LEGO SPIKE Essential", "Türbin modeli"], video:"" },
+  { ad:"Robotik Malzeme Aktarma Sistemi", seviye:"3. sınıf", alan:"Dijital stüdyo", nokta:[650,420], renk:"#ffe9a8", aciklama:"LEGO WeDo 2.0 ile çekme (pull) yapan bir robot ve zincirli kızak tasarlanıyor; robot malzemeyi bir noktadan diğerine taşıyor.", araclar:["LEGO WeDo 2.0", "Kızak sistemi"], video:"" },
+  { ad:"Geleceğin Okul Bahçesi", seviye:"4. sınıf", alan:"Bahçe", nokta:[262,520], renk:"#4fb286", aciklama:"Dört grup, geleceğin okulu için oyun alanı maketi hazırlıyor. Makey Makey ve Scratch ile maketler ses çıkarıyor, dokunulunca tepki veriyor.", araclar:["Maket", "Makey Makey", "Scratch"], video:"" },
+  { ad:"Geleceğin Okulunun Deneyim Odaları", seviye:"5. sınıf", alan:"Laboratuvar", nokta:[545,305], renk:"#ff5a50", aciklama:"Gruplar çıtçıtlı devre setiyle (TinyLab) koli içinde bir deneyim odası kuruyor; ışık, ses, hareket ve sensörle çalışan düzenekler odayı canlandırıyor.", araclar:["TinyLab", "Sensörler", "Koli maketi"], video:"" },
+  { ad:"Micro:bit ile Sürücüsüz Gezici Robot", seviye:"6. sınıf", alan:"Laboratuvar", nokta:[440,305], renk:"#6ea8ff", aciklama:"Fotoblok gövdeli, DC motorlu bir robot micro:bit ile programlanıyor. Robot sarsıldığında gülen yüz gösteriyor; üç grup farklı roller üstleniyor.", araclar:["micro:bit", "DC motor", "MakeCode"], video:"" },
+  { ad:"Sürdürülebilir Okul 3D Tasarım", seviye:"7. sınıf", alan:"Dijital stüdyo", nokta:[790,420], renk:"#b9a2ff", aciklama:"Her öğrenci Tinkercad'de okul için bir sürdürülebilirlik çözümü tasarlıyor; tasarımlar ortak bir dijital okul modelinde birleşiyor.", araclar:["Tinkercad", "3D tasarım"], video:"" },
+  { ad:"LEGO SPIKE ile İklime Uyumlu Akıllı Taşkın Bariyeri", seviye:"8. sınıf", alan:"Dış alan", nokta:[975,510], renk:"#8fd8ff", aciklama:"Su seviyesi yükselince kapanıp alçalınca açılan bir taşkın bariyeri, LEGO SPIKE Prime ile tasarlanıp programlanıyor.", araclar:["LEGO SPIKE Prime", "Su sensörü"], video:"" },
+  { ad:"Eyüboğlu Smart Escape: Akıllı ve Alternatif Tahliye Sistemi", seviye:"Lise hazırlık", alan:"Giriş kapısı", nokta:[608,555], renk:"#ff5a50", aciklama:"Sesli komutla çalışan bir tahliye kaydırağı: micro:bit V2, servo ve LED ile kurulan sistem bir web arayüzünden de yönetiliyor. Beş grup ortak bir model üzerinde çalışıyor.", araclar:["micro:bit V2", "Servo", "Web arayüzü"], video:"" },
+  { ad:"Yağmurla Beslenen Okul: Yağmur Suyu Hasadı ve Damlama Sulama", seviye:"Kolej · 9. sınıf", alan:"Su deposu", nokta:[925,322], renk:"#6ea8ff", aciklama:"Eğimli çatıdan oluk ve süzgeçle toplanan yağmur suyu şeffaf bir depoda biriktiriliyor; mini pompa suyu damlama sulama maketine taşıyor.", araclar:["Mini pompa", "Damlama sulama", "Maket"], video:"" },
+  { ad:"PictoBlox ile Kişi Tanıma Tabanlı Akıllı Yoklama Sistemi", seviye:"Kolej · 10. sınıf", alan:"Giriş katı", nokta:[760,585], renk:"#ffb3ad", aciklama:"PictoBlox'ın yüz tanıma özelliğiyle çalışan bir yoklama sistemi deneniyor. Çalışma, kişisel verilerin korunması ilkesiyle birlikte ele alınıyor.", araclar:["PictoBlox", "Yüz tanıma"], video:"" },
+  { ad:"Akıllı Tarım Kulesi", seviye:"Fen lisesi · 9. sınıf", alan:"Sera", nokta:[200,590], renk:"#4fb286", aciklama:"Fusion 360'ta tasarlanan ve 3D yazıcıdan PETG ile basılan hidroponik dikey tarım kulesi, pompayla çalışıyor.", araclar:["Fusion 360", "3D yazıcı", "Pompa"], video:"" },
+  { ad:"Görüntü Tanıma ile Akıllı Atık Ayrıştırma", seviye:"Fen lisesi · 10. sınıf", alan:"Kantin", nokta:[500,535], renk:"#ffe9a8", aciklama:"Teachable Machine ile atıkları tanıyan model, Arduino ve servo kapaklarla doğru kutuyu açıyor.", araclar:["Teachable Machine", "Arduino", "Servo"], video:"" },
+  { ad:"Akıllı Sınıf: Enerji Tasarrufu ve Otomatik Kontrol", seviye:"Fen lisesi · 11. sınıf", alan:"Akıllı sınıf", nokta:[520,420], renk:"#b9a2ff", aciklama:"Arduino Uno, iki IR sensör ve LDR ile sınıfa girenler sayılıyor, ışık ve servo perde otomatik ayarlanıyor.", araclar:["Arduino Uno", "IR sensör", "LDR"], video:"" },
 ];
 
 /* ETKİNLİK TAKVİMİ: kampus, yer, sinif alanları ayrı ayrı görünür. Boş bırakılan alan "Yakında" yazar. */
@@ -549,6 +561,7 @@ const AILE_FOTO = [
   { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-3.jpg", alt:"Öğrenci bilgisayarda Hanoi Kuleleri oyununu oynarken, yanında velisi" },
   { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-4.jpg", alt:"Öğrenciler ve bir öğretmen dizüstü bilgisayarda birlikte çalışırken" },
   { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-5.jpg", alt:"Veliler ve öğrenciler WizeFloor zemin oyununu oynarken" },
+  { src:"Fotograflar/gecen_yildan_kareler_aile/web/aile-6.jpg", alt:"Bilgisayar laboratuvarında veliler ve öğrenciler dizüstü bilgisayarların başında birlikte çalışırken" },
 ];
 
 /* ANAOKULU — atölyelerde görev alan öğrenciler (liste Tuğçe Hoca'dan gelecek).
@@ -606,8 +619,8 @@ const books=document.getElementById('books1'), bc=['#6ea8ff','#8f9fe0','#ff5a50'
 let bx=628; for(let r=0;r<2;r++){bx=628; while(bx<800){const w=5+Math.random()*6,h=14+Math.random()*10,y=(r?338:308)-h; books.insertAdjacentHTML('beforeend',`<rect x="${bx}" y="${y}" width="${w}" height="${h}" fill="${bc[Math.floor(Math.random()*5)]}" opacity=".75"/>`); bx+=w+1.5;}}
 const stars=document.getElementById('stars');
 for(let i=0;i<70;i++) stars.insertAdjacentHTML('beforeend',`<circle cx="${Math.random()*1200}" cy="${Math.random()*380}" r="${Math.random()*1.3+.3}" fill="#fff" class="tw" style="animation-delay:${-Math.random()*3}s;opacity:.7"/>`);
-const seviyeYazi=w=>w.seviye||'Sınıf düzeyi eklenecek';
-document.getElementById('chips').innerHTML=PROJECTS.map((w,i)=>`<button class="chip-w" data-w="${i}"><b style="background:${w.renk}">${i+1}</b>${w.ad}</button>`).join('');
+const seviyeYazi=w=>w.seviye||'';
+document.getElementById('chips').innerHTML=PROJECTS.map((w,i)=>`<button class="chip-w" data-w="${i}"><b style="background:${w.renk}">${i+1}</b><span><small>${w.seviye}</small>${w.ad}</span></button>`).join('');
 document.getElementById('hots').innerHTML=PROJECTS.map((w,i)=>{const [x,y]=w.nokta;return `<g class="hot" data-w="${i}" tabindex="0" role="button" aria-label="${w.ad} projesini aç"><title>${w.ad}</title><circle cx="${x}" cy="${y}" r="32" fill="transparent"/><circle class="pulse" cx="${x}" cy="${y}" r="13" fill="${w.renk}"/><circle class="core" cx="${x}" cy="${y}" r="15" fill="${w.renk}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#0a0f2a" font-weight="600">${i+1}</text></g>`}).join('');
 document.getElementById('stProj').dataset.count=PROJECTS.length;
 
@@ -845,6 +858,7 @@ function openW(i){
   document.getElementById('mLv').textContent=seviyeYazi(w).toLocaleUpperCase('tr');
   document.getElementById('mTitle').textContent=w.ad;
   const d=document.getElementById('mDesc'); d.textContent=w.aciklama; d.hidden=!w.aciklama;
+  document.getElementById('mTags').innerHTML=(w.araclar||[]).map(t=>`<span>${t}</span>`).join('');
   document.getElementById('mPlace').innerHTML=icon('pin')+'Okuldaki alan: '+w.alan;
   document.querySelectorAll('#school .room').forEach(r=>r.classList.toggle('act',r.dataset.alan===areaOf(curW)));
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
