@@ -441,3 +441,4 @@ nav a[aria-current]{color:var(--text);background:var(--card)}
 @media (max-width:1000px){.chips{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.chips{grid-template-columns:1fr;gap:8px}.chip-w{min-height:0;padding:10px 14px}}
 .chip-w{white-space:normal}
+.m-future{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(110,168,255,.35);background:linear-gradient(135deg,rgba(110,168,255,.12),rgba(227,27,19,.08));font-size:.92rem;color:#dbe7ff;line-height:1.5}.m-future b{display:block;font:.7rem "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--c1);margin-bottom:5px}
