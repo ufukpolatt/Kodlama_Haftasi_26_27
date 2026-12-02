@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anaokulunda Kodlama Atölyeleri · Kodlama Haftası 2026</title>
+<meta name="description" content="Kodlama Haftası kapsamında IB DP ve FRC takımı öğrencilerimiz, anaokulu öğrencilerimizle bir araya geliyor. 3D kalem, Dash & Dot robotları ve WizeFloor ile ortak atölyeler.">
+<meta property="og:title" content="Anaokulunda Kodlama Atölyeleri · Kodlama Haftası 2026">
+<meta property="og:description" content="Lise öğrencilerimiz anaokulu öğrencilerimizle birlikte kodluyor, tasarlıyor ve oynuyor.">
+<link rel="icon" type="image/png" href="unnamed.png">
+<link rel="apple-touch-icon" href="unnamed.png">
+<meta name="theme-color" content="#0a0f2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<div class="cur"></div><div class="cur-ring"></div>
+<div id="prog"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><img src="eyuboglu.webp" alt="Eyüboğlu Eğitim Kurumları" width="227" height="80"><span>KODLAMA HAFTASI</span></a>
+    <nav>
+      <button class="burger" onclick="document.querySelector('nav ul').classList.toggle('open')">MENÜ</button>
+      <ul>
+        <li><a href="index.html">Anasayfa</a></li>
+        <li><a href="index.html#takvim">Etkinlik Takvimi</a></li>
+        <li><a href="index.html#projeler">Projeler</a></li>
+        <li><a href="index.html#konusmacilar">Konuşmacılar</a></li>
+        <li><a href="index.html#aile">Aile Katılımı</a></li>
+        <li><a href="anaokulu.html" aria-current="page">Anaokulu Atölyeleri</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-top" style="padding-bottom:40px">
+  <div class="wrap">
+    <span class="label rv">// ANAOKULU ATÖLYELERİ</span>
+    <h1 class="h2 split-up">Anaokulunda <em>kodlama</em> atölyeleri</h1>
+    <p class="lede rv">Kodlama Haftası kapsamında IB DP ve FRC takımı öğrencilerimiz, anaokulu öğrencilerimizle bir araya gelecek. Buluşmanın başında hazırlık sınıfı öğrencilerimiz, “Hayalimizdeki Akıllı Okul” maketini lise öğrencilerimize tanıtacak ve hayallerindeki okula başka neler eklemek istediklerini paylaşacaklar. Ardından lise öğrencilerimizin rehberliğinde 3D kalemle tasarımlar yapacak, Dash &amp; Dot robotlarıyla görevler tamamlayacak ve WizeFloor’da etkileşimli oyunlar oynayacaklar.</p>
+
+    <div class="panel fam solo rv" style="margin-top:48px">
+      <div><h3 style="font-size:1.5rem;line-height:1.25">Buluşmanın akışı</h3>
+      <p style="color:var(--muted)">Lise ve anaokulu öğrencileri aynı masada, birlikte üretiyor.</p></div>
+      <div class="steps">
+        <div class="stp"><b>01</b><span><strong>Maketi tanıt:</strong> hazırlık sınıfı “Hayalimizdeki Akıllı Okul” maketini tanıtıyor</span></div>
+        <div class="stp"><b>02</b><span><strong>3D kalemle tasarla:</strong> lise öğrencilerinin rehberliğinde</span></div>
+        <div class="stp"><b>03</b><span><strong>Robotla görev yap:</strong> Dash &amp; Dot robotlarıyla</span></div>
+        <div class="stp"><b>04</b><span><strong>Oyna:</strong> WizeFloor’da etkileşimli oyunlarla</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px;padding-bottom:40px">
+  <div class="wrap">
+    <h2 class="blk-title rv" style="margin-top:0">Atölyelerde Görev Alan Öğrenciler</h2>
+    <p class="blk-sub rv">Bu yıl anaokullarına gidecek IB DP ve FRC takımı öğrencilerimiz.</p>
+    <div id="ogrenciler"></div>
+  </div>
+</section>
+
+<section style="padding-top:20px;padding-bottom:90px">
+  <div class="wrap">
+    <h2 class="blk-title rv" style="margin-top:0">Geçen Yıldan Kareler</h2>
+    <p class="blk-sub rv">Lise ve anaokulu öğrencilerimizin birlikte çalıştığı anlardan.</p>
+    <div class="fam-photos" id="fotolar"></div>
+  </div>
+</section>
+
+<section class="cta" style="padding:90px 0;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="label">// SORULARINIZ İÇİN</span>
+    <a class="mail" href="mailto:bilgisayar@eyuboglu.k12.tr" style="margin-top:6px">bilgisayar@eyuboglu.k12.tr</a>
+    <p class="sub" style="margin:18px auto 0;font-size:.9rem">Eyüboğlu Eğitim Kurumları · Bilişim Teknolojileri Bölümü</p>
+    <div class="hero-btns" style="justify-content:center;margin-top:34px">
+      <a class="btn solid" href="index.html#takvim">Etkinlik Takvimine Dön</a>
+      <a class="btn" href="index.html#iletisim">Bize Yaz</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="index.html" class="logo"><img src="eyuboglu.webp" alt="Eyüboğlu Eğitim Kurumları" width="227" height="80"><span>KODLAMA HAFTASI</span></a><p style="margin-top:16px;max-width:380px">Geleceğin Okulu temasıyla öğrencilerimizin yarının öğrenme ortamlarını kodla tasarladığı bir hafta. Gelecek bugün okulda başlar.</p></div>
+      <div><h4>KEŞFET</h4><ul><li><a href="index.html#takvim">Etkinlik Takvimi</a></li><li><a href="index.html#projeler">Projeler</a></li><li><a href="index.html#konusmacilar">Konuşmacılar</a></li></ul></div>
+      <div><h4>KATIL</h4><ul><li><a href="index.html#aile">Aile Katılımı</a></li><li><a href="anaokulu.html">Anaokulu Atölyeleri</a></li><li><a href="index.html#iletisim">İletişim</a></li><li><a href="https://www.eyuboglu.k12.tr" target="_blank" rel="noopener">eyuboglu.k12.tr</a></li></ul></div>
+    </div>
+    <div class="giant">Geleceğin Okulu</div>
+    <div class="copy"><span>© 2026 Eyüboğlu Eğitim Kurumları</span><span>Tüm hakları saklıdır</span><span>GELECEĞİN OKULU · 7–11 ARALIK</span></div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   İÇERİK ALANI — gelen bilgiler yalnızca buraya yazılır
+   ===================================================================== */
+
+/* Atölyelerde görev alan öğrenciler (liste Tuğçe Hoca'dan gelecek).
+   Örnek satır: { ad:"Ad Soyad", grup:"IB DP" }   grup: "IB DP" ya da "FRC" */
+const OGRENCILER = [];
+
+/* Geçen yıldan kareler. Yalnızca öğrencilerin yüzünün görünmediği fotoğraflar kullanılır.
+   Örnek: { src:"fotograflar/anaokulu-1.jpg", alt:"Lise ve anaokulu öğrencileri 3D kalemle çalışırken" } */
+const FOTOLAR = [];
+
+/* ===================== İçerik alanı sonu ===================== */
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Öğrenci listesi */
+const og=document.getElementById('ogrenciler');
+if(OGRENCILER.length){
+  const gruplar=[...new Set(OGRENCILER.map(o=>o.grup||'Öğrenciler'))];
+  og.className='people';
+  og.innerHTML=gruplar.map(g=>`<small>${g}</small>`+OGRENCILER.filter(o=>(o.grup||'Öğrenciler')===g).map(o=>`<span>${o.ad}</span>`).join('')).join('');
+} else {
+  og.className='empty rv';
+  og.textContent='Öğrenci listesi yakında eklenecek.';
+}
+
+/* Fotoğraflar */
+document.getElementById('fotolar').innerHTML=FOTOLAR.length
+  ?FOTOLAR.map(f=>`<img class="rv" src="${f.src}" alt="${f.alt}" loading="lazy">`).join('')
+  :[1,2,3].map(()=>'<div class="ph rv">Fotoğraf eklenecek</div>').join('');
+
+/* Başlık harf animasyonu */
+document.querySelectorAll('.split-up').forEach(el=>{
+  const walk=n=>{
+    [...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){
+        const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w=>{
+          if(!w) return; if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return;}
+          const wd=document.createElement('span');wd.className='wd';
+          [...w].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;wd.appendChild(s)});
+          f.appendChild(wd);
+        });
+        c.replaceWith(f);
+      } else if(c.nodeType===1 && c.tagName!=='BR') walk(c);
+    });
+  };
+  walk(el);
+  el.querySelectorAll('.ch').forEach((c,i)=>c.style.transitionDelay=(i*.025)+'s');
+});
+
+/* İmleç */
+const cur=document.querySelector('.cur'), ring=document.querySelector('.cur-ring');
+let cxp=0,cyp=0,rxp=0,ryp=0;
+addEventListener('mousemove',e=>{cxp=e.clientX;cyp=e.clientY;cur.style.transform=`translate(${cxp}px,${cyp}px) translate(-50%,-50%)`});
+(function loop(){rxp+=(cxp-rxp)*.15;ryp+=(cyp-ryp)*.15;ring.style.transform=`translate(${rxp}px,${ryp}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('big'));el.addEventListener('mouseleave',()=>ring.classList.remove('big'))});
+
+/* Kaydırma */
+const hdr=document.getElementById('hdr'), prog=document.getElementById('prog');
+function onScroll(){
+  hdr.classList.toggle('scrolled',scrollY>40);
+  prog.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.split-up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
