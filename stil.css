@@ -425,3 +425,6 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);overflow:hidden}
 .people small{display:block;width:100%;font-family:"JetBrains Mono";font-size:.78rem;letter-spacing:.15em;color:var(--c1);margin-top:12px}
 .empty{margin-top:22px;border:1px dashed var(--line);border-radius:22px;padding:28px;color:var(--muted)}
 nav a[aria-current]{color:var(--text);background:var(--card)}
+
+/* Başlıklardaki renkli kelimeler harf harf boyanır (bazı tarayıcılarda iç içe gradyan yazı görünmüyordu) */
+.h2.split-up em,.cta .split-up .o{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
