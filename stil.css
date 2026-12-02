@@ -442,3 +442,11 @@ nav a[aria-current]{color:var(--text);background:var(--card)}
 @media (max-width:620px){.chips{grid-template-columns:1fr;gap:8px}.chip-w{min-height:0;padding:10px 14px}}
 .chip-w{white-space:normal}
 .m-future{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid rgba(110,168,255,.35);background:linear-gradient(135deg,rgba(110,168,255,.12),rgba(227,27,19,.08));font-size:.92rem;color:#dbe7ff;line-height:1.5}.m-future b{display:block;font:.7rem "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--c1);margin-bottom:5px}
+.fam-lead{color:var(--muted);max-width:760px;font-size:1.05rem;margin:0 0 22px}
+.fam-legs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.leg{position:relative;padding:22px 24px 22px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.leg-no{font:.75rem "JetBrains Mono";color:var(--c1);letter-spacing:.12em}
+.leg h4{font-size:1.2rem;margin:6px 0 10px}
+.leg p{color:#dde2f5;font-size:.95rem;line-height:1.6;margin:0}
+.leg b{color:#fff}
+@media (max-width:760px){.fam-legs{grid-template-columns:1fr}}
