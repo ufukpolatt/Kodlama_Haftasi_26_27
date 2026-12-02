@@ -1,2 +1,8 @@
 .DS_Store
 *.yedek*.html
+
+# Orijinal (yüzleri bulanıklaştırılmamış) fotoğraflar GitHub'a gitmez; yalnızca blur/ klasörü gider
+Fotograflar/Gecen_yildan_kareler/*
+!Fotograflar/Gecen_yildan_kareler/blur/
+Fotograflar/konusmacilar/furkan_bozkurt.jpg
+Fotograflar/konusmacilar/Devrim_Ergel_cropped.jpg

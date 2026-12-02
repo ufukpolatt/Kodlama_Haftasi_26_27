@@ -521,10 +521,10 @@ const PROGRAM = [
    İsteğe bağlı: foto (dosya yolu), zaman (gün ve saat), ozgecmis (kısa özgeçmiş). */
 const SPEAKERS = [
   { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
-    zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"konusmacilar/furkan-bozkurt-web.jpg",
+    zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg",
     ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
   { ad:"Devrim Ergel", rol:"Ürün Yöneticisi (Product Growth Manager), Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
-    zaman:"11 Aralık Cuma, 09.55–10.35", foto:"konusmacilar/devrim-ergel-web.jpg",
+    zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
     ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
   { ad:"Yakında açıklanacak", rol:"XR Tasarımcısı", konu:"Metaverse'te bir ders günü", a:"#ff5a50", b:"#8f9fe0" },
   { ad:"Yakında açıklanacak", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", a:"#ffb3ad", b:"#ff5a50" },
@@ -547,16 +547,29 @@ const AILE_GUNLUK = [
   { gun:"Cuma", tarih:"11 Aralık", etkinlikler:[] },
 ];
 
-/* AİLE — geçen yılın fotoğrafları. Örnek: { src:"fotograflar/aile-1.jpg", alt:"Aile atölyesinden bir kare" } */
+/* AİLE — geçen yılın fotoğrafları (aile etkinliği; sonra eklenecek). Örnek: { src:"Fotograflar/Gecen_yildan_kareler/aile/kare-1.jpg", alt:"Aile atölyesinden bir kare" }
+   Yalnızca yüzleri bulanıklaştırılmış fotoğraflar kullanılır. */
 const AILE_FOTO = [];
 
 /* ANAOKULU — atölyelerde görev alan öğrenciler (liste Tuğçe Hoca'dan gelecek).
    Örnek satır: { ad:"Ad Soyad", grup:"IB DP" }   grup: "IB DP" ya da "FRC" */
-const OGRENCILER = [];
+const OGRENCILER = [
+  { ad:"Defne Eyüboğlu" }, { ad:"Rana Berrin Ateş" }, { ad:"Baran Fağfuri" }, { ad:"Alye Rda Kandaz" },
+  { ad:"Uras Güleryüz" }, { ad:"Süsen Güngörmez" }, { ad:"Ecrin Güngörmez" }, { ad:"Ela Beril Baytekin" },
+  { ad:"Ezo Deniz Pazarbaşı" }, { ad:"Ece Sinan" }, { ad:"Ela Lara Acar" }, { ad:"Beren Özşahin" },
+  { ad:"Deniz Baysa" }, { ad:"Esila Alyanak" }, { ad:"Öykü Nefes İnanç" }, { ad:"Ömer Özkan" }, { ad:"Onur Şahin" },
+];
 
 /* ANAOKULU — geçen yıldan kareler. Yalnızca öğrencilerin yüzünün görünmediği fotoğraflar kullanılır.
-   Örnek: { src:"fotograflar/anaokulu-1.jpg", alt:"Lise ve anaokulu öğrencileri 3D kalemle çalışırken" } */
-const ANAOKULU_FOTO = [];
+   Fotoğraflardaki yüzler bulanıklaştırılmıştır (KVKK). Yeni fotoğraf: Fotograflar/Gecen_yildan_kareler/blur/ klasörüne koyup buraya satır ekle. */
+const ANAOKULU_FOTO = [
+  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-1.jpg", alt:"Lise ve anaokulu öğrencileri bilgisayar başında birlikte çalışırken" },
+  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-2.jpg", alt:"Lise öğrencisi, anaokulu öğrencilerine tablet ve Dash robotuyla görev yaptırırken" },
+  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-3.jpg", alt:"Anaokulu öğrencileri Dash robotuyla oynarken" },
+  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-4.jpg", alt:"Dash robotu ve kodlama oyunu" },
+  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-5.jpg", alt:"Anaokulu öğrencileri WizeFloor’da etkileşimli oyun oynarken" },
+  { src:"Fotograflar/Gecen_yildan_kareler/blur/kare-6.jpg", alt:"Öğrenciler WizeFloor zemin oyununu izlerken" },
+];
 
 /* ===================== İçerik alanı sonu ===================== */
 const TAG = { konusma:["Söyleşi","#8f9fe0"], atolye:["Atölye","#6ea8ff"], aile:["Aile","#ff5a50"], gosteri:["Gösteri","#dbe7ff"], yarisma:["Yarışma","#ffb3ad"] };
@@ -628,7 +641,7 @@ const og=document.getElementById('ogrenciler');
 if(OGRENCILER.length){
   const gruplar=[...new Set(OGRENCILER.map(o=>o.grup||'Öğrenciler'))];
   og.className='people';
-  og.innerHTML=gruplar.map(g=>`<small>${g}</small>`+OGRENCILER.filter(o=>(o.grup||'Öğrenciler')===g).map(o=>`<span>${o.ad}</span>`).join('')).join('');
+  og.innerHTML=gruplar.map(g=>(gruplar.length>1?`<small>${g}</small>`:'')+OGRENCILER.filter(o=>(o.grup||'Öğrenciler')===g).map(o=>`<span>${o.ad}</span>`).join('')).join('');
 } else { og.className='empty rv'; og.textContent='Öğrenci listesi yakında eklenecek.'; }
 document.getElementById('fotolar').innerHTML=ANAOKULU_FOTO.length?ANAOKULU_FOTO.map(f=>`<img class="rv" src="${f.src}" alt="${f.alt}" loading="lazy">`).join(''):[1,2,3].map(()=>'<div class="ph rv">Fotoğraf eklenecek</div>').join('');
 
