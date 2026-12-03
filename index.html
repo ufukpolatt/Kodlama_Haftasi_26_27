@@ -194,7 +194,7 @@
 <!-- STATS -->
 <div class="stats">
   <div class="st rv"><b data-count="5">0</b><span>gün</span></div>
-  <div class="st rv"><b data-count="15">0</b><span>etkinlik</span></div>
+  <div class="st rv"><b data-count="6" id="stEtk">0</b><span>etkinlik</span></div>
   <div class="st rv"><b data-count="15" id="stProj">0</b><span>öğrenci projesi</span></div>
   <div class="st rv"><b data-count="4">0</b><span>kampüs</span></div>
 </div>
@@ -506,29 +506,17 @@ const PROJECTS = [
 
 /* ETKİNLİK TAKVİMİ: kampus, yer, sinif alanları ayrı ayrı görünür. Boş bırakılan alan "Yakında" yazar. */
 const PROGRAM = [
-  { gun:"Pazartesi", tarih:"7 Aralık", tema:"Akıllı Sınıflar", renk:"#6ea8ff", etkinlikler:[
-    { saat:"09:30–11:00", baslik:"Açılış: Okulumuz Nasıl Görünecek?", kampus:"Kemerburgaz", yer:"", sinif:"Ortaokul & Lise", konusmaci:"Bilişim Teknolojileri Bölümü", tur:"konusma" },
-    { saat:"11:30–13:00", baslik:"Akıllı Sınıf Sensörleri Atölyesi", kampus:"Kemerburgaz", yer:"Maker Lab", sinif:"İlkokul 4 & Ortaokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
+  { gun:"Pazartesi", tarih:"7 Aralık", etkinlikler:[
     { saat:"16:30–17:30", baslik:"4. Sınıf Aile Katılımlı Kodlama Etkinliği", kampus:"Doğu Ataşehir Eyüboğlu", yer:"Bilgisayar laboratuvarları", sinif:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
-  { gun:"Salı", tarih:"8 Aralık", tema:"Yapay Zeka ile Öğrenme", renk:"#8f9fe0", etkinlikler:[
-    { saat:"10:00–11:00", baslik:"Söyleşi: Yapay Zeka Öğretmenin Yerini Alır mı?", kampus:"Çevrim içi", yer:"Çevrim içi", sinif:"Lise & Öğretmenler", konusmaci:"", tur:"konusma" },
-    { saat:"11:30–13:00", baslik:"Öğretmen Asistanı Bot Atölyesi", kampus:"Çamlıca", yer:"BT Sınıfı", sinif:"Lise", konusmaci:"BT öğretmenleri", tur:"atolye" } ]},
-  { gun:"Çarşamba", tarih:"9 Aralık", tema:"Yeşil Kampüs", renk:"#dbe7ff", etkinlikler:[
-    { saat:"10:00–11:00", baslik:"Söyleşi: Enerjisini Kendi Üreten Okullar", kampus:"Çamlıca", yer:"", sinif:"Ortaokul & Lise", konusmaci:"", tur:"konusma" },
-    { saat:"11:30–13:30", baslik:"Öğrenci Proje Sergisi: Geleceğin Okulu", kampus:"Çamlıca", yer:"Fuaye", sinif:"Tüm kademeler", konusmaci:"Öğrenci takımları", tur:"gosteri" },
+  { gun:"Salı", tarih:"8 Aralık", etkinlikler:[]},
+  { gun:"Çarşamba", tarih:"9 Aralık", etkinlikler:[
     { saat:"12:50–13:30", baslik:"Geleceğin Okulu: Elektriğin Yolculuğu", kampus:"Kemerburgaz", yer:"", sinif:"", konusmaci:"Dilan Uğuş", tur:"konusma" },
     { saat:"13:40–14:20", baslik:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?", kampus:"", yer:"", sinif:"", konusmaci:"Furkan Bozkurt", tur:"konusma" },
     { saat:"16:30–17:30", baslik:"4. Sınıf Aile Katılımlı Kodlama Etkinliği", kampus:"Çamlıca · Burçak · Kemerburgaz", yer:"Bilgisayar laboratuvarları (Çamlıca: 4. kat)", sinif:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
-  { gun:"Perşembe", tarih:"10 Aralık", tema:"Sanal Gerçeklik", renk:"#ff5a50", etkinlikler:[
-    { saat:"10:00–11:00", baslik:"Söyleşi: Metaverse'te Bir Ders Günü", kampus:"Çevrim içi", yer:"Çevrim içi", sinif:"Ortaokul & Lise", konusmaci:"", tur:"konusma" },
-    { saat:"11:30–13:00", baslik:"VR Sınıf Tasarımı Atölyesi", kampus:"Kemerburgaz", yer:"VR Lab", sinif:"Ortaokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
-    { saat:"14:00–15:30", baslik:"Okul Uygulaması Sprint Atölyesi", kampus:"Çamlıca", yer:"BT Sınıfı", sinif:"Lise", konusmaci:"BT öğretmenleri", tur:"atolye" },
+  { gun:"Perşembe", tarih:"10 Aralık", etkinlikler:[
     { saat:"16:30–17:30", baslik:"4. Sınıf Aile Katılımlı Kodlama Etkinliği", kampus:"Çamlıca · Burçak · Kemerburgaz", yer:"Bilgisayar laboratuvarları (Çamlıca: 4. kat)", sinif:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
-  { gun:"Cuma", tarih:"11 Aralık", tema:"Robotik & Kapanış", renk:"#ffb3ad", etkinlikler:[
-    { saat:"09:30–11:00", baslik:"Robot Kantin Görevlisi Atölyesi", kampus:"Kemerburgaz", yer:"Maker Lab", sinif:"İlkokul", konusmaci:"BT öğretmenleri", tur:"atolye" },
-    { saat:"09:55–10:35", baslik:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları", kampus:"", yer:"", sinif:"", konusmaci:"Devrim Ergel", tur:"konusma" },
-    { saat:"13:00–14:00", baslik:"Otonom Robot Gösterileri", kampus:"Burçak Eyüboğlu", yer:"", sinif:"İlkokul & Ortaokul", konusmaci:"Üniversite robotik takımı", tur:"gosteri" },
-    { saat:"15:00–16:00", baslik:"Kapanış: Etik Masa ve Geleceğin Okulu Sergisi", kampus:"Çamlıca", yer:"Konferans Salonu", sinif:"Tüm kademeler", konusmaci:"Okul yönetimi", tur:"konusma" } ]},
+  { gun:"Cuma", tarih:"11 Aralık", etkinlikler:[
+    { saat:"09:55–10:35", baslik:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları", kampus:"", yer:"", sinif:"", konusmaci:"Devrim Ergel", tur:"konusma" } ]},
 ];
 
 /* KONUŞMACILAR: ad = isim, rol = unvan, konu = konuşma başlığı.
@@ -541,9 +529,8 @@ const SPEAKERS = [
     zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
     ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
   { ad:"Dilan Uğuş", rol:"Piyasa Analitiği Yöneticisi (Head of Market Analytics), Pure Energy", konu:"Geleceğin Okulu: Elektriğin Yolculuğu",
-    zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"",
+    zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"Fotograflar/konusmacilar/dilan-ugus-web.jpg",
     ozgecmis:"Cağaloğlu Anadolu Lisesi'nden mezun olduktan sonra Boğaziçi Üniversitesi'nde makine mühendisliği okuyan Dilan Uğuş, bitirme projesinde bir rüzgâr türbini üzerine çalıştı. Ardından aynı üniversitede bilgisayar mühendisliği yüksek lisans derslerini tamamladı. Enerji sektöründe veri analizi ve piyasa analitiği alanlarında çalışan Dilan Uğuş, bugün Pure Energy'de Piyasa Analitiği Yöneticisi olarak görev yapıyor. Ekibiyle birlikte elektrik alım satımına yönelik algoritmik stratejiler geliştiriyor. Almanya, Hollanda, Fransa, Birleşik Krallık, Estonya, Finlandiya ve Japonya'nın da aralarında bulunduğu, Pure Energy'nin faaliyet gösterdiği 10 elektrik piyasasında piyasa analizi, yenilenebilir enerji kaynaklarının dengelenmesi ve batarya optimizasyonu çalışmalarından sorumlu." },
-  { ad:"Yakında açıklanacak", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", a:"#ffb3ad", b:"#ff5a50" },
 ];
 
 /* AİLE — 4. sınıf çalışması, kampüs tablosu. Boş alan "Eklenecek" yazar. */
@@ -619,9 +606,9 @@ const track=document.getElementById('track'), dots=document.getElementById('dots
 track.innerHTML = PROGRAM.map((d,i)=>`
   <div class="day" data-n="0${i+1}">
     <div class="day-top"><h3>${d.gun}</h3><span>${d.tarih}</span></div>
-    <span class="theme" style="background:${d.renk}">${d.tema}</span>
-    ${d.etkinlikler.map(e=>`<div class="ev"><div class="t">${e.saat}</div><div><h4>${e.baslik}</h4><dl class="i"><div><dt>Kampüs</dt><dd>${e.kampus||'Yakında'}</dd></div><div><dt>Yer</dt><dd>${e.yer||'Yakında'}</dd></div><div><dt>Sınıf</dt><dd>${e.sinif||'Yakında'}</dd></div><div><dt>Konuşmacı</dt><dd>${e.konusmaci||'Yakında açıklanacak'}</dd></div></dl></div><span class="tag" style="color:${TAG[e.tur][1]}">${TAG[e.tur][0]}</span></div>`).join('')}
+        ${d.etkinlikler.map(e=>`<div class="ev"><div class="t">${e.saat}</div><div><h4>${e.baslik}</h4><dl class="i"><div><dt>Kampüs</dt><dd>${e.kampus||'Yakında'}</dd></div><div><dt>Yer</dt><dd>${e.yer||'Yakında'}</dd></div><div><dt>Sınıf</dt><dd>${e.sinif||'Yakında'}</dd></div><div><dt>Konuşmacı</dt><dd>${e.konusmaci||'Yakında açıklanacak'}</dd></div></dl></div><span class="tag" style="color:${TAG[e.tur][1]}">${TAG[e.tur][0]}</span></div>`).join('') || '<p class="day-empty">Bu günün programı netleştikçe burada yayınlanacak.</p>'}
   </div>`).join('');
+document.getElementById('stEtk').dataset.count=PROGRAM.reduce((n,d)=>n+d.etkinlikler.length,0);
 dots.innerHTML = PROGRAM.map(()=>'<i></i>').join('');
 
 /* Okul sahnesi */

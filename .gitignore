@@ -4,8 +4,8 @@
 # Orijinal fotoğraflar (yüzler görünür) GitHub'a gitmez; yalnızca yüzsüz kadrajların bulunduğu web/ klasörü gider
 Fotograflar/Gecen_yildan_kareler/*
 !Fotograflar/Gecen_yildan_kareler/web/
-Fotograflar/konusmacilar/furkan_bozkurt.jpg
-Fotograflar/konusmacilar/Devrim_Ergel_cropped.jpg
+Fotograflar/konusmacilar/*
+!Fotograflar/konusmacilar/*-web.jpg
 # Aile etkinliği fotoğrafları: orijinaller GitHub'a gitmez; yalnızca web/ klasörü gider
 Fotograflar/gecen_yildan_kareler_aile/*
 !Fotograflar/gecen_yildan_kareler_aile/web/
