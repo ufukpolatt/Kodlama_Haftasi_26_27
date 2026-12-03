@@ -516,6 +516,7 @@ const PROGRAM = [
   { gun:"Çarşamba", tarih:"9 Aralık", tema:"Yeşil Kampüs", renk:"#dbe7ff", etkinlikler:[
     { saat:"10:00–11:00", baslik:"Söyleşi: Enerjisini Kendi Üreten Okullar", kampus:"Çamlıca", yer:"", sinif:"Ortaokul & Lise", konusmaci:"", tur:"konusma" },
     { saat:"11:30–13:30", baslik:"Öğrenci Proje Sergisi: Geleceğin Okulu", kampus:"Çamlıca", yer:"Fuaye", sinif:"Tüm kademeler", konusmaci:"Öğrenci takımları", tur:"gosteri" },
+    { saat:"12:50–13:30", baslik:"Geleceğin Okulu: Elektriğin Yolculuğu", kampus:"Kemerburgaz", yer:"", sinif:"", konusmaci:"Dilan Uğuş", tur:"konusma" },
     { saat:"13:40–14:20", baslik:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?", kampus:"", yer:"", sinif:"", konusmaci:"Furkan Bozkurt", tur:"konusma" },
     { saat:"16:30–17:30", baslik:"4. Sınıf Aile Katılımlı Kodlama Etkinliği", kampus:"Çamlıca · Burçak · Kemerburgaz", yer:"Bilgisayar laboratuvarları (Çamlıca: 4. kat)", sinif:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
   { gun:"Perşembe", tarih:"10 Aralık", tema:"Sanal Gerçeklik", renk:"#ff5a50", etkinlikler:[
@@ -539,7 +540,9 @@ const SPEAKERS = [
   { ad:"Devrim Ergel", rol:"Ürün Yöneticisi (Product Growth Manager), Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
     zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
     ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
-  { ad:"Yakında açıklanacak", rol:"XR Tasarımcısı", konu:"Metaverse'te bir ders günü", a:"#ff5a50", b:"#8f9fe0" },
+  { ad:"Dilan Uğuş", rol:"Piyasa Analitiği Yöneticisi (Head of Market Analytics), Pure Energy", konu:"Geleceğin Okulu: Elektriğin Yolculuğu",
+    zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"",
+    ozgecmis:"Cağaloğlu Anadolu Lisesi'nden mezun olduktan sonra Boğaziçi Üniversitesi'nde makine mühendisliği okuyan Dilan Uğuş, bitirme projesinde bir rüzgâr türbini üzerine çalıştı. Ardından aynı üniversitede bilgisayar mühendisliği yüksek lisans derslerini tamamladı. Enerji sektöründe veri analizi ve piyasa analitiği alanlarında çalışan Dilan Uğuş, bugün Pure Energy'de Piyasa Analitiği Yöneticisi olarak görev yapıyor. Ekibiyle birlikte elektrik alım satımına yönelik algoritmik stratejiler geliştiriyor. Almanya, Hollanda, Fransa, Birleşik Krallık, Estonya, Finlandiya ve Japonya'nın da aralarında bulunduğu, Pure Energy'nin faaliyet gösterdiği 10 elektrik piyasasında piyasa analizi, yenilenebilir enerji kaynaklarının dengelenmesi ve batarya optimizasyonu çalışmalarından sorumlu." },
   { ad:"Yakında açıklanacak", rol:"Robotik Takım Kaptanı", konu:"Otonom robotlar okulda", a:"#ffb3ad", b:"#ff5a50" },
 ];
 
@@ -641,7 +644,7 @@ document.getElementById('famPhotos').innerHTML=AILE_FOTO.length?AILE_FOTO.map(f=
 
 document.getElementById('spks').innerHTML = SPEAKERS.map((s,i)=>{
   const ini=s.ad.startsWith('Yakında')?'?':s.ad.split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
-  if(s.foto) return `<div class="spk has-foto rv" style="transition-delay:${i*.08}s"><img src="${s.foto}" alt="${s.ad}" loading="lazy"><div class="spk-body"><h3>${s.ad}</h3><div class="r">${s.rol}</div><div class="tp">Konu: ${s.konu}</div>${s.zaman?`<div class="zm">${s.zaman}</div>`:''}<div class="sp"></div>${s.ozgecmis?`<button type="button" data-bio="${i}">Özgeçmişi oku</button>`:''}</div></div>`;
+  if(s.foto||s.ozgecmis) return `<div class="spk has-foto rv" style="transition-delay:${i*.08}s">${s.foto?`<img src="${s.foto}" alt="${s.ad}" loading="lazy">`:`<div class="ava" aria-hidden="true">${ini}</div>`}<div class="spk-body"><h3>${s.ad}</h3><div class="r">${s.rol}</div><div class="tp">Konu: ${s.konu}</div>${s.zaman?`<div class="zm">${s.zaman}</div>`:''}<div class="sp"></div>${s.ozgecmis?`<button type="button" data-bio="${i}">Özgeçmişi oku</button>`:''}</div></div>`;
   return `<div class="spk rv" style="transition-delay:${i*.08}s"><div class="bgfx" style="background:radial-gradient(circle at 30% 20%,${s.a},transparent 60%),radial-gradient(circle at 80% 80%,${s.b},transparent 60%),#111940"></div><div class="ini">${ini}</div><h3>${s.ad}</h3><div class="r">${s.rol}</div><div class="tp">Konu: ${s.konu}</div></div>`;
 }).join('');
 
@@ -649,7 +652,7 @@ const bio=document.getElementById('bio');
 document.getElementById('spks').addEventListener('click',e=>{
   const b=e.target.closest('[data-bio]'); if(!b) return;
   const s=SPEAKERS[b.dataset.bio];
-  document.getElementById('bioBody').innerHTML=`<div class="bio-top"><img src="${s.foto}" alt=""><div><h3 id="bioAd">${s.ad}</h3><div class="r">${s.rol}</div></div></div><p>${s.ozgecmis}</p><div class="talk"><b>${s.konu}</b>${s.zaman?`<small>${s.zaman}</small>`:''}</div>`;
+  document.getElementById('bioBody').innerHTML=`<div class="bio-top">${s.foto?`<img src="${s.foto}" alt="">`:''}<div><h3 id="bioAd">${s.ad}</h3><div class="r">${s.rol}</div></div></div><p>${s.ozgecmis}</p><div class="talk"><b>${s.konu}</b>${s.zaman?`<small>${s.zaman}</small>`:''}</div>`;
   bio.showModal();
 });
 bio.addEventListener('click',e=>{if(e.target===bio) bio.close()});
