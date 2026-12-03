@@ -539,8 +539,9 @@ const SPEAKERS = [
   { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg",
     ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
-  { ad:"Sercan Ardil", rol:"KoçSistem", konu:"",
-    zaman:"10 Aralık Perşembe, saat yakında", yer:"", foto:"Fotograflar/konusmacilar/sercan-ardil-web.jpg" },
+  { ad:"Sercan Ardil", rol:"Yapay Zekâ ve Yazılım Geliştirme Lideri (Head of AI & Software Development), KoçSistem", konu:"",
+    zaman:"10 Aralık Perşembe, saat yakında", yer:"", foto:"Fotograflar/konusmacilar/sercan-ardil-web.jpg",
+    ozgecmis:"Sercan Ardil, KoçSistem'de Yapay Zekâ ve Yazılım Geliştirme ekibine liderlik ediyor. Ekibiyle birlikte şirketin finans, insan kaynakları, satış ve teknoloji gibi birimlerinde zaman alan, tekrar eden işleri fark edip bunları yapay zekâ destekli çözümlere dönüştürüyor. Yazılım kariyerine 2017'de stajyer olarak başladı; lojistik, altyapı otomasyonu, elektronik, hızlı teslimat ve dijital platformlar gibi farklı alanlarda yazılım geliştirdi ve ekipler yönetti. Çukurova Üniversitesi'nde bilgisayar mühendisliği okudu, Galatasaray Üniversitesi'nde mühendislik yönetimi yüksek lisansı yaptı." },
   { ad:"Devrim Ergel", rol:"Ürün Yöneticisi (Product Growth Manager), Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
     yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
     ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
@@ -652,7 +653,7 @@ document.getElementById('spks').addEventListener('click',e=>{
   const b=e.target.closest('[data-bio]'); if(!b) return;
   const s=SPEAKERS[b.dataset.bio];
   document.getElementById('bioBody').innerHTML=`<div class="bio-top">${s.foto?`<img src="${s.foto}" alt="">`:''}<div><h3 id="bioAd">${s.ad}</h3><div class="r">${s.rol}</div></div></div><p>${s.ozgecmis}</p><div class="talk">${s.konu?`<b>“${s.konu}”</b>`:''}<small>${s.zaman}</small><small>${s.yer}</small></div>`;
-  bio.showModal();
+  bio.showModal(); bio.scrollTop=0;
 });
 bio.addEventListener('click',e=>{if(e.target===bio) bio.close()});
 
