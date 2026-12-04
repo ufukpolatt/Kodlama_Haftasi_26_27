@@ -478,3 +478,11 @@ nav a[aria-current]{color:var(--text);background:var(--card)}
 .spk-body .tp,.bio .talk b{background:linear-gradient(90deg,#8fbcff,#dbe7ff 45%,#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bio .talk b{display:block}
 .spks.takimlar{margin-top:22px}
+
+/* takvim: her gün kendi içeriği kadar yer kaplar; çok oturumlu konuklar tek maddede */
+.hs-track{align-items:flex-start}
+.ev .otu{list-style:none;margin-top:10px;display:grid;gap:5px}
+.ev .otu li{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:.84rem;line-height:1.45;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.ev .otu time{font-family:"JetBrains Mono";font-size:.78rem;color:var(--c1);padding-top:1px}
+.ev .otu span{color:var(--muted)}
+@media (max-width:700px){.hs-track{align-items:stretch}.ev .otu li{grid-template-columns:1fr;gap:2px}}

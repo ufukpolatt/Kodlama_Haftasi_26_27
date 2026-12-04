@@ -617,10 +617,21 @@ document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i
 
 /* ---------- Render ---------- */
 const track=document.getElementById('track'), dots=document.getElementById('dots');
+/* aynı konuğun aynı salondaki oturumları takvimde tek maddede toplanır */
+const grupla=liste=>liste.reduce((g,e)=>{
+  const o=e.tur!=='aile'&&g.find(x=>x.baslik===e.baslik&&x.kampus===e.kampus&&x.yer===e.yer&&x.konusmaci===e.konusmaci);
+  if(o) o.oturum.push(e); else g.push({...e,oturum:[e]});
+  return g;
+},[]);
+const bilgi=(ad,deger)=>`<div><dt>${ad}</dt><dd>${deger}</dd></div>`;
+const maddeHTML=e=>{
+  const cok=e.oturum.length>1;
+  return `<div class="ev"><div class="t">${cok?`${e.oturum.length} oturum`:e.saat}</div><div><h4>${e.baslik}</h4><dl class="i">${bilgi('Kampüs',e.kampus||'Yakında')}${bilgi('Yer',e.yer||'Yakında')}${!cok&&e.sinif?bilgi('Sınıf',e.sinif):''}${bilgi('Konuşmacı',e.konusmaci||'Yakında açıklanacak')}</dl>${cok?`<ul class="otu">${e.oturum.map(o=>`<li><time>${o.saat}</time><span>${o.sinif}</span></li>`).join('')}</ul>`:''}</div><span class="tag" style="color:${TAG[e.tur][1]}">${TAG[e.tur][0]}</span></div>`;
+};
 track.innerHTML = PROGRAM.map((d,i)=>`
   <div class="day" data-n="0${i+1}">
     <div class="day-top"><h3>${d.gun}</h3><span>${d.tarih}</span></div>
-        ${d.etkinlikler.map(e=>`<div class="ev"><div class="t">${e.saat}</div><div><h4>${e.baslik}</h4><dl class="i"><div><dt>Kampüs</dt><dd>${e.kampus||'Yakında'}</dd></div><div><dt>Yer</dt><dd>${e.yer||'Yakında'}</dd></div>${e.sinif?`<div><dt>Sınıf</dt><dd>${e.sinif}</dd></div>`:''}<div><dt>Konuşmacı</dt><dd>${e.konusmaci||'Yakında açıklanacak'}</dd></div></dl></div><span class="tag" style="color:${TAG[e.tur][1]}">${TAG[e.tur][0]}</span></div>`).join('') || '<p class="day-empty">Bu günün programı netleştikçe burada yayınlanacak.</p>'}
+        ${grupla(d.etkinlikler).map(maddeHTML).join('') || '<p class="day-empty">Bu günün programı netleştikçe burada yayınlanacak.</p>'}
   </div>`).join('');
 document.getElementById('stEtk').dataset.count=PROGRAM.reduce((n,d)=>n+d.etkinlikler.length,0);
 dots.innerHTML = PROGRAM.map((d,i)=>`<button type="button" data-gun="${i}"${i?'':' class="on"'}>${d.gun}</button>`).join('');
