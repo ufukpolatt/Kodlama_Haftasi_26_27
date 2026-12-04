@@ -69,7 +69,6 @@
       <p class="lead">Kodlama Haftası’nda öğrencilerimiz, gelecekte nasıl bir okulda öğrenmek istediklerini hayal ediyor ve okul yaşamına yönelik fikirlerini tasarımlara, kodlara ve prototiplere dönüştürüyor.</p>
       <div class="when">
         <div><small>TARİH</small><b>7–11 Aralık 2026</b></div>
-        <div><small>YER</small><b>Eyüboğlu Eğitim Kurumları · 4 kampüs</b></div>
       </div>
       <div class="hero-btns">
         <a href="#projeler" class="btn solid">Projeleri Keşfet</a>
@@ -185,9 +184,9 @@
   <div class="hs-sticky">
     <div class="wrap hs-head">
       <div><span class="label">// 01 — ETKİNLİK TAKVİMİ</span><h2 class="h2">5 gün, <em>5 gelecek</em></h2></div>
-      <div class="hs-dots" id="dots"></div>
+      <div class="hs-nav"><button type="button" id="hsPrev" aria-label="Önceki gün">←</button><div class="hs-tabs" id="dots"></div><button type="button" id="hsNext" aria-label="Sonraki gün">→</button></div>
     </div>
-    <div class="hs-track" id="track"></div>
+    <div class="hs-track" id="track" tabindex="0" aria-label="Günlere göre etkinlik programı"></div>
   </div>
 </section>
 
@@ -204,9 +203,9 @@
   <div class="wrap">
     <span class="label rv">// 02 — PROJELER</span>
     <h2 class="h2 split-up">Öğrenci <em>projeleri</em></h2>
-    <p class="sub rv">Geleceğin okulunu gez. Anaokulundan fen lisesine her seviyeden bir proje, okulda kendi alanında duruyor.</p>
-    <p class="scene-hint rv"><i></i>Bir alana dokunun veya tıklayın, ilgili öğrenci projesini keşfedin.</p>
+    <p class="sub rv">Geleceğin okulu nasıl bir yer olabilir? Öğrencilerimiz bu sorudan yola çıkarak kendi projelerini tasarladılar. Görseldeki numaralara dokunarak projeleri keşfedebilirsiniz.</p>
     <div class="scene-wrap rv" id="sceneWrap">
+      <button type="button" class="hot-tip" id="hotTip" hidden></button>
       <svg id="school" viewBox="0 0 1200 680" role="img" aria-label="Geleceğin okulu: noktalara tıklayarak öğrenci projelerini keşfedin">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10173a"/><stop offset="1" stop-color="#0c1233"/></linearGradient>
@@ -373,6 +372,8 @@
     <span class="label rv">// 03 — KONUŞMACILAR</span>
     <h2 class="h2 split-up">Geleceği <em>anlatanlar</em></h2>
     <div class="spks" id="spks"></div>
+    <h3 class="blk-title rv">Konuk Takımlar</h3>
+    <div class="spks takimlar" id="takimlar"></div>
   </div>
   <dialog class="bio" id="bio" aria-labelledby="bioAd"><div id="bioBody"></div><form method="dialog"><button>Kapat</button></form></dialog>
 </section>
@@ -385,12 +386,12 @@
     <div class="duo">
       <div class="panel fam solo rv" style="grid-template-columns:1fr">
         <div><h3>Aile Katılımı</h3>
-        <p class="fam-lead">Geleceğin okulunu yalnızca öğrenciler değil, aileler de birlikte kuruyor. Aile katılımını iki ayakta sürdürüyoruz:</p>
+        <p class="fam-lead">Kodlama her yaşta öğrenilebilir. Bu yıl Kodlama Haftası’nı ailelerimizle birlikte kutlamak için iki katılım seçeneği hazırladık. 4. sınıf öğrencilerimiz ve velileri, kampüslerimizdeki yüz yüze kodlama etkinliklerine katılabilir. Anaokulundan 11. sınıfa kadar tüm ailelerimiz ise çocuklarının Google Classroom sınıflarında paylaşılan bilgisayarsız ve dijital kodlama etkinliklerini hafta boyunca evde birlikte deneyebilir.</p>
         <div class="fam-legs">
           <article class="leg"><span class="leg-no">01</span><h4>Okulda, yüz yüze</h4>
             <p>4. sınıf öğrencilerimiz ailelerinden biriyle yan yana oturup <b>1 saatlik bir kodlama etkinliği</b> yapıyor. Anne ve babaların yanı sıra anneanne ve babaannelerimiz bile aramızda! Birlikte düşünüyor, tasarlıyor ve <b>yapay zekâ araçlarını</b> kullanarak kodluyoruz.</p></article>
           <article class="leg"><span class="leg-no">02</span><h4>Evde, birlikte</h4>
-            <p>Anaokulundan 11. sınıfa her düzey için hazırladığımız etkinliklere çocuğunuzun Google Classroom sınıfından ulaşabilir, evde bilgisayarsız ve dijital oyunlarla birlikte kodlayabilirsiniz.</p></article>
+            <p>Her sınıf düzeyine uygun oyun ve etkinliklerle, ister bilgisayar başında ister bilgisayarsız, birlikte düşünüp birlikte çözün.</p></article>
         </div></div>
       </div>
     </div>
@@ -398,8 +399,7 @@
     <h3 class="blk-title rv">4. Sınıf Aile Katılımlı Yüz Yüze Kodlama Etkinlikleri – Kampüs Programı</h3>
     <div class="fam-table rv"><table><thead><tr><th>Kampüs</th><th>Gün</th><th>Saat</th><th>Yer</th></tr></thead><tbody id="famRows"></tbody></table></div>
 
-    <h3 class="blk-title rv">Her güne bir aile etkinliği</h3>
-    <p class="blk-sub rv" style="max-width:820px">Kodlama Haftası’nı evde de birlikte kutlayalım! Anaokulundan 11. sınıfa kadar her sınıf düzeyi için hazırladığımız etkinliklere çocuğunuzun Google Classroom sınıfından ulaşabilirsiniz. Bilgisayarsız kodlama oyunları ve dijital etkinliklerle çocuğunuzla birlikte eğlenerek kodlama yapabilirsiniz.</p>
+    <h3 class="blk-title rv" id="famDaysBas">Her güne bir aile etkinliği</h3>
     <div class="fam-days" id="famDays"></div>
 
     <h3 class="blk-title rv">Geçen yıldan kareler</h3>
@@ -411,27 +411,17 @@
 <section id="anaokulu" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <span class="label rv">// 05 — ANAOKULU ATÖLYELERİ</span>
-    <h2 class="h2 split-up">Anaokulunda <em>kodlama</em> atölyeleri</h2>
-    <p class="lede rv">Kodlama Haftası kapsamında IB DP ve FRC takımı öğrencilerimiz, anaokulu öğrencilerimizle bir araya gelecek. Buluşmanın başında hazırlık sınıfı öğrencilerimiz, “Hayalimizdeki Akıllı Okul” maketini lise öğrencilerimize tanıtacak ve hayallerindeki okula başka neler eklemek istediklerini paylaşacaklar. Ardından lise öğrencilerimizin rehberliğinde 3D kalemle tasarımlar yapacak, Dash &amp; Dot robotlarıyla görevler tamamlayacak ve WizeFloor’da etkileşimli oyunlar oynayacaklar.</p>
+    <h2 class="h2 split-up">Anaokulunda <em>kodlama</em> ve liderlik</h2>
+    <p class="lede rv">Her yıl olduğu gibi bu yıl da IB DP ve FRC takımı öğrencilerimiz, Kodlama Haftası’nda anaokulu öğrencilerimizle bir araya gelecek. Hazırlık sınıfı öğrencilerimiz, “Hayalimizdeki Akıllı Okul” maketini lise öğrencilerimize tanıtacak ve hayallerindeki okula dair fikirlerini paylaşacaklar. Lise öğrencilerimiz de 3D kalem, WizeFloor ve Dash &amp; Dot robot atölyelerinde çocuklarımıza rehberlik edecekler.</p>
 
-    <div class="panel fam solo rv" style="margin-top:48px">
-      <div><h3 style="font-size:1.5rem;line-height:1.25">Buluşmanın akışı</h3>
-      <p style="color:var(--muted)">Lise ve anaokulu öğrencileri aynı masada, birlikte üretiyor.</p></div>
-      <div class="steps">
-        <div class="stp"><b>01</b><span><strong>Maketi tanıt:</strong> hazırlık sınıfı “Hayalimizdeki Akıllı Okul” maketini tanıtıyor</span></div>
-        <div class="stp"><b>02</b><span><strong>3D kalemle tasarla:</strong> lise öğrencilerinin rehberliğinde</span></div>
-        <div class="stp"><b>03</b><span><strong>Robotla görev yap:</strong> Dash &amp; Dot robotlarıyla</span></div>
-        <div class="stp"><b>04</b><span><strong>Oyna:</strong> WizeFloor’da etkileşimli oyunlarla</span></div>
-      </div>
-    </div>
-
-    <h3 class="blk-title rv">Atölyelerde Görev Alan Öğrenciler</h3>
-    <p class="blk-sub rv">Bu yıl anaokullarına gidecek IB DP ve FRC takımı öğrencilerimiz.</p>
-    <div id="ogrenciler"></div>
-
-    <h3 class="blk-title rv">Geçen Yıldan Kareler</h3>
+    <h3 class="blk-title rv">Atölyelerden Örnekler</h3>
     <p class="blk-sub rv">Lise ve anaokulu öğrencilerimizin birlikte çalıştığı anlardan.</p>
     <div class="fam-photos" id="fotolar"></div>
+
+    <h3 class="blk-title rv">Atölyelerde Görev Alan Öğrenciler</h3>
+    <p class="blk-sub rv">2026 Kodlama Haftası’nda anaokulu atölyelerine rehberlik eden IB DP ve FRC takımı öğrencilerimiz</p>
+    <div id="ogrenciler"></div>
+
   </div>
 </section>
 
@@ -498,7 +488,7 @@ const PROJECTS = [
   { ad:"LEGO SPIKE ile İklime Uyumlu Akıllı Taşkın Bariyeri", seviye:"8. sınıf", alan:"Dış alan", nokta:[975,510], renk:"#8fd8ff", aciklama:"Su seviyesi yükselince kapanıp alçalınca açılan bir taşkın bariyeri, LEGO SPIKE Prime ile tasarlanıp programlanıyor.", gelecek:"Geleceğin okulu iklim değişikliğine hazırlıklı: sel riskine kendiliğinden tepki veren akıllı önlemler alıyor.", araclar:["LEGO SPIKE Prime", "Su sensörü"], video:"" },
   { ad:"Eyüboğlu Smart Escape: Akıllı ve Alternatif Tahliye Sistemi", seviye:"Lise hazırlık", alan:"Giriş kapısı", nokta:[608,555], renk:"#ff5a50", aciklama:"Sesli komutla çalışan bir tahliye kaydırağı: micro:bit V2, servo ve LED ile kurulan sistem bir web arayüzünden de yönetiliyor. Beş grup ortak bir model üzerinde çalışıyor.", gelecek:"Güvenlik de akıllı: acil durumda ses ve teknoloji herkesi güvenle dışarı çıkarıyor.", araclar:["micro:bit V2", "Servo", "Web arayüzü"], video:"videolar/web/lise-hazirlik.mp4" },
   { ad:"Yağmurla Beslenen Okul: Yağmur Suyu Hasadı ve Damlama Sulama", seviye:"Kolej · 9. sınıf", alan:"Su deposu", nokta:[925,322], renk:"#6ea8ff", aciklama:"Eğimli çatıdan oluk ve süzgeçle toplanan yağmur suyu şeffaf bir depoda biriktiriliyor; mini pompa suyu damlama sulama maketine taşıyor.", gelecek:"Geleceğin okulu suyu israf etmiyor; yağmuru toplayıp bahçesini onunla sulayarak kendi kaynağını yönetiyor.", araclar:["Mini pompa", "Damlama sulama", "Maket"], video:"videolar/web/kolej9-yagmur-hasadi.mp4" },
-  { ad:"PictoBlox ile Kişi Tanıma Tabanlı Akıllı Yoklama Sistemi", seviye:"Kolej · 10. sınıf", alan:"Giriş katı", nokta:[760,585], renk:"#ffb3ad", aciklama:"PictoBlox'ın yüz tanıma özelliğiyle çalışan bir yoklama sistemi deneniyor. Çalışma, kişisel verilerin korunması ilkesiyle birlikte ele alınıyor.", gelecek:"Yapay zekâ işleri kolaylaştırıyor; ama kişisel verilerin korunması her zaman öncelik.", araclar:["PictoBlox", "Yüz tanıma"], video:"" },
+  { ad:"Kişi Tanıma Tabanlı Akıllı Yoklama Sistemi", seviye:"Kolej · 10. sınıf", alan:"Giriş katı", nokta:[760,585], renk:"#ffb3ad", aciklama:"PictoBlox'ın yüz tanıma özelliğiyle çalışan bir yoklama sistemi deneniyor. Çalışma, kişisel verilerin korunması ilkesiyle birlikte ele alınıyor.", gelecek:"Yapay zekâ işleri kolaylaştırıyor; ama kişisel verilerin korunması her zaman öncelik.", araclar:["PictoBlox", "Yüz tanıma"], video:"" },
   { ad:"Akıllı Tarım Kulesi", seviye:"Fen lisesi · 9. sınıf", alan:"Sera", nokta:[200,590], renk:"#4fb286", aciklama:"Fusion 360'ta tasarlanan ve 3D yazıcıdan PETG ile basılan hidroponik dikey tarım kulesi, pompayla çalışıyor.", gelecek:"Geleceğin okulu yiyeceğini de kendisi yetiştiriyor: az yer, az su, dikey tarım.", araclar:["Fusion 360", "3D yazıcı", "Pompa"], video:"videolar/web/fen9-akilli-tarim-kulesi.mp4" },
   { ad:"Görüntü Tanıma ile Akıllı Atık Ayrıştırma", seviye:"Fen lisesi · 10. sınıf", alan:"Kantin", nokta:[500,535], renk:"#ffe9a8", aciklama:"Teachable Machine ile atıkları tanıyan model, Arduino ve servo kapaklarla doğru kutuyu açıyor.", gelecek:"Atıklar yapay zekâyla doğru ayrışıyor, sıfır atığa bir adım daha yaklaşılıyor.", araclar:["Teachable Machine", "Arduino", "Servo"], video:"" },
   { ad:"Akıllı Sınıf: Enerji Tasarrufu ve Otomatik Kontrol", seviye:"Fen lisesi · 11. sınıf", alan:"Akıllı sınıf", nokta:[520,420], renk:"#b9a2ff", aciklama:"Arduino Uno, iki IR sensör ve LDR ile sınıfa girenler sayılıyor, ışık ve servo perde otomatik ayarlanıyor.", gelecek:"Sınıf kimin içeride olduğunu ve ne kadar ışık gerektiğini kendisi anlıyor.", araclar:["Arduino Uno", "IR sensör", "LDR"], video:"" },
@@ -530,27 +520,29 @@ const PROGRAM = [
 /* KONUŞMACILAR: ad = isim, rol = unvan, konu = konuşma başlığı.
    İsteğe bağlı: foto (dosya yolu), zaman (gün ve saat), ozgecmis (kısa özgeçmiş). */
 const SPEAKERS = [
-  { ad:"Dr. Alptuğ Bektaş", rol:"Kıdemli İş Analisti, Turkish Technology (Türk Hava Yolları)", konu:"",
-    yer:"Çamlıca Kampüsü · E-Hall", zaman:"7 Aralık Pazartesi, 13.40–14.20", foto:"Fotograflar/konusmacilar/alptug-bektas-web.jpg",
-    ozgecmis:"Alptuğ Bektaş, Türk Hava Yolları'nın teknoloji şirketi Turkish Technology'de kıdemli iş analisti olarak çalışıyor. Miles&Smiles dönüşümünün analiz çalışmalarını yürütüyor ve analiz süreçlerinde yapay zekâ ajanlarından yararlanıyor. Daha önce teknoloji girişimlerinde görev aldı; Tanzanya'da yürüttüğü 50'den fazla projeyle yaklaşık 30.000 kişiye elektrik ve su ulaştırılmasına katkı sağladı. İktisat alanında İstanbul Üniversitesi'nde doktora yaptı; tezinde dijital dönüşümün işlere ve çalışma hayatına olası etkilerini inceledi." },
-  { ad:"Devrim Ergel", rol:"Ürün Yöneticisi (Product Growth Manager), Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
-    yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
-    ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
-  { ad:"Dilan Uğuş", rol:"Piyasa Analitiği Yöneticisi (Head of Market Analytics), Pure Energy", konu:"Geleceğin Okulu: Elektriğin Yolculuğu",
-    yer:"Kemerburgaz Kampüsü · Burçak Eyüboğlu Hall", zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"Fotograflar/konusmacilar/dilan-ugus-web.jpg",
-    ozgecmis:"Cağaloğlu Anadolu Lisesi'nden mezun olduktan sonra Boğaziçi Üniversitesi'nde makine mühendisliği okuyan Dilan Uğuş, bitirme projesinde bir rüzgâr türbini üzerine çalıştı. Ardından aynı üniversitede bilgisayar mühendisliği yüksek lisans derslerini tamamladı. Enerji sektöründe veri analizi ve piyasa analitiği alanlarında çalışan Dilan Uğuş, bugün Pure Energy'de Piyasa Analitiği Yöneticisi olarak görev yapıyor. Ekibiyle birlikte elektrik alım satımına yönelik algoritmik stratejiler geliştiriyor. Almanya, Hollanda, Fransa, Birleşik Krallık, Estonya, Finlandiya ve Japonya'nın da aralarında bulunduğu, Pure Energy'nin faaliyet gösterdiği 10 elektrik piyasasında piyasa analizi, yenilenebilir enerji kaynaklarının dengelenmesi ve batarya optimizasyonu çalışmalarından sorumlu." },
-  { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
-    yer:"Çamlıca Kampüsü · E-Hall", zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg",
-    ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
   { ad:"Onur Doğan", rol:"Cisco Networking Academy Türkiye Lideri", konu:"",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"8 Aralık Salı, 12.50–13.30", foto:"" },
+  { ad:"Devrim Ergel", rol:"Ürün Yöneticisi, Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
+    yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
+    ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
   { ad:"Sercan Ardil", rol:"Yapay Zekâ ve Yazılım Geliştirme Lideri (Head of AI & Software Development), KoçSistem", konu:"Geleceğin Okulunda Klavye Tatile Çıktı! Hiç Dokunmadan Kod Yazmak Mümkün mü?",
     zaman:"10 Aralık Perşembe, 09.55–10.35", yer:"Çamlıca Kampüsü · E-Hall", foto:"Fotograflar/konusmacilar/sercan-ardil-web.jpg",
     ozgecmis:"Sercan Ardil, KoçSistem'de Yapay Zekâ ve Yazılım Geliştirme ekibine liderlik ediyor. Ekibiyle birlikte şirketin finans, insan kaynakları, satış ve teknoloji gibi birimlerinde zaman alan, tekrar eden işleri fark edip bunları yapay zekâ destekli çözümlere dönüştürüyor. Yazılım kariyerine 2017'de stajyer olarak başladı; lojistik, altyapı otomasyonu, elektronik, hızlı teslimat ve dijital platformlar gibi farklı alanlarda yazılım geliştirdi ve ekipler yönetti. Çukurova Üniversitesi'nde bilgisayar mühendisliği okudu, Galatasaray Üniversitesi'nde mühendislik yönetimi yüksek lisansı yaptı." },
-  { ad:"İTÜ ATA Takımı", rol:"İstanbul Teknik Üniversitesi", konu:"",
+  { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
+    yer:"Çamlıca Kampüsü · E-Hall", zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg",
+    ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
+  { ad:"Dr. Alptuğ Bektaş", rol:"Kıdemli İş Analisti, Türk Hava Yolları", konu:"",
+    yer:"Çamlıca Kampüsü · E-Hall", zaman:"7 Aralık Pazartesi, 13.40–14.20", foto:"Fotograflar/konusmacilar/alptug-bektas-web.jpg",
+    ozgecmis:"Alptuğ Bektaş, Türk Hava Yolları'nda kıdemli iş analisti olarak çalışıyor. Miles&Smiles dönüşümünün analiz çalışmalarını yürütüyor ve analiz süreçlerinde yapay zekâ ajanlarından yararlanıyor. Daha önce teknoloji girişimlerinde görev aldı; Tanzanya'da yürüttüğü 50'den fazla projeyle yaklaşık 30.000 kişiye elektrik ve su ulaştırılmasına katkı sağladı. İktisat alanında İstanbul Üniversitesi'nde doktora yaptı; tezinde dijital dönüşümün işlere ve çalışma hayatına olası etkilerini inceledi." },
+  { ad:"Dilan Uğuş", rol:"Piyasa Analitiği Yöneticisi (Head of Market Analytics), Pure Energy", konu:"Geleceğin Okulu: Elektriğin Yolculuğu",
+    yer:"Kemerburgaz Kampüsü · Burçak Eyüboğlu Hall", zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"Fotograflar/konusmacilar/dilan-ugus-web.jpg",
+    ozgecmis:"Cağaloğlu Anadolu Lisesi'nden mezun olduktan sonra Boğaziçi Üniversitesi'nde makine mühendisliği okuyan Dilan Uğuş, bitirme projesinde bir rüzgâr türbini üzerine çalıştı. Ardından aynı üniversitede bilgisayar mühendisliği yüksek lisans derslerini tamamladı. Enerji sektöründe veri analizi ve piyasa analitiği alanlarında çalışan Dilan Uğuş, bugün Pure Energy'de Piyasa Analitiği Yöneticisi olarak görev yapıyor. Ekibiyle birlikte elektrik alım satımına yönelik algoritmik stratejiler geliştiriyor. Almanya, Hollanda, Fransa, Birleşik Krallık, Estonya, Finlandiya ve Japonya'nın da aralarında bulunduğu, Pure Energy'nin faaliyet gösterdiği 10 elektrik piyasasında piyasa analizi, yenilenebilir enerji kaynaklarının dengelenmesi ve batarya optimizasyonu çalışmalarından sorumlu." },
+  { ad:"İTÜ ATA Takımı", takim:"ATA", rol:"İstanbul Teknik Üniversitesi", konu:"",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"11 Aralık Cuma, 10.45–11.25, 12.50–13.30 ve 13.40–14.20", foto:"" },
-  { ad:"İTÜ ROV Takımı", rol:"İstanbul Teknik Üniversitesi", konu:"Su Altında Gözlem ve Arama Kurtarma İçin Robotik Araç",
+  { ad:"İTÜ ROV Takımı", takim:"ROV", rol:"İstanbul Teknik Üniversitesi", konu:"Su Altında Gözlem ve Arama Kurtarma İçin Robotik Araç",
     yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"7 Aralık Pazartesi, 09.05–09.45 ve 09.55–10.35", foto:"" },
+  { ad:"İTÜ AUV Takımı", takim:"AUV", rol:"İstanbul Teknik Üniversitesi", konu:"",
+    yer:"", zaman:"Gün ve saat yakında", foto:"" },
 ];
 
 /* AİLE — 4. sınıf çalışması, kampüs tablosu. Boş alan "Eklenecek" yazar. */
@@ -629,7 +621,20 @@ track.innerHTML = PROGRAM.map((d,i)=>`
         ${d.etkinlikler.map(e=>`<div class="ev"><div class="t">${e.saat}</div><div><h4>${e.baslik}</h4><dl class="i"><div><dt>Kampüs</dt><dd>${e.kampus||'Yakında'}</dd></div><div><dt>Yer</dt><dd>${e.yer||'Yakında'}</dd></div>${e.sinif?`<div><dt>Sınıf</dt><dd>${e.sinif}</dd></div>`:''}<div><dt>Konuşmacı</dt><dd>${e.konusmaci||'Yakında açıklanacak'}</dd></div></dl></div><span class="tag" style="color:${TAG[e.tur][1]}">${TAG[e.tur][0]}</span></div>`).join('') || '<p class="day-empty">Bu günün programı netleştikçe burada yayınlanacak.</p>'}
   </div>`).join('');
 document.getElementById('stEtk').dataset.count=PROGRAM.reduce((n,d)=>n+d.etkinlikler.length,0);
-dots.innerHTML = PROGRAM.map(()=>'<i></i>').join('');
+dots.innerHTML = PROGRAM.map((d,i)=>`<button type="button" data-gun="${i}"${i?'':' class="on"'}>${d.gun}</button>`).join('');
+/* günler arasında geçiş: gün düğmeleri, oklar ya da yana kaydırma */
+let gunI=0;
+const gunSol=i=>{const c=track.children;return c[i].offsetLeft-c[0].offsetLeft};
+function gunIsaretle(i){gunI=i;[...dots.children].forEach((b,n)=>{b.classList.toggle('on',n===i);b.setAttribute('aria-pressed',n===i)});document.getElementById('hsPrev').disabled=i===0;document.getElementById('hsNext').disabled=i===PROGRAM.length-1}
+function gunGit(i){
+  i=Math.max(0,Math.min(PROGRAM.length-1,i)); gunIsaretle(i);
+  if(innerWidth>700) track.scrollTo({left:gunSol(i),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+dots.addEventListener('click',e=>{const b=e.target.closest('[data-gun]'); if(b) gunGit(+b.dataset.gun)});
+document.getElementById('hsPrev').onclick=()=>gunGit(gunI-1);
+document.getElementById('hsNext').onclick=()=>gunGit(gunI+1);
+let gunT; track.addEventListener('scroll',()=>{clearTimeout(gunT);gunT=setTimeout(()=>{let en=0;[...track.children].forEach((_,n)=>{if(Math.abs(gunSol(n)-track.scrollLeft)<Math.abs(gunSol(en)-track.scrollLeft))en=n});gunIsaretle(en)},120)},{passive:true});
+gunIsaretle(0);
 
 /* Okul sahnesi */
 const books=document.getElementById('books1'), bc=['#6ea8ff','#8f9fe0','#ff5a50','#dbe7ff','#ffb3ad'];
@@ -637,22 +642,27 @@ let bx=628; for(let r=0;r<2;r++){bx=628; while(bx<800){const w=5+Math.random()*6
 const stars=document.getElementById('stars');
 for(let i=0;i<70;i++) stars.insertAdjacentHTML('beforeend',`<circle cx="${Math.random()*1200}" cy="${Math.random()*380}" r="${Math.random()*1.3+.3}" fill="#fff" class="tw" style="animation-delay:${-Math.random()*3}s;opacity:.7"/>`);
 const seviyeYazi=w=>w.seviye||'';
+const etiket=w=>`${seviyeYazi(w).replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('tr'))} – ${w.ad}`;
 document.getElementById('chips').innerHTML=PROJECTS.map((w,i)=>`<button class="chip-w" data-w="${i}"><b style="background:${w.renk}">${i+1}</b><span><small>${w.seviye}</small>${w.ad}</span></button>`).join('');
-document.getElementById('hots').innerHTML=PROJECTS.map((w,i)=>{const [x,y]=w.nokta;return `<g class="hot" data-w="${i}" tabindex="0" role="button" aria-label="${w.ad} projesini aç"><title>${w.ad}</title><circle cx="${x}" cy="${y}" r="32" fill="transparent"/><circle class="pulse" cx="${x}" cy="${y}" r="13" fill="${w.renk}"/><circle class="core" cx="${x}" cy="${y}" r="15" fill="${w.renk}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#0a0f2a" font-weight="600">${i+1}</text></g>`}).join('');
+document.getElementById('hots').innerHTML=PROJECTS.map((w,i)=>{const [x,y]=w.nokta;return `<g class="hot" data-w="${i}" tabindex="0" role="button" aria-label="${etiket(w)} projesini aç"><circle cx="${x}" cy="${y}" r="32" fill="transparent"/><circle class="pulse" cx="${x}" cy="${y}" r="13" fill="${w.renk}"/><circle class="core" cx="${x}" cy="${y}" r="15" fill="${w.renk}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="#0a0f2a" font-weight="600">${i+1}</text></g>`}).join('');
 document.getElementById('stProj').dataset.count=PROJECTS.length;
 
 /* Aile */
 const bos='<span class="soon">Eklenecek</span>';
 document.getElementById('famRows').innerHTML=AILE_OTURUM.map(o=>`<tr><th scope="row">${o.kampus}</th><td data-l="Gün">${o.gun&&o.gun.length?[].concat(o.gun).join('<br>'):bos}</td><td data-l="Saat">${o.saat||bos}</td><td data-l="Yer">${o.yer||bos}</td></tr>`).join('');
 const famDays=document.getElementById('famDays');
-if(!AILE_GUNLUK.some(g=>g.etkinlikler.length)) famDays.style.display='none';
+if(!AILE_GUNLUK.some(g=>g.etkinlikler.length)) famDays.style.display=document.getElementById('famDaysBas').style.display='none';
 famDays.innerHTML=AILE_GUNLUK.map(g=>`<div class="fday rv"><h4>${g.gun}</h4><small>${g.tarih}</small>${g.etkinlikler.length?`<ul>${g.etkinlikler.map(e=>`<li><b>${e.sinif}</b>${e.link?`<a href="${e.link}" target="_blank" rel="noopener">${e.ad} ↗</a>`:`<span>${e.ad}</span>`}</li>`).join('')}</ul>`:'<p class="soon">Etkinlikler yakında</p>'}</div>`).join('');
 document.getElementById('famPhotos').innerHTML=AILE_FOTO.length?AILE_FOTO.map(f=>`<img class="rv" src="${f.src}" alt="${f.alt}" loading="lazy">`).join(''):[1,2,3].map(()=>'<div class="ph rv">Fotoğraf eklenecek</div>').join('');
 
-document.getElementById('spks').innerHTML = SPEAKERS.map((s,i)=>{
-  const ini=s.ad.replace(/^Dr\. /,'').split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
-  return `<div class="spk has-foto rv" style="transition-delay:${i*.08}s">${s.foto?`<img src="${s.foto}" alt="${s.ad}" loading="lazy">`:`<div class="ava" aria-hidden="true">${ini}</div>`}<div class="spk-body"><h3>${s.ad}</h3><div class="r">${s.rol}</div>${s.konu?`<div class="tp">“${s.konu}”</div>`:''}<div class="zm">${s.zaman}</div>${s.yer?`<div class="yr">${s.yer}</div>`:''}<div class="sp"></div>${s.ozgecmis?`<button type="button" data-bio="${i}">Özgeçmişi oku</button>`:''}</div></div>`;
-}).join('');
+const kart=(s,i)=>{
+  const ini=s.takim||s.ad.replace(/^Dr\. /,'').split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
+  return `<div class="spk has-foto rv" style="transition-delay:DELAYs">${s.foto?`<img src="${s.foto}" alt="${s.ad}" loading="lazy">`:`<div class="ava" aria-hidden="true">${ini}</div>`}<div class="spk-body"><h3>${s.ad}</h3><div class="r">${s.rol}</div>${s.konu?`<div class="tp">“${s.konu}”</div>`:''}<div class="zm">${s.zaman}</div>${s.yer?`<div class="yr">${s.yer}</div>`:''}<div class="sp"></div>${s.ozgecmis?`<button type="button" data-bio="${i}">Özgeçmişi oku</button>`:''}</div></div>`;
+};
+const hepsi=SPEAKERS.map((s,i)=>[s,i]);
+document.getElementById('spks').innerHTML=hepsi.filter(([s])=>!s.takim).map(([s,i],n)=>kart(s,i).replace('DELAY',n*.08)).join('');
+document.getElementById('takimlar').innerHTML=hepsi.filter(([s])=>s.takim).map(([s,i],n)=>kart(s,i).replace('DELAY',n*.08)).join('');
+
 
 const bio=document.getElementById('bio');
 document.getElementById('spks').addEventListener('click',e=>{
@@ -832,15 +842,6 @@ function onScroll(){
   const y=scrollY;
   hdr.classList.toggle('scrolled',y>40);
   prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
-  // horizontal program
-  if(innerWidth>700){
-    const r=hs.getBoundingClientRect(), total=hs.offsetHeight-innerHeight;
-    const k=Math.min(1,Math.max(0,-r.top/total));
-    const max=track.scrollWidth-innerWidth+60;
-    track.style.transform=`translateX(${-k*max}px)`;
-    const idx=Math.min(PROGRAM.length-1,Math.floor(k*PROGRAM.length*.999));
-    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
-  }
   // manifesto
   const mr=man.getBoundingClientRect();
   const mk=Math.min(1,Math.max(0,(innerHeight*.85-mr.top)/(mr.height+innerHeight*.35)));
@@ -888,8 +889,33 @@ function areaOf(i){
   return r?r.dataset.alan:null;
 }
 function closeW(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');media.innerHTML='';document.body.style.overflow='';document.querySelectorAll('#school .room').forEach(r=>r.classList.remove('act'));if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+/* numaranın üstüne gelince (dokunmatik ekranda ilk dokunuşta) kısa etiket */
+const tip=document.getElementById('hotTip'), dokunmatik=matchMedia('(hover: none)'); let tipW=-1;
+function tipGoster(h){
+  tipW=+h.dataset.w; tip.textContent=etiket(PROJECTS[tipW]); tip.hidden=false;
+  const k=document.getElementById('sceneWrap').getBoundingClientRect(), n=h.querySelector('.core').getBoundingClientRect();
+  const x=n.left+n.width/2-k.left, g=tip.offsetWidth, y=tip.offsetHeight;
+  tip.style.left=Math.max(6,Math.min(k.width-g-6,x-g/2))+'px';
+  const ust=n.top-k.top-y-22; tip.style.top=(ust<6?n.bottom-k.top+22:ust)+'px';
+}
+function tipGizle(){tip.hidden=true;tipW=-1}
+tip.addEventListener('click',()=>{const i=tipW;tipGizle();if(i>=0)openW(i)});
+document.querySelectorAll('#school .hot').forEach(h=>{
+  h.addEventListener('mouseenter',()=>{if(!dokunmatik.matches)tipGoster(h)});
+  h.addEventListener('mouseleave',()=>{if(!dokunmatik.matches)tipGizle()});
+  h.addEventListener('focus',()=>{if(h.matches(':focus-visible'))tipGoster(h)});
+  h.addEventListener('blur',()=>{if(!dokunmatik.matches)tipGizle()});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#school .hot,#hotTip'))tipGizle()});
 document.querySelectorAll('#school .hot,.chip-w').forEach(r=>{
-  r.addEventListener('click',()=>openW(+r.dataset.w));
+  r.addEventListener('click',e=>{
+    if(r.tagName!=='BUTTON'){
+      e.stopPropagation();
+      if(dokunmatik.matches&&tipW!==+r.dataset.w){tipGoster(r);return}
+      tipGizle();
+    }
+    openW(+r.dataset.w);
+  });
   if(r.tagName!=='BUTTON') r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openW(+r.dataset.w)}});
 });
 /* alanın boş yerine tıklanırsa o alandaki ilk proje açılır */
