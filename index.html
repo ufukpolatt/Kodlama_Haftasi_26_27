@@ -488,7 +488,7 @@ const PROJECTS = [
   { ad:"LEGO SPIKE ile İklime Uyumlu Akıllı Taşkın Bariyeri", seviye:"8. sınıf", alan:"Dış alan", nokta:[975,510], renk:"#8fd8ff", aciklama:"Su seviyesi yükselince kapanıp alçalınca açılan bir taşkın bariyeri, LEGO SPIKE Prime ile tasarlanıp programlanıyor.", gelecek:"Geleceğin okulu iklim değişikliğine hazırlıklı: sel riskine kendiliğinden tepki veren akıllı önlemler alıyor.", araclar:["LEGO SPIKE Prime", "Su sensörü"], video:"" },
   { ad:"Eyüboğlu Smart Escape: Akıllı ve Alternatif Tahliye Sistemi", seviye:"Lise hazırlık", alan:"Giriş kapısı", nokta:[608,555], renk:"#ff5a50", aciklama:"Sesli komutla çalışan bir tahliye kaydırağı: micro:bit V2, servo ve LED ile kurulan sistem bir web arayüzünden de yönetiliyor. Beş grup ortak bir model üzerinde çalışıyor.", gelecek:"Güvenlik de akıllı: acil durumda ses ve teknoloji herkesi güvenle dışarı çıkarıyor.", araclar:["micro:bit V2", "Servo", "Web arayüzü"], video:"videolar/web/lise-hazirlik.mp4" },
   { ad:"Yağmurla Beslenen Okul: Yağmur Suyu Hasadı ve Damlama Sulama", seviye:"Kolej · 9. sınıf", alan:"Su deposu", nokta:[925,322], renk:"#6ea8ff", aciklama:"Eğimli çatıdan oluk ve süzgeçle toplanan yağmur suyu şeffaf bir depoda biriktiriliyor; mini pompa suyu damlama sulama maketine taşıyor.", gelecek:"Geleceğin okulu suyu israf etmiyor; yağmuru toplayıp bahçesini onunla sulayarak kendi kaynağını yönetiyor.", araclar:["Mini pompa", "Damlama sulama", "Maket"], video:"videolar/web/kolej9-yagmur-hasadi.mp4" },
-  { ad:"Kişi Tanıma Tabanlı Akıllı Yoklama Sistemi", seviye:"Kolej · 10. sınıf", alan:"Giriş katı", nokta:[760,585], renk:"#ffb3ad", aciklama:"PictoBlox'ın yüz tanıma özelliğiyle çalışan bir yoklama sistemi deneniyor. Çalışma, kişisel verilerin korunması ilkesiyle birlikte ele alınıyor.", gelecek:"Yapay zekâ işleri kolaylaştırıyor; ama kişisel verilerin korunması her zaman öncelik.", araclar:["PictoBlox", "Yüz tanıma"], video:"" },
+  { ad:"Öğrencisini Tanıyan Sınıf: Görüntü İşleme ile Yoklama", seviye:"Kolej · 10. sınıf", alan:"Giriş katı", nokta:[760,585], renk:"#ffb3ad", aciklama:"PictoBlox'ın yüz tanıma özelliğiyle çalışan bir yoklama sistemi deneniyor. Çalışma, kişisel verilerin korunması ilkesiyle birlikte ele alınıyor.", gelecek:"Yapay zekâ işleri kolaylaştırıyor; ama kişisel verilerin korunması her zaman öncelik.", araclar:["PictoBlox", "Yüz tanıma"], video:"" },
   { ad:"Akıllı Tarım Kulesi", seviye:"Fen lisesi · 9. sınıf", alan:"Sera", nokta:[200,590], renk:"#4fb286", aciklama:"Fusion 360'ta tasarlanan ve 3D yazıcıdan PETG ile basılan hidroponik dikey tarım kulesi, pompayla çalışıyor.", gelecek:"Geleceğin okulu yiyeceğini de kendisi yetiştiriyor: az yer, az su, dikey tarım.", araclar:["Fusion 360", "3D yazıcı", "Pompa"], video:"videolar/web/fen9-akilli-tarim-kulesi.mp4" },
   { ad:"Görüntü Tanıma ile Akıllı Atık Ayrıştırma", seviye:"Fen lisesi · 10. sınıf", alan:"Kantin", nokta:[500,535], renk:"#ffe9a8", aciklama:"Teachable Machine ile atıkları tanıyan model, Arduino ve servo kapaklarla doğru kutuyu açıyor.", gelecek:"Atıklar yapay zekâyla doğru ayrışıyor, sıfır atığa bir adım daha yaklaşılıyor.", araclar:["Teachable Machine", "Arduino", "Servo"], video:"" },
   { ad:"Akıllı Sınıf: Enerji Tasarrufu ve Otomatik Kontrol", seviye:"Fen lisesi · 11. sınıf", alan:"Akıllı sınıf", nokta:[520,420], renk:"#b9a2ff", aciklama:"Arduino Uno, iki IR sensör ve LDR ile sınıfa girenler sayılıyor, ışık ve servo perde otomatik ayarlanıyor.", gelecek:"Sınıf kimin içeride olduğunu ve ne kadar ışık gerektiğini kendisi anlıyor.", araclar:["Arduino Uno", "IR sensör", "LDR"], video:"" },
@@ -499,10 +499,10 @@ const PROGRAM = [
   { gun:"Pazartesi", tarih:"7 Aralık", etkinlikler:[
     { saat:"09:05–09:45", baslik:"Su Altında Gözlem ve Arama Kurtarma İçin Robotik Araç", kampus:"Burçak Eyüboğlu", yer:"Oditoryum", sinif:"Burçak Eyüboğlu İlkokulu ve Ataşehir İlkokulu 3. ve 4. sınıflar", konusmaci:"İTÜ ROV Takımı", tur:"konusma" },
     { saat:"09:55–10:35", baslik:"Su Altında Gözlem ve Arama Kurtarma İçin Robotik Araç", kampus:"Burçak Eyüboğlu", yer:"Oditoryum", sinif:"Burçak Eyüboğlu Ortaokulu 5., 6. ve 7. sınıflar", konusmaci:"İTÜ ROV Takımı", tur:"konusma" },
-    { saat:"13:40–14:20", baslik:"Dr. Alptuğ Bektaş ile Buluşma", kampus:"Çamlıca", yer:"E-Hall", sinif:"Lise hazırlık ve 9. sınıflar", konusmaci:"Dr. Alptuğ Bektaş", tur:"konusma" },
+    { saat:"13:40–14:20", baslik:"THY’den Bir Yazılım Geliştirme Hikâyesi", kampus:"Çamlıca", yer:"E-Hall", sinif:"Lise hazırlık ve 9. sınıflar", konusmaci:"Dr. Alptuğ Bektaş", tur:"konusma" },
     { saat:"16:15–17:35", baslik:"4. Sınıf Aile Katılımlı Kodlama Etkinliği", kampus:"Doğu Ataşehir Eyüboğlu", yer:"Bilgisayar laboratuvarları", sinif:"4. sınıflar ve velileri", konusmaci:"Sınıf öğretmenleri", tur:"aile" } ]},
   { gun:"Salı", tarih:"8 Aralık", etkinlikler:[
-    { saat:"12:50–13:30", baslik:"Onur Doğan ile Buluşma", kampus:"Çamlıca", yer:"E-Hall", sinif:"Kolej ve Fen ve Teknoloji Lisesi 10. ve 11. sınıflar", konusmaci:"Onur Doğan", tur:"konusma" } ]},
+    { saat:"12:50–13:30", baslik:"Geleceğin Okulunda Öğrenmek: Yarının Becerilerine Bugünden Hazırlanmak", kampus:"Çamlıca", yer:"E-Hall", sinif:"Kolej ve Fen ve Teknoloji Lisesi 10. ve 11. sınıflar", konusmaci:"Onur Doğan", tur:"konusma" } ]},
   { gun:"Çarşamba", tarih:"9 Aralık", etkinlikler:[
     { saat:"12:50–13:30", baslik:"Geleceğin Okulu: Elektriğin Yolculuğu", kampus:"Kemerburgaz", yer:"Burçak Eyüboğlu Hall", sinif:"Kemerburgaz Ortaokulu 5., 6. ve 7. sınıflar", konusmaci:"Dilan Uğuş", tur:"konusma" },
     { saat:"13:40–14:20", baslik:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?", kampus:"Çamlıca", yer:"E-Hall", sinif:"Çamlıca Ortaokulu 6. ve 7. sınıflar", konusmaci:"Furkan Bozkurt", tur:"konusma" },
@@ -514,13 +514,15 @@ const PROGRAM = [
     { saat:"09:55–10:35", baslik:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları", kampus:"Burçak Eyüboğlu", yer:"Oditoryum", sinif:"Burçak Eyüboğlu Ortaokulu 5., 6. ve 7. sınıflar", konusmaci:"Devrim Ergel", tur:"konusma" },
     { saat:"10:45–11:25", baslik:"İTÜ ATA Takımı ile Buluşma", kampus:"Çamlıca", yer:"E-Hall", sinif:"Çamlıca İlkokulu 3. ve 4. sınıflar", konusmaci:"İTÜ ATA Takımı", tur:"konusma" },
     { saat:"12:50–13:30", baslik:"İTÜ ATA Takımı ile Buluşma", kampus:"Çamlıca", yer:"E-Hall", sinif:"Çamlıca Ortaokulu 5., 6. ve 7. sınıflar", konusmaci:"İTÜ ATA Takımı", tur:"konusma" },
-    { saat:"13:40–14:20", baslik:"İTÜ ATA Takımı ile Buluşma", kampus:"Çamlıca", yer:"E-Hall", sinif:"Kolej ve Burçak Eyüboğlu Fen ve Teknoloji Lisesi: lise hazırlık, 9. ve 10. sınıflar", konusmaci:"İTÜ ATA Takımı", tur:"konusma" } ]},
+    { saat:"13:40–14:20", baslik:"İTÜ ATA Takımı ile Buluşma", kampus:"Çamlıca", yer:"E-Hall", sinif:"Kolej ve Burçak Eyüboğlu Fen ve Teknoloji Lisesi: lise hazırlık, 9. ve 10. sınıflar", konusmaci:"İTÜ ATA Takımı", tur:"konusma" },
+    { saat:"13:40–14:20", baslik:"İTÜ AUV Takımı ile Buluşma", kampus:"Kemerburgaz", yer:"Burçak Eyüboğlu Hall", sinif:"Kemerburgaz İlkokulu 3. ve 4. sınıflar", konusmaci:"İTÜ AUV Takımı", tur:"konusma" },
+    { saat:"14:30–15:10", baslik:"İTÜ AUV Takımı ile Buluşma", kampus:"Kemerburgaz", yer:"Burçak Eyüboğlu Hall", sinif:"Kemerburgaz Ortaokulu 5., 6. ve 7. sınıflar", konusmaci:"İTÜ AUV Takımı", tur:"konusma" } ]},
 ];
 
 /* KONUŞMACILAR: ad = isim, rol = unvan, konu = konuşma başlığı.
    İsteğe bağlı: foto (dosya yolu), zaman (gün ve saat), ozgecmis (kısa özgeçmiş). */
 const SPEAKERS = [
-  { ad:"Onur Doğan", rol:"Cisco Networking Academy Türkiye Lideri", konu:"",
+  { ad:"Onur Doğan", rol:"Cisco Networking Academy Türkiye Lideri", konu:"Geleceğin Okulunda Öğrenmek: Yarının Becerilerine Bugünden Hazırlanmak",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"8 Aralık Salı, 12.50–13.30", foto:"" },
   { ad:"Devrim Ergel", rol:"Ürün Yöneticisi, Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
     yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
@@ -531,7 +533,7 @@ const SPEAKERS = [
   { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg",
     ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
-  { ad:"Dr. Alptuğ Bektaş", rol:"Kıdemli İş Analisti, Türk Hava Yolları", konu:"",
+  { ad:"Dr. Alptuğ Bektaş", rol:"Kıdemli İş Analisti, Türk Hava Yolları", konu:"THY’den Bir Yazılım Geliştirme Hikâyesi",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"7 Aralık Pazartesi, 13.40–14.20", foto:"Fotograflar/konusmacilar/alptug-bektas-web.jpg",
     ozgecmis:"Alptuğ Bektaş, Türk Hava Yolları'nda kıdemli iş analisti olarak çalışıyor. Miles&Smiles dönüşümünün analiz çalışmalarını yürütüyor ve analiz süreçlerinde yapay zekâ ajanlarından yararlanıyor. Daha önce teknoloji girişimlerinde görev aldı; Tanzanya'da yürüttüğü 50'den fazla projeyle yaklaşık 30.000 kişiye elektrik ve su ulaştırılmasına katkı sağladı. İktisat alanında İstanbul Üniversitesi'nde doktora yaptı; tezinde dijital dönüşümün işlere ve çalışma hayatına olası etkilerini inceledi." },
   { ad:"Dilan Uğuş", rol:"Piyasa Analitiği Yöneticisi (Head of Market Analytics), Pure Energy", konu:"Geleceğin Okulu: Elektriğin Yolculuğu",
@@ -542,7 +544,7 @@ const SPEAKERS = [
   { ad:"İTÜ ROV Takımı", takim:"ROV", rol:"İstanbul Teknik Üniversitesi", konu:"Su Altında Gözlem ve Arama Kurtarma İçin Robotik Araç",
     yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"7 Aralık Pazartesi, 09.05–09.45 ve 09.55–10.35", foto:"" },
   { ad:"İTÜ AUV Takımı", takim:"AUV", rol:"İstanbul Teknik Üniversitesi", konu:"",
-    yer:"", zaman:"Gün ve saat yakında", foto:"" },
+    yer:"Kemerburgaz Kampüsü · Burçak Eyüboğlu Hall", zaman:"11 Aralık Cuma, 13.40–14.20 ve 14.30–15.10", foto:"" },
 ];
 
 /* AİLE — 4. sınıf çalışması, kampüs tablosu. Boş alan "Eklenecek" yazar. */
