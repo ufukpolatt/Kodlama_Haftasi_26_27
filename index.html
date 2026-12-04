@@ -375,7 +375,6 @@
     <h3 class="blk-title rv">Konuk Takımlar</h3>
     <div class="spks takimlar" id="takimlar"></div>
   </div>
-  <dialog class="bio" id="bio" aria-labelledby="bioAd"><div id="bioBody"></div><form method="dialog"><button>Kapat</button></form></dialog>
 </section>
 
 <!-- AİLE -->
@@ -520,25 +519,20 @@ const PROGRAM = [
 ];
 
 /* KONUŞMACILAR: ad = isim, rol = unvan, konu = konuşma başlığı.
-   İsteğe bağlı: foto (dosya yolu), zaman (gün ve saat), ozgecmis (kısa özgeçmiş). */
+   İsteğe bağlı: foto (dosya yolu), zaman (gün ve saat). */
 const SPEAKERS = [
   { ad:"Onur Doğan", rol:"Cisco Networking Academy Türkiye Lideri", konu:"Geleceğin Okulunda Öğrenmek: Yarının Becerilerine Bugünden Hazırlanmak",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"8 Aralık Salı, 12.50–13.30", foto:"Fotograflar/konusmacilar/onur-dogan-web.jpg" },
   { ad:"Devrim Ergel", rol:"Ürün Yöneticisi, Data Market", konu:"Yapay Zeka Platformları ve Geleceğin Okulunda Uygulamaları",
-    yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg",
-    ozgecmis:"Devrim Ergel, Data Market'te ürün yöneticisi olarak çalışıyor. Görev aldığı ürünlerden biri UpperMind isimli kurumsal yapay zeka platformu. İstanbul Teknik Üniversitesi'nde Kontrol ve Bilgisayar Mühendisliği okudu, daha sonra İstanbul Üniversitesi'nde işletme yüksek lisansı yaptı." },
+    yer:"Burçak Eyüboğlu Kampüsü · Oditoryum", zaman:"11 Aralık Cuma, 09.55–10.35", foto:"Fotograflar/konusmacilar/devrim-ergel-web.jpg" },
   { ad:"Sercan Ardil", rol:"Yapay Zekâ ve Yazılım Geliştirme Lideri (Head of AI & Software Development), KoçSistem", konu:"Geleceğin Okulunda Klavye Tatile Çıktı! Hiç Dokunmadan Kod Yazmak Mümkün mü?",
-    zaman:"10 Aralık Perşembe, 09.55–10.35", yer:"Çamlıca Kampüsü · E-Hall", foto:"Fotograflar/konusmacilar/sercan-ardil-web.jpg",
-    ozgecmis:"Sercan Ardil, KoçSistem'de Yapay Zekâ ve Yazılım Geliştirme ekibine liderlik ediyor. Ekibiyle birlikte şirketin finans, insan kaynakları, satış ve teknoloji gibi birimlerinde zaman alan, tekrar eden işleri fark edip bunları yapay zekâ destekli çözümlere dönüştürüyor. Yazılım kariyerine 2017'de stajyer olarak başladı; lojistik, altyapı otomasyonu, elektronik, hızlı teslimat ve dijital platformlar gibi farklı alanlarda yazılım geliştirdi ve ekipler yönetti. Çukurova Üniversitesi'nde bilgisayar mühendisliği okudu, Galatasaray Üniversitesi'nde mühendislik yönetimi yüksek lisansı yaptı." },
+    zaman:"10 Aralık Perşembe, 09.55–10.35", yer:"Çamlıca Kampüsü · E-Hall", foto:"Fotograflar/konusmacilar/sercan-ardil-web.jpg" },
   { ad:"Furkan Bozkurt", rol:"Yazılım Mimarı, Garanti BBVA Teknoloji", konu:"Bir Fikrin Yolculuğu: Okuldaki Bir İhtiyaç Nasıl Uygulamaya Dönüşür?",
-    yer:"Çamlıca Kampüsü · E-Hall", zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg",
-    ozgecmis:"Bilgisayar mühendisi Furkan Bozkurt, 10 yılı aşkın süredir yazılım geliştiriyor. Kariyeri boyunca yerel yönetim, kamu ve bankacılık alanlarındaki yazılım projelerinde yer aldı. 2021'den bu yana Garanti BBVA Teknoloji'de çalışıyor; şu anda yazılım mimarı olarak görev yapıyor ve yazılım geliştirme süreçlerinde yapay zekâ kullanımı üzerine çalışmalar yürütüyor." },
+    yer:"Çamlıca Kampüsü · E-Hall", zaman:"9 Aralık Çarşamba, 13.40–14.20", foto:"Fotograflar/konusmacilar/furkan-bozkurt-web.jpg" },
   { ad:"Dr. Alptuğ Bektaş", rol:"Kıdemli İş Analisti, Türk Hava Yolları", konu:"THY’den Bir Yazılım Geliştirme Hikâyesi",
-    yer:"Çamlıca Kampüsü · E-Hall", zaman:"7 Aralık Pazartesi, 13.40–14.20", foto:"Fotograflar/konusmacilar/alptug-bektas-web.jpg",
-    ozgecmis:"Alptuğ Bektaş, Türk Hava Yolları'nda kıdemli iş analisti olarak çalışıyor. Miles&Smiles dönüşümünün analiz çalışmalarını yürütüyor ve analiz süreçlerinde yapay zekâ ajanlarından yararlanıyor. Daha önce teknoloji girişimlerinde görev aldı; Tanzanya'da yürüttüğü 50'den fazla projeyle yaklaşık 30.000 kişiye elektrik ve su ulaştırılmasına katkı sağladı. İktisat alanında İstanbul Üniversitesi'nde doktora yaptı; tezinde dijital dönüşümün işlere ve çalışma hayatına olası etkilerini inceledi." },
+    yer:"Çamlıca Kampüsü · E-Hall", zaman:"7 Aralık Pazartesi, 13.40–14.20", foto:"Fotograflar/konusmacilar/alptug-bektas-web.jpg" },
   { ad:"Dilan Uğuş", rol:"Piyasa Analitiği Yöneticisi (Head of Market Analytics), Pure Energy", konu:"Geleceğin Okulu: Elektriğin Yolculuğu",
-    yer:"Kemerburgaz Kampüsü · Burçak Eyüboğlu Hall", zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"Fotograflar/konusmacilar/dilan-ugus-web.jpg",
-    ozgecmis:"Cağaloğlu Anadolu Lisesi'nden mezun olduktan sonra Boğaziçi Üniversitesi'nde makine mühendisliği okuyan Dilan Uğuş, bitirme projesinde bir rüzgâr türbini üzerine çalıştı. Ardından aynı üniversitede bilgisayar mühendisliği yüksek lisans derslerini tamamladı. Enerji sektöründe veri analizi ve piyasa analitiği alanlarında çalışan Dilan Uğuş, bugün Pure Energy'de Piyasa Analitiği Yöneticisi olarak görev yapıyor. Ekibiyle birlikte elektrik alım satımına yönelik algoritmik stratejiler geliştiriyor. Almanya, Hollanda, Fransa, Birleşik Krallık, Estonya, Finlandiya ve Japonya'nın da aralarında bulunduğu, Pure Energy'nin faaliyet gösterdiği 10 elektrik piyasasında piyasa analizi, yenilenebilir enerji kaynaklarının dengelenmesi ve batarya optimizasyonu çalışmalarından sorumlu." },
+    yer:"Kemerburgaz Kampüsü · Burçak Eyüboğlu Hall", zaman:"9 Aralık Çarşamba, 12.50–13.30", foto:"Fotograflar/konusmacilar/dilan-ugus-web.jpg" },
   { ad:"İTÜ ATA Takımı", takim:"ATA", rol:"İstanbul Teknik Üniversitesi", konu:"",
     yer:"Çamlıca Kampüsü · E-Hall", zaman:"11 Aralık Cuma, 10.45–11.25, 12.50–13.30 ve 13.40–14.20", foto:"" },
   { ad:"İTÜ ROV Takımı", takim:"ROV", rol:"İstanbul Teknik Üniversitesi", konu:"Su Altında Gözlem ve Arama Kurtarma İçin Robotik Araç",
@@ -670,21 +664,12 @@ document.getElementById('famPhotos').innerHTML=AILE_FOTO.length?AILE_FOTO.map(f=
 
 const kart=(s,i)=>{
   const ini=s.takim||s.ad.replace(/^Dr\. /,'').split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
-  return `<div class="spk has-foto rv" style="transition-delay:DELAYs">${s.foto?`<img src="${s.foto}" alt="${s.ad}" loading="lazy">`:`<div class="ava" aria-hidden="true">${ini}</div>`}<div class="spk-body"><h3>${s.ad}</h3><div class="r">${s.rol}</div>${s.konu?`<div class="tp">“${s.konu}”</div>`:''}<div class="zm">${s.zaman}</div>${s.yer?`<div class="yr">${s.yer}</div>`:''}<div class="sp"></div>${s.ozgecmis?`<button type="button" data-bio="${i}">Özgeçmişi oku</button>`:''}</div></div>`;
+  return `<div class="spk has-foto rv" style="transition-delay:DELAYs">${s.foto?`<img src="${s.foto}" alt="${s.ad}" loading="lazy">`:`<div class="ava" aria-hidden="true">${ini}</div>`}<div class="spk-body"><h3>${s.ad}</h3><div class="r">${s.rol}</div>${s.konu?`<div class="tp">“${s.konu}”</div>`:''}<div class="zm">${s.zaman}</div>${s.yer?`<div class="yr">${s.yer}</div>`:''}<div class="sp"></div></div></div>`;
 };
 const hepsi=SPEAKERS.map((s,i)=>[s,i]);
 document.getElementById('spks').innerHTML=hepsi.filter(([s])=>!s.takim).map(([s,i],n)=>kart(s,i).replace('DELAY',n*.08)).join('');
 document.getElementById('takimlar').innerHTML=hepsi.filter(([s])=>s.takim).map(([s,i],n)=>kart(s,i).replace('DELAY',n*.08)).join('');
 
-
-const bio=document.getElementById('bio');
-document.getElementById('spks').addEventListener('click',e=>{
-  const b=e.target.closest('[data-bio]'); if(!b) return;
-  const s=SPEAKERS[b.dataset.bio];
-  document.getElementById('bioBody').innerHTML=`<div class="bio-top">${s.foto?`<img src="${s.foto}" alt="">`:''}<div><h3 id="bioAd">${s.ad}</h3><div class="r">${s.rol}</div></div></div><p>${s.ozgecmis}</p><div class="talk">${s.konu?`<b>“${s.konu}”</b>`:''}<small>${s.zaman}</small><small>${s.yer}</small></div>`;
-  bio.showModal(); bio.scrollTop=0;
-});
-bio.addEventListener('click',e=>{if(e.target===bio) bio.close()});
 
 const og=document.getElementById('ogrenciler');
 if(OGRENCILER.length){
