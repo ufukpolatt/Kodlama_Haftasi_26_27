@@ -646,21 +646,8 @@ function gunGit(i){
 dots.addEventListener('click',e=>{const b=e.target.closest('[data-gun]'); if(b) gunGit(+b.dataset.gun)});
 document.getElementById('hsPrev').onclick=()=>gunGit(gunI-1);
 document.getElementById('hsNext').onclick=()=>gunGit(gunI+1);
-let gunT; track.addEventListener('scroll',()=>{clearTimeout(gunT);gunT=setTimeout(()=>{let en=0;[...track.children].forEach((_,n)=>{if(Math.abs(gunSol(n)-track.scrollLeft)<Math.abs(gunSol(en)-track.scrollLeft))en=n});if(track.scrollLeft>=track.scrollWidth-track.clientWidth-2)en=PROGRAM.length-1;gunIsaretle(en)},120)},{passive:true});
+let gunT; track.addEventListener('scroll',()=>{clearTimeout(gunT);gunT=setTimeout(()=>{let en=0;[...track.children].forEach((_,n)=>{if(Math.abs(gunSol(n)-track.scrollLeft)<Math.abs(gunSol(en)-track.scrollLeft))en=n});gunIsaretle(en)},120)},{passive:true});
 gunIsaretle(0);
-/* imleç takvimin üstündeyken fare tekeri günleri yana kaydırır; ilk ya da son güne gelince sayfa kaymaya devam eder */
-track.addEventListener('wheel',e=>{
-  if(innerWidth<=700||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
-  const d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);
-  const x=track.scrollLeft, son=track.scrollWidth-track.clientWidth;
-  if(d>0?x>=son-1:x<=1) return;
-  /* sayfa, kartların ekrana tam oturduğu yere gelince yakalanır ve oraya hizalanır */
-  const r=track.getBoundingClientRect(), ust=document.getElementById('hdr').offsetHeight+8;
-  const fark=r.top-Math.max(ust,innerHeight-r.height-8);
-  if(d>0?(fark>d||fark<-200):(fark<d||fark>200)) return;
-  e.preventDefault(); if(Math.abs(fark)>1) scrollBy({top:fark,behavior:'instant'});
-  track.scrollLeft=x+d*1.3;
-},{passive:false});
 
 /* Okul sahnesi */
 const books=document.getElementById('books1'), bc=['#6ea8ff','#8f9fe0','#ff5a50','#dbe7ff','#ffb3ad'];

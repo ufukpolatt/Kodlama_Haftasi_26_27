@@ -460,14 +460,15 @@ nav a[aria-current]{color:var(--text);background:var(--card)}
 
 /* takvim: günler yana kaydırılır, sayfa kaydırması takvimde takılmaz */
 .hscroll{height:auto}.hs-sticky{position:static;height:auto;overflow:visible;padding:100px 0 60px}
-.hs-track{position:relative;overflow-x:auto;--sol:max(28px,calc((100vw - 1280px)/2 + 28px));scroll-padding-left:var(--sol);padding-bottom:16px;will-change:auto;scrollbar-width:thin;scrollbar-color:#3a4a87 transparent}
-.hs-track::after{content:"";flex:0 0 calc(var(--sol) - 24px)}
+.hs-track{position:relative;overflow-x:auto;scroll-snap-type:x mandatory;--sol:max(28px,calc((100vw - 1280px)/2 + 28px));scroll-padding-left:var(--sol);padding-bottom:16px;will-change:auto;scrollbar-width:thin;scrollbar-color:#3a4a87 transparent}
+.day{scroll-snap-align:start}
+.hs-track::after{content:"";flex:0 0 max(0px,calc(100% - min(78vw,820px) - 24px))}
 .hs-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hs-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .hs-nav button{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font:inherit;font-size:.82rem;cursor:pointer;transition:.25s}
 .hs-nav button:hover{border-color:var(--c1)}.hs-nav button:disabled{opacity:.35;cursor:default}
 .hs-tabs button.on{background:var(--c1);border-color:var(--c1);color:#0a0f2a;font-weight:600}
 .hs-head{flex-direction:column;align-items:flex-start;gap:18px}
-@media (max-width:700px){.hs-sticky{padding:90px 0 40px}.hs-nav{display:none}.hs-track{overflow:visible}.hs-track::after{display:none}}
+@media (max-width:700px){.hs-sticky{padding:90px 0 40px}.hs-nav{display:none}.hs-track{overflow:visible;scroll-snap-type:none}.hs-track::after{display:none}}
 /* proje numarası etiketi */
 .scene-wrap{position:relative}
 .hot-tip{position:absolute;z-index:5;max-width:min(280px,calc(100% - 12px));width:max-content;background:#fff;color:#0a0f2a;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:.82rem;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer}
