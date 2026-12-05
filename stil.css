@@ -485,3 +485,19 @@ nav a[aria-current]{color:var(--text);background:var(--card)}
 .ev .otu time{font-family:"JetBrains Mono";font-size:.78rem;color:var(--c1);padding-top:1px}
 .ev .otu span{color:var(--muted)}
 @media (max-width:700px){.ev .otu li{grid-template-columns:1fr;gap:2px}}
+
+/* proje sergileri */
+.sergi-bas{font-size:clamp(1.25rem,2.6vw,1.8rem);line-height:1.3;margin-top:26px}
+.sergi-kutu{margin-top:34px;padding:26px 28px;border-radius:22px;border:1px solid rgba(110,168,255,.35);background:linear-gradient(135deg,rgba(110,168,255,.12),rgba(227,27,19,.08))}
+.sergi-kutu h3{font-size:1.25rem;margin-bottom:10px;line-height:1.35}
+.sergi-kutu p{color:#dde2f5;line-height:1.65;max-width:880px}
+.sergi-not{margin-top:18px;color:var(--muted);max-width:760px;line-height:1.6}.sergi-not b{color:var(--text)}
+.sergi-btn{display:inline-block;margin-top:28px}
+@media (max-width:700px){.sergi-table tr th{padding-bottom:4px}.sergi-table td::before{content:none}.sergi-kutu{padding:20px}}
+/* üç sayaç */
+.stats{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1060px){.st:nth-child(2){border-right:1px solid var(--line)}.st:nth-child(-n+2){border-bottom:0}}
+@media (max-width:700px){.st{padding:28px 8px;text-align:center}.st span{font-size:.76rem}}
+/* bir adım ileri */
+.m-step{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px dashed rgba(255,233,168,.5);background:rgba(255,233,168,.07);font-size:.92rem;color:#fff4cf;line-height:1.5}.m-step b{display:block;font:.7rem "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:#ffe9a8;margin-bottom:5px}
+.m-step[hidden],.m-future[hidden]{display:none}
